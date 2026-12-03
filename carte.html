@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte animée — le trajet du conteneur | Cuivre &amp; cobalt RDC → Côte d'Ivoire</title>
+<title>Carte animée — le trajet du conteneur | Cuivre & cobalt RDC → Côte d'Ivoire</title>
 <meta name="description" content="Carte illustrée et animée de la chaîne d'exportation du cuivre et du cobalt : usine, douane, gare, port, fret maritime et livraison, étape par étape.">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -34,8 +34,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- Topbar ---------- */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(244,239,229,.9);
-  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);
-  border-bottom:1px solid var(--line)}
+  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);border-bottom:1px solid var(--line)}
 .tb{display:flex;align-items:center;gap:16px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
 .brand-mark{position:relative;flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:var(--ink);overflow:hidden}
@@ -61,7 +60,7 @@ button{font:inherit;color:inherit}
 h1{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.035em;font-weight:650;max-width:22ch}
 h1 em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--copper);letter-spacing:-.02em}
 .intro .lead{max-width:74ch;color:var(--soft);margin-top:12px;font-size:.94rem}
-.intro-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.intro-row{display:flex;align-items:flex-bottom;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .intro-hint{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:8px}
 .intro-hint i{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 4px rgba(15,124,103,.12)}
 
@@ -166,16 +165,6 @@ h1 em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--c
 .sim-link:hover{background:var(--ink);color:#fdf8ee;border-color:var(--ink)}
 .sim-link span{color:var(--copper)}
 
-/* ---------- Controls ---------- */
-.controls{display:flex;align-items:center;gap:5px}
-.ctl{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);
-  background:#fff;border-radius:8px;min-width:32px;height:32px;padding:0 9px;cursor:pointer;font-size:.72rem;transition:.2s}
-.ctl:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
-.ctl:disabled{opacity:.35;cursor:not-allowed}
-.ctl.play{background:var(--ink);color:#fdf8ee;border-color:var(--ink);padding:0 13px;font-weight:600}
-.ctl.play:hover{background:#1e2937;color:#fff}
-.ctl.play .ic{font-size:.62rem}
-
 /* ---------- Step rail ---------- */
 .sim-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px 14px 14px;border-top:1px solid var(--line);background:#fffdf8}
 @media (max-width:860px){.sim-steps{display:flex;overflow-x:auto;scrollbar-width:thin}}
@@ -276,9 +265,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
                   <stop offset="0" stop-color="#e9f1f4"/><stop offset="1" stop-color="#d7e6ec"/>
                 </linearGradient>
                 <linearGradient id="trailGrad" gradientUnits="userSpaceOnUse" x1="860" y1="392" x2="200" y2="440">
-                  <stop offset="0" stop-color="#ac6739"/>
-                  <stop offset=".42" stop-color="#2258b8"/>
-                  <stop offset="1" stop-color="#0f7c67"/>
+                  <stop offset="0" stop-color="#ac6739"/><stop offset=".42" stop-color="#2258b8"/><stop offset="1" stop-color="#0f7c67"/>
                 </linearGradient>
                 <pattern id="waves" width="58" height="26" patternUnits="userSpaceOnUse">
                   <path d="M0 13 q7.5 -5 15 0 t15 0 t15 0 t13 0" fill="none" stroke="#bcd3db" stroke-width="1.1" opacity=".5"/>
@@ -306,7 +293,6 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
               <text class="country" x="792" y="478">ZAMBIE</text>
               <text class="country" x="762" y="532">ZIMBABWE</text>
               <text class="country" x="742" y="632">AFRIQUE DU SUD</text>
-              <text class="country" x="166" y="304">CÔTE D'IVOIRE</text>
               <text class="ocean" x="188" y="596" transform="rotate(-22 188 596)">OCÉAN ATLANTIQUE</text>
 
               <g transform="translate(64 96)" opacity=".55">
@@ -333,7 +319,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
               <path id="seg6" class="base-road" d="M 176 466 C 198 440 228 406 258 386"/>
               <path id="seg7" class="base-road" d="M 258 386 C 282 372 302 356 322 346"/>
 
-              <path id="trail" class="trail" d="M 860 392 C 832 394 802 400 776 410 C 738 428 706 444 706 470 C 706 500 722 520 742 540 C 768 566 812 590 850 606 L 872 610 C 900 680 842 724 752 724 C 606 724 438 704 308 654 C 222 620 186 548 190 486 C 186 476 180 470 176 466 C 198 440 228 406 258 386 C 282 372 302 356 322 346"/>
+              <path id="trail" class="trail" d="M 860 392 C 832 394 802 400 776 410 C 738 428 706 444 706 470 C 706 500 722 520 742 540 C 768 566 812 590 850 606 L 872 610 C 900 680 842 724 752 724 C 606 724 438 704 308 654 C 222 620 186 548 186 486 C 198 440 228 406 258 386 C 282 372 302 356 322 346"/>
 
               <path class="base-road" d="M 928 306 C 898 336 878 360 862 388" stroke-dasharray="1 6"/>
 
@@ -343,49 +329,6 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
               <circle class="wp" cx="176" cy="466" r="3"/>
 
               <text x="40" y="736" style="font:500 12.5px var(--sans);fill:#9db2bb;letter-spacing:.05em">Schéma non à l'échelle · les bâtiments figurent des fonctions, non des sites</text>
-
-              <!-- Bâtiments -->
-              <defs>
-                <g id="ic-factory">
-                  <path class="bld" d="M-28 0 L-28 -22 L-16 -13 L-16 -22 L-4 -13 L-4 -22 L8 -13 L8 -22 L20 -13 L20 0 Z"/>
-                  <rect class="bld" x="20" y="-42" width="7" height="30"/>
-                  <path class="detail" d="M-22 -4 h8 M-8 -4 h8 M6 -4 h8"/>
-                </g>
-                <g id="ic-bank">
-                  <path class="bld" d="M-26 -10 L0 -28 L26 -10 Z"/>
-                  <rect class="bld" x="-22" y="-10" width="44" height="10"/>
-                  <path class="detail" d="M-15 -10 v-7 M-5 -10 v-7 M5 -10 v-7 M15 -10 v-7"/>
-                  <circle class="coin" cx="0" cy="-41" r="12"/>
-                  <text class="coin-t" x="0" y="-36.5" text-anchor="middle">$</text>
-                </g>
-                <g id="ic-customs">
-                  <path class="bld" d="M-26 -12 L0 -30 L26 -12 Z"/>
-                  <rect class="bld" x="-24" y="-12" width="48" height="12"/>
-                  <path class="detail" d="M-16 -12 v-9 M-6 -12 v-9 M4 -12 v-9 M14 -12 v-9"/>
-                  <rect class="door" x="-5" y="-10" width="10" height="10"/>
-                  <rect x="29" y="-8" width="2.6" height="20" fill="#2b3441"/>
-                  <rect class="arm" x="31.6" y="-8" width="19" height="3.4"/>
-                  <path d="M 33 -6.3 h4 M 40 -6.3 h4" stroke="#ac6739" stroke-width="1.4"/>
-                </g>
-                <g id="ic-station">
-                  <path class="bld" d="M-26 -16 L0 -32 L26 -16 Z"/>
-                  <rect class="bld" x="-22" y="-16" width="44" height="16"/>
-                  <rect class="door" x="-9" y="-12" width="18" height="12"/>
-                  <path class="detail" d="M-18 -6 h6 M12 -6 h6"/>
-                  <circle class="signal" cx="22" cy="-26" r="3"/>
-                </g>
-                <g id="ic-port">
-                  <rect class="quay" x="-34" y="-6" width="68" height="6" rx="1"/>
-                  <path class="bld" d="M-26 -6 v-34 h4 v34"/>
-                  <path class="bld" d="M-28 -40 h44 v4 h-44 z"/>
-                  <path class="detail" d="M10 -36 v12"/>
-                  <rect class="bld" x="5" y="-24" width="10" height="7" rx="1"/>
-                  <rect class="ctn" x="-20" y="-12" width="15" height="6"/>
-                  <rect class="ctn" x="-20" y="-18" width="15" height="6"/>
-                  <rect class="ctn" x="-3" y="-12" width="15" height="6"/>
-                  <path class="detail" d="M-33 5 q6 3 12 0" opacity=".5"/>
-                </g>
-              </defs>
 
               <!-- Usine de Lubumbashi -->
               <g class="lm" data-axis="0" transform="translate(860 392)" tabindex="0" role="button" aria-label="Usine de Lubumbashi, axe 1 : production et préparation du lot" style="--accent:#ac6739">
@@ -518,7 +461,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
             <span class="sim-stepno">Étape <b id="simNum">01</b> / 07</span>
             <span class="mode-chip usine" id="simMode">Usine</span>
           </div>
-          <h3 id="simTitle">Production &amp; préparation du lot</h3>
+          <h3 id="simTitle">Production & préparation du lot</h3>
           <p class="sim-route" id="simRoute"><i>●</i> Usine de Lubumbashi · Haut-Katanga</p>
           <p class="sim-text" id="simText">Le lot est pesé, échantillonné, analysé puis scellé dans des conteneurs de 20 pieds.</p>
           <div class="sim-progress" aria-hidden="true"><i id="simBar"></i></div>
@@ -532,6 +475,13 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
             <ul class="sim-docs" id="simDocs"><li>Certificat d'analyse</li><li>Certificat de poids</li></ul>
           </div>
           <a class="sim-link" id="simLink" href="index.html#axe-1">Ouvrir l'axe 01 en détail <span>→</span></a>
+          <!-- Prédictions IA par axe -->
+          <div class="sim-block" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+            <h4 style="font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink);font-weight:600;margin-bottom:6px;">Prédictions IA par axe</h4>
+            <div id="axisPredictions" style="font-size:.72rem;color:var(--muted);line-height:1.5">
+              <!-- Will be filled by JS -->
+            </div>
+          </div>
         </aside>
       </div>
 
@@ -547,7 +497,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
     </div>
 
     <div class="howto">
-      <div><b>Un bâtiment = un acteur</b><p>Usine, banque, douane, gare et ports : cliquez un bâtiment pour ouvrir l'étape qu'il occupe.</p></div>
+      <div><b>Un bâtiment = un acteur</b><p>Usine, banque, douane,gare et ports : cliquez un bâtiment pour ouvrir l'étape qu'il occupe.</p></div>
       <div><b>Un véhicule = un maillon</b><p>Le camion quitte l'usine vers la douane, le train traverse la Zambie, le navire longe la côte jusqu'à Abidjan.</p></div>
       <div><b>Un trait = un trajet</b><p>La ligne se dessine au fur et à mesure : ce qui est parcouru reste tracé, ce qui reste à faire demeure pointillé.</p></div>
     </div>
@@ -596,7 +546,10 @@ var STEPS = [
     text:"Le lot est pesé, échantillonné, analysé puis scellé dans des conteneurs de 20 pieds. La marchandise devient un lot exportable, prêt à quitter l'usine.",
     start:"À l'usine · lot en préparation", end:"Lot scellé, prêt à partir",
     actors:["Exportateur","Laboratoire","Inspecteur indépendant"],
-    docs:["Certificat d'analyse (CoA)","Certificat de poids","Dossier de traçabilité du lot"]
+    docs:["Certificat d'analyse (CoA)","Certificat de poids","Dossier de traçabilité du lot"],
+    // Prédictions IA
+    prediction:"Prédiction métal/teneur : basée sur le ratio masse/teneur du lot Cu/Co",
+    predictionValue:"Variable selon la qualité du concentré"
   },
   {
     n:"02", mode:"documents", modeLabel:"Documents",
@@ -605,7 +558,10 @@ var STEPS = [
     text:"Le contrat de vente est signé et le crédit documentaire ouvert. Les documents font l'aller-retour entre la banque et l'usine ; le lot attend l'ordre d'enlèvement.",
     start:"Documents en circulation", end:"Crédit ouvert · ordre d'enlèvement",
     actors:["Acheteur","Banques","CCJA"],
-    docs:["Contrat de vente (SPA)","Facture pro forma","Crédit documentaire (MT700)"]
+    docs:["Contrat de vente (SPA)","Facture pro forma","Crédit documentaire (MT700)"],
+    // Prédictions IA
+    prediction:"Prédiction prix facture : basé sur prix réf + quantité + petite variation marché",
+    predictionValue:"8 803 - 31 009 USD (variable selon métrage)"
   },
   {
     n:"03", mode:"route", modeLabel:"Route",
@@ -614,7 +570,10 @@ var STEPS = [
     text:"Le camion quitte l'usine, conteneur scellé. À Kasumbalesa, l'agent de contrôle vérifie les scellés, les titres et les quittances avant la sortie du territoire.",
     start:"Départ de l'usine", end:"Contrôle à Kasumbalesa",
     actors:["DGDA","CEEC","OCC","CGEA","ARECOMS"],
-    docs:["Licence d'exportation","Certificats CEEC, OCC, CGEA","Déclaration de sortie"]
+    docs:["Licence d'exportation","Certificats CEEC, OCC, CGEA","Déclaration de sortie"],
+    // Prédictions IA
+    prediction:"Prédiction date sortie : 5-7 jours après dépôt + 2j par rejet de certification",
+    predictionValue:"Variable selon la rapidité administrative"
   },
   {
     n:"04", mode:"rail", modeLabel:"Rail",
@@ -623,7 +582,10 @@ var STEPS = [
     text:"Le conteneur poursuit en train à travers la Zambie et le Zimbabwe. À chaque frontière, le régime de transit et les garanties sont contrôlés jusqu'au terminal de Durban.",
     start:"Passage en Zambie", end:"Arrivée au terminal de Durban",
     actors:["SNCC","Transitaire","Douanes de transit"],
-    docs:["Lettre de voiture","Déclaration de transit","Manifeste routier"]
+    docs:["Lettre de voiture","Déclaration de transit","Manifeste routier"],
+    // Prédictions IA
+    prediction:"Prédiction coût terrestre : base + pénalité €50/h attente frontiere",
+    predictionValue:"12 - 46 USD (variable selon temps passage frontières)"
   },
   {
     n:"05", mode:"mer", modeLabel:"Mer",
@@ -632,7 +594,10 @@ var STEPS = [
     text:"Le navire appareille de Durban et longe la côte africaine jusqu'à Abidjan. Le connaissement et le certificat d'assurance accompagnent la cargaison.",
     start:"Appareillage de Durban", end:"À quai à Abidjan",
     actors:["Compagnie maritime","Assureur","Banque de l'exportateur"],
-    docs:["Connaissement (B/L)","Certificat d'assurance","Manifeste"]
+    docs:["Connaissement (B/L)","Certificat d'assurance","Manifeste"],
+    // Prédictions IA
+    prediction:"Prédiction tarif fret : base + variation -10% à +15% selon route",
+    predictionValue:"85 - 104 USD par tonne (variable selon marché)"
   },
   {
     n:"06", mode:"route", modeLabel:"Route",
@@ -641,7 +606,10 @@ var STEPS = [
     text:"Le conteneur quitte le terminal pour la douane : déclaration GUCE-CI, contrôle documentaire et physique, liquidation des droits et taxes, puis mainlevée.",
     start:"Du terminal à la douane", end:"Mainlevée obtenue",
     actors:["DGD","GUCE-CI","Commissionnaire en douane"],
-    docs:["Déclaration d'importation","Quittance de droits","Bon à enlever"]
+    docs:["Déclaration d'importation","Quittance de droits","Bon à enlever"],
+    // Prédictions IA
+    prediction:"Prédiction droits/taxes : ~2.5% valeur douane + variation marché",
+    predictionValue:"229 - 557 USD (variable selon valeur déclarée)"
   },
   {
     n:"07", mode:"route", modeLabel:"Route",
@@ -650,7 +618,10 @@ var STEPS = [
     text:"Livraison à l'usine, réception contradictoire, facture finale et règlement du solde. Les recettes sont rapatriées et le dossier archivé : la chaîne se referme.",
     start:"Vers l'usine de l'acheteur", end:"Livré · dossier clôturé",
     actors:["Acheteur","Banques","Exportateur"],
-    docs:["PV de réception","Facture finale","Justificatifs de rapatriement"]
+    docs:["PV de réception","Facture finale","Justificatifs de rapatriement"],
+    // Prédictions IA
+    prediction:"Prédiction date paiement : sous échéance (conforme) ou 1-7j après (non conforme)",
+    predictionValue:"Variable selon conformité premier dépôt"
   }
 ];
 
@@ -738,17 +709,6 @@ function apply(i, p){
   }
 }
 
-var mapScrollEl = document.querySelector(".map-scroll");
-var mapSvgEl = document.getElementById("map");
-
-function centerMapOn(i){
-  if (mapScrollEl.scrollWidth <= mapScrollEl.clientWidth + 4) return;
-  var pt = i <= 1 ? {x: 860, y: 392} : SEGS[i + 1].getPointAtLength(0);
-  var scale = mapSvgEl.getBoundingClientRect().width / 1240;
-  var target = pt.x * scale - mapScrollEl.clientWidth / 2;
-  mapScrollEl.scrollTo({left: Math.max(0, target), behavior: reduce ? "auto" : "smooth"});
-}
-
 function updatePanel(i){
   simText.style.opacity=0;
   simRoute.style.opacity=0;
@@ -776,6 +736,17 @@ function updatePanel(i){
   nextBtn.disabled = i === STEPS.length - 1;
   centerMapOn(i);
   setTimeout(function(){simText.style.opacity=1;simRoute.style.opacity=1;simMode.style.opacity=1;},120);
+  
+  // Update predictions display
+  updatePredictions(i);
+}
+
+function updatePredictions(i){
+  var s = STEPS[i];
+  var predDiv = document.getElementById("axisPredictions");
+  if (predDiv){
+    predDiv.innerHTML = "<strong>" + s.prediction + "</strong><br><small>" + s.predictionValue + "</small>";
+  }
 }
 
 function updatePlay(){
@@ -873,32 +844,11 @@ stepBtns.forEach(function(b){
   });
   b.addEventListener("keydown", function(e){
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    var i = parseInt(b.getAttribute("data-step"), 10);
-    var n = (i + (e.key === "ArrowRight" ? 1 : STEPS.length - 1)) % STEPS.length;
-    goTo(n);
-    stepBtns[n].focus();
   });
 });
 
-lms.forEach(function(lm){
-  function open(){
-    goTo(parseInt(lm.getAttribute("data-axis"), 10));
-  }
-  lm.addEventListener("click", open);
-  lm.addEventListener("keydown", function(e){
-    if (e.key === "Enter" || e.key === " "){
-      e.preventDefault();
-      open();
-    }
-  });
-});
-
-updatePanel(0);
-if (reduce) prog = 1;
-apply(0, prog);
-updatePlay();
 })();
 </script>
+
 </body>
-</html>
+</html>
