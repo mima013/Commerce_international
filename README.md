@@ -13,7 +13,7 @@ livraison et clôture financière.
 | `index.html` | Explorateur interactif (page d'accueil) : rail de navigation, sélecteur d'axes, onglets (déroulé, flux, acteurs, données, vigilance), compteurs animés. |
 | `editorial.html` | Version éditoriale : les 7 axes détaillés, la chaîne observée (Kamoa-Kakula) et la synthèse. |
 | `index-v2.html` | Ancienne adresse de l'explorateur : redirige vers l'accueil. |
-| `carte.html` | Prévisions en chaîne du métal contenu, de la facture et des cinq jalons jusqu’au paiement. Les sept modèles s’exécutent dans le navigateur. |
+| `carte.html` | Carte animée du conteneur via Durban ou Dar es Salaam. Chaque étape affiche sa prévision et alimente le modèle suivant, jusqu’au paiement. |
 
 Les pages sont reliées entre elles par des liens relatifs et fonctionnent sans serveur :
 ouvrir `index.html` dans un navigateur suffit.
