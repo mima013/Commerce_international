@@ -1,10 +1,12 @@
 # Cuivre et cobalt · Prévisions en chaîne
 
-Ce projet remplace la carte animée du dossier de commerce extérieur par sept modèles supervisés. À la constitution du lot, la page estime le métal contenu, la valeur facturée et cinq dates. Chaque sortie numérique alimente directement le modèle suivant. L’entraînement utilise les 48 expéditions **simulées** fournies, avec une ligne par expédition dans chacun des sept axes.
+La carte animée du dossier suit un conteneur et sept modèles supervisés. Chaque modèle s’exécute au début de son étape et transmet sa sortie numérique au suivant. La chaîne estime le métal contenu, la valeur facturée et cinq dates. L’entraînement utilise les 48 expéditions **simulées** fournies, avec une ligne par expédition dans chacun des sept axes.
 
 ## Essayer depuis le site
 
-Ouvrir l’explorateur à la racine du dépôt et choisir **Prévisions en chaîne**, ou ouvrir directement la [page de prévision](../carte.html). Les modèles et leurs coefficients sont intégrés dans cette page, qui fonctionne également sur disque. Choisir **Cobalt** ou **Cuivre**, modifier les conditions du scénario et lancer le calcul. Les intitulés des axes renvoient vers le dossier pédagogique. Le volet **Évaluation des modèles** donne l’erreur mesurée et celle de la référence médiane.
+Choisir **Prévisions en chaîne** dans l’explorateur ou ouvrir directement la [carte](../carte.html). La page embarque les sept modèles et fonctionne aussi sur disque. Charger l’exemple **Cuivre** (via Durban) ou **Cobalt** (via Dar es Salaam), ou choisir le port dans **Modifier le lot**. Cliquer sur **Lancer le parcours** pour la lecture automatique ou sur **Étape suivante** pour calculer un seul axe. La pause conserve la position du conteneur et le résultat du modèle en cours. Modifier le lot ramène la chaîne au départ.
+
+La fiche indique l’entrée reçue, la prévision et le prochain modèle. Le **Journal des prévisions** conserve les résultats du lot en cours. Le déplacement du conteneur illustre le corridor à vitesse de lecture. L’enveloppe représente les échanges du contrat et du paiement. Avec l’option de mouvement réduit du navigateur, la carte présente les positions d’étape sans déplacement continu. Le volet **Évaluation des modèles** donne les erreurs sur les lots de test.
 
 ## Exécuter les modèles en Python
 
@@ -85,7 +87,7 @@ La référence est une médiane apprise sur le même historique, par produit pou
 | `entrainer.py` | Apprentissage, test chronologique, export des coefficients et de la page |
 | `chaine.py` | Définition des cibles, préparation des entrées et prédiction Python |
 | `modeles/` | Sept modèles JSON numérotés A1 à A7 et manifeste de série |
-| `web/` | Gabarit de la page, calcul JavaScript et gestion du formulaire |
+| `web/` | Gabarit, styles, carte SVG, parcours animé et moteur JavaScript pas à pas |
 | `../carte.html` | Page autonome, prête à intégrer |
 | `validation.json` | Protocole, effectifs, erreurs et bornes observées pour chaque produit |
 | `predictions_test.csv` | 70 lignes pour comparer prévision, observation et médiane, dossier par dossier |

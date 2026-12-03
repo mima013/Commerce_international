@@ -63,7 +63,25 @@ const paquet = JSON.parse(scripts[0][1]);
 const moteur = scripts[1][1];
 const contexte = {modeles: paquet.modeles, cas: JSON.parse(fs.readFileSync(0, "utf8"))};
 vm.createContext(contexte);
-const sortie = vm.runInContext(moteur + "\ncas.map(s => predireCascade(modeles, s))", contexte);
+vm.runInContext(moteur, contexte);
+// Un affichage différé de sept résultats précalculés ne respecte pas le mode pas à pas.
+const visites = [];
+const sondes = paquet.modeles.map(m => ({...m, get interception() {
+  visites.push(m.axe);
+  return m.interception;
+}}));
+const it = contexte.predireParEtapes(sondes, contexte.cas[0]);
+const verification = require("node:assert/strict");
+verification.equal(visites.length, 0);
+let precedent = null;
+for (let axe = 1; axe <= 7; axe++) {
+  const r = it.next().value;
+  verification.deepEqual(visites, Array.from({length: axe}, (_, i) => i + 1));
+  verification.equal(r.entree_amont, precedent);
+  precedent = r.prevision;
+}
+verification.equal(it.next().done, true);
+const sortie = contexte.cas.map(s => contexte.predireCascade(paquet.modeles, s));
 process.stdout.write(JSON.stringify(sortie));
 '''
         page = RACINE.parent / "carte.html"

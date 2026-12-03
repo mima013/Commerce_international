@@ -137,9 +137,12 @@ def exporter(sortie, modeles, rapport, details):
     integration = {"modeles": modeles, "validation": rapport, "exemples": exemples}
     web = RACINE / "web"
     page = (web / "carte.template.html").read_text(encoding="utf-8")
+    page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
+    page = page.replace("<!--CARTE-->", (web / "corridor.svg").read_text(encoding="utf-8"))
     page = page.replace("<!--DONNEES-->", texte_json(integration).replace("<", "\\u003c"))
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
-    page = page.replace("/*INTERFACE*/", (web / "interface.js").read_text(encoding="utf-8"))
+    interface = "\n".join((web / nom).read_text(encoding="utf-8") for nom in ["carte.js", "interface.js"])
+    page = page.replace("/*INTERFACE*/", interface)
     dossier_modeles = sortie / "previsions"
     noms = [f"{m['table']}.json" for m in modeles]
     for nom, modele in zip(noms, modeles, strict=True):
