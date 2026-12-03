@@ -1,0 +1,10 @@
+{
+  "produit": "cathode_cuivre",
+  "masse_nette_t": 22,
+  "prix_ref_usd_t": 9100,
+  "prime_usd_t": 30,
+  "taux_payabilite": 1,
+  "port_transit": "Durban",
+  "mode_paiement": "Lettre de crédit à paiement différé",
+  "date_lot": "2026-09-01"
+}

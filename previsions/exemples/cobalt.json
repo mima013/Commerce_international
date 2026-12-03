@@ -1,0 +1,10 @@
+{
+  "produit": "hydroxyde_cobalt",
+  "masse_nette_t": 20,
+  "prix_ref_usd_t": 31000,
+  "prime_usd_t": -150,
+  "taux_payabilite": 0.8,
+  "port_transit": "Dar es Salaam",
+  "mode_paiement": "Virement à échéance",
+  "date_lot": "2026-09-01"
+}
