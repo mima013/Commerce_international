@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 @media (max-width:720px){
   .brand em{display:none}
   .tb-nav a{padding:6px 7px;font-size:.68rem}
-  .tb-nav a[href="index.html"]{display:none}
+  .tb-nav a[href="editorial.html"]{display:none}
 }
 
 /* ---------- Intro ---------- */
@@ -221,14 +221,14 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
 
 <header class="topbar">
   <div class="shell tb">
-    <a class="brand" href="index-v2.html">
+    <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true"></span>
       <span><b>Cuivre &amp; cobalt</b><em>RDC → Côte d'Ivoire</em></span>
     </a>
     <nav class="tb-nav" aria-label="Pages du dossier">
-      <a href="index-v2.html">Explorateur</a>
+      <a href="index.html">Explorateur</a>
       <a href="carte.html" aria-current="page">Carte animée</a>
-      <a href="index.html">Version éditoriale</a>
+      <a href="editorial.html">Version éditoriale</a>
     </nav>
   </div>
 </header>
@@ -530,7 +530,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
             <h4>Documents</h4>
             <ul class="sim-docs" id="simDocs"><li>Certificat d'analyse</li><li>Certificat de poids</li></ul>
           </div>
-          <a class="sim-link" id="simLink" href="index-v2.html#axe-1">Ouvrir l'axe 01 en détail <span>→</span></a>
+          <a class="sim-link" id="simLink" href="index.html#axe-1">Ouvrir l'axe 01 en détail <span>→</span></a>
         </aside>
       </div>
 
@@ -579,7 +579,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
 <footer>
   <div class="shell foot">
     <span>Université Don Bosco de Lubumbashi · Master 2 Data Science · Commerce extérieur · Projet final 2026-2027</span>
-    <span><a href="index-v2.html">Explorateur des 7 axes</a> · <a href="index.html">Version éditoriale</a></span>
+    <span><a href="index.html">Explorateur des 7 axes</a> · <a href="editorial.html">Version éditoriale</a></span>
   </div>
 </footer>
 
@@ -758,7 +758,7 @@ function updatePanel(i){
   simText.textContent = s.text;
   simActors.innerHTML = s.actors.map(function(a){ return "<span>" + a + "</span>"; }).join("");
   simDocs.innerHTML = s.docs.map(function(d){ return "<li>" + d + "</li>"; }).join("");
-  simLink.href = "index-v2.html#axe-" + (i + 1);
+  simLink.href = "index.html#axe-" + (i + 1);
   simLink.innerHTML = "Ouvrir l'axe " + s.n + " en détail <span>→</span>";
 
   stepBtns.forEach(function(b, k){

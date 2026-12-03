@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 7 axes — Chaîne d'exportation cuivre &amp; cobalt | RDC → Côte d'Ivoire</title>
+<meta name="description" content="Les sept axes de la chaîne logistique d'exportation du cuivre et du cobalt, de la mine congolaise à l'usine ivoirienne : flux physiques, informations et documents, flux financiers.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --bg:#070b12;
+  --panel:#0d1522;
+  --panel-hi:#121d2d;
+  --line:rgba(152,176,210,.15);
+  --line-strong:rgba(152,176,210,.3);
+  --text:#e8eef7;
+  --soft:#c6d2e2;
+  --muted:#93a3b8;
+  --copper:#c98a5e;
+  --copper-2:#e7b48c;
+  --cobalt:#4e8bf0;
+  --jade:#4fb79a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  --max:1180px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--text);
+  background:
+    radial-gradient(1100px 720px at 10% -10%, rgba(78,139,240,.15), transparent 62%),
+    radial-gradient(900px 620px at 94% 4%, rgba(201,138,94,.11), transparent 60%),
+    radial-gradient(1200px 820px at 50% 112%, rgba(79,183,154,.07), transparent 62%),
+    var(--bg);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(201,138,94,.32);color:#fff}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img{max-width:100%}
+
+.wrap{width:min(100% - 48px, var(--max));margin-inline:auto}
+@media (max-width:640px){.wrap{width:calc(100% - 32px)}}
+
+/* ---------- Header ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  background:rgba(7,11,18,.62);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid transparent;
+  transition:background .3s ease, border-color .3s ease;
+}
+.topbar.scrolled{background:rgba(7,11,18,.9);border-bottom-color:var(--line)}
+.bar-inner{
+  width:min(100% - 48px, var(--max));margin-inline:auto;
+  min-height:66px;display:flex;align-items:center;gap:24px;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:30px;height:30px;flex:0 0 auto;border-radius:8px;
+  border:1px solid rgba(201,138,94,.45);
+  background:
+    repeating-linear-gradient(118deg, rgba(201,138,94,.85) 0 2px, transparent 2px 5px),
+    #101a29;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:.82rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.brand-txt em{
+  font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.jump{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+.jump a{
+  font-size:.7rem;letter-spacing:.09em;font-variant-numeric:tabular-nums;
+  color:var(--muted);padding:7px 9px;border-radius:7px;
+  border:1px solid transparent;transition:.25s ease;
+}
+.jump a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.jump a.active{color:#0b0f18;background:var(--copper-2);border-color:var(--copper-2);font-weight:600}
+.jump a.synth{padding-inline:12px;font-size:.66rem;text-transform:uppercase;letter-spacing:.13em}
+.progress{height:2px;background:transparent;overflow:hidden}
+.progress span{
+  display:block;height:100%;width:100%;
+  transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg, var(--cobalt), var(--copper));
+  transition:transform .12s linear;
+}
+@media (max-width:760px){
+  .bar-inner{gap:10px;min-height:60px}
+  .brand-txt em{display:none}
+  .jump a{padding:6px 5px;font-size:.66rem}
+  .jump a.synth{display:none}
+}
+@media (max-width:400px){
+  .brand-txt b{font-size:.72rem}
+  .jump a{padding:6px 4px;font-size:.62rem}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:132px 0 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--copper)}
+.hero-grid{
+  display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:start;
+  margin-top:26px;
+}
+h1{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.5rem,5vw,4.1rem);
+  line-height:1.02;letter-spacing:-.022em;
+  margin-top:22px;
+}
+h1 .accent{color:var(--copper-2);font-style:italic}
+.hero-lead{
+  margin-top:26px;max-width:46ch;color:var(--soft);
+  font-size:clamp(1rem,1.15vw,1.08rem);
+}
+.hero-lead strong{color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{
+  font-size:.72rem;color:var(--soft);
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.025);
+}
+.chip i{font-style:normal;color:var(--copper);margin-right:6px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:10px;font-size:.85rem;font-weight:600;
+  border:1px solid transparent;transition:.25s ease;
+}
+.btn-primary{background:var(--copper-2);color:#141009}
+.btn-primary:hover{background:#f2c8a6;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--copper);color:var(--copper-2)}
+
+/* Route card */
+.route-card{
+  border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(165deg, rgba(19,30,46,.92), rgba(11,18,29,.92));
+  padding:24px 24px 18px;
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.9);
+}
+.route-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.route-head .kicker{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.route-head strong{font-family:var(--serif);font-size:1.16rem;font-weight:400;color:var(--copper-2)}
+.route{position:relative;margin-top:6px}
+.route li{
+  position:relative;display:flex;align-items:baseline;gap:10px;
+  padding:11px 0 11px 22px;
+}
+.route li::before{
+  content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;
+  background:#22304a;border:1px solid var(--line-strong);
+}
+.route li::after{content:"";position:absolute;left:3px;top:26px;bottom:-4px;width:1px;background:var(--line)}
+.route li:last-child::after{display:none}
+.route li b{font-size:.86rem;font-weight:600;color:var(--soft)}
+.route li em{display:block;font-style:normal;font-size:.72rem;color:var(--muted);line-height:1.4;margin-top:1px}
+.route li .mode{
+  margin-left:auto;flex:0 0 auto;font-size:.56rem;letter-spacing:.14em;
+  text-transform:uppercase;color:#8ea6c4;border:1px solid var(--line);border-radius:5px;padding:2px 6px;
+}
+.route li.mer::before{background:var(--cobalt);border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(78,139,240,.14)}
+.route li.mer .mode{color:#a9c6f8;border-color:rgba(78,139,240,.4)}
+.route-note{
+  margin-top:12px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:.7rem;color:var(--muted);letter-spacing:.02em;
+}
+
+@media (max-width:940px){
+  .hero{padding-top:104px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .route-card{max-width:540px}
+}
+@media (max-width:420px){
+  .brand-txt{display:none}
+  .jump a{padding:6px 5px}
+}
+
+/* ---------- Chain ---------- */
+.chain-block{margin-top:58px}
+.chain{
+  display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:6px;scrollbar-width:thin;
+}
+.chev{
+  position:relative;flex:1 1 0;min-width:148px;scroll-snap-align:start;
+  height:94px;padding:16px 14px 14px 30px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
+  background:linear-gradient(150deg,#16273f,#1b3557);
+  transition:filter .3s ease, opacity .3s ease;
+}
+.chev:first-child{clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)}
+.chev:hover{filter:brightness(1.28)}
+.chev:nth-child(1){background:linear-gradient(150deg,#14243a,#182f4c)}
+.chev:nth-child(2){background:linear-gradient(150deg,#152741,#1a3354)}
+.chev:nth-child(3){background:linear-gradient(150deg,#162a46,#1b385d)}
+.chev:nth-child(4){background:linear-gradient(150deg,#172e4d,#1c3d66)}
+.chev:nth-child(5){background:linear-gradient(150deg,#183356,#1c4472)}
+.chev:nth-child(6){background:linear-gradient(150deg,#19385e,#1c4a7c)}
+.chev:nth-child(7){background:linear-gradient(150deg,#1a3d66,#1b5187)}
+.chev .n{
+  width:20px;height:20px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:.62rem;font-weight:600;font-variant-numeric:tabular-nums;
+  color:var(--copper-2);border:1px solid rgba(231,180,140,.55);
+  background:rgba(7,11,18,.35);
+}
+.chev .t{font-size:.72rem;line-height:1.3;color:#cfdcee;letter-spacing:.01em}
+
+.ribbons{display:grid;gap:7px;margin-top:16px}
+.ribbon{
+  display:flex;align-items:center;gap:16px;
+  border-radius:9px;padding:10px 16px;
+  font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid transparent;
+}
+.ribbon b{font-size:.66rem;letter-spacing:.16em;min-width:104px}
+.ribbon span{text-transform:none;letter-spacing:.01em;font-size:.78rem;color:rgba(255,255,255,.72)}
+.ribbon.phys{background:rgba(78,139,240,.12);border-color:rgba(78,139,240,.3);color:#a9c6f8}
+.ribbon.info{background:rgba(79,183,154,.1);border-color:rgba(79,183,154,.28);color:#9fdfcd}
+.ribbon.fin{background:rgba(201,138,94,.11);border-color:rgba(201,138,94,.3);color:#edc3a2}
+@media (max-width:760px){
+  .ribbon{align-items:flex-start;flex-direction:column;gap:2px}
+  .ribbon b{min-width:0}
+}
+
+/* ---------- Sections ---------- */
+section{scroll-margin-top:96px}
+.section{padding:96px 0 0}
+.section-head{max-width:70ch}
+.kicker{
+  display:inline-block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);
+  margin-bottom:14px;
+}
+h2{
+  font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.12;
+  font-size:clamp(1.75rem,3.1vw,2.35rem);
+}
+.lead{color:var(--soft);margin-top:14px;max-width:62ch}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:38px;align-items:start}
+@media (max-width:900px){.two-col{grid-template-columns:1fr;gap:30px}}
+.prose p{color:var(--soft);font-size:.96rem;margin-bottom:16px;max-width:58ch}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:#fff;font-weight:600}
+
+/* Fiche du cas */
+.fiche{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.022);
+}
+.fiche-head{
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  display:flex;justify-content:space-between;gap:10px;
+}
+.fiche dl{margin:0;display:grid;grid-template-columns:1fr 1fr}
+.fiche .row{padding:15px 20px;border-bottom:1px solid rgba(152,176,210,.09)}
+.fiche .row:nth-child(odd){border-right:1px solid rgba(152,176,210,.09)}
+.fiche dt{font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fiche dd{margin:0;font-size:.82rem;color:var(--soft);line-height:1.5}
+.fiche .row:nth-last-child(-n+2){border-bottom:none}
+@media (max-width:560px){
+  .fiche dl{grid-template-columns:1fr}
+  .fiche .row:nth-child(odd){border-right:none}
+  .fiche .row:nth-last-child(2){border-bottom:1px solid rgba(152,176,210,.09)}
+}
+
+/* ---------- Axis ---------- */
+.axis{padding:78px 0 0}
+.axis-head{
+  display:grid;grid-template-columns:92px 1fr;gap:26px;
+  border-top:1px solid var(--line);padding-top:42px;
+}
+.axis-num{
+  font-family:var(--serif);font-size:clamp(2.6rem,4.4vw,3.6rem);line-height:1;
+  color:var(--copper);opacity:.92;letter-spacing:-.03em;
+}
+.axis-tag{
+  display:flex;align-items:center;gap:9px;
+  font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+.axis-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--copper);flex:0 0 auto}
+.axis-tag.ci::before{background:var(--jade)}
+.axis-tag.corridor::before{background:var(--cobalt)}
+.axis h2{margin-top:12px}
+.axis .lead{margin-top:12px}
+.axis-body{
+  display:grid;grid-template-columns:92px 1fr;gap:26px;margin-top:34px;
+}
+.axis-body > .inner{min-width:0;display:grid;gap:34px}
+.axis-body > .inner > *{min-width:0}
+@media (max-width:760px){
+  .axis-head{grid-template-columns:1fr;gap:14px;padding-top:34px}
+  .axis-num{font-size:2.4rem}
+  .axis-body{grid-template-columns:1fr;margin-top:26px}
+  .axis-body > div[aria-hidden="true"]{display:none}
+}
+
+/* Steps */
+.steps{counter-reset:step}
+.steps li{
+  counter-increment:step;position:relative;
+  padding:0 0 20px 36px;border-left:1px solid var(--line);margin-left:10px;
+}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps li::before{
+  content:counter(step,decimal-leading-zero);
+  position:absolute;left:-11px;top:-2px;
+  width:24px;height:22px;border-radius:50%;
+  display:grid;place-items:center;
+  font-size:.58rem;font-weight:600;font-variant-numeric:tabular-nums;
+  color:var(--copper-2);background:#0c1421;border:1px solid rgba(201,138,94,.4);
+}
+.steps b{display:block;font-size:.9rem;font-weight:600;color:#fff;margin-bottom:2px}
+.steps p{font-size:.88rem;color:var(--muted);line-height:1.55;max-width:64ch}
+
+/* Flows */
+.flows{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.flows{grid-template-columns:1fr}}
+.flow{
+  position:relative;border:1px solid var(--line);border-radius:13px;
+  padding:20px 18px 18px;background:rgba(255,255,255,.022);
+  transition:border-color .3s ease, transform .3s ease, background .3s ease;
+}
+.flow:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgba(255,255,255,.04)}
+.flow::before{content:"";position:absolute;left:18px;top:0;width:30px;height:2px;border-radius:2px}
+.flow.phys::before{background:var(--cobalt)}
+.flow.info::before{background:var(--jade)}
+.flow.fin::before{background:var(--copper)}
+.flow h3{
+  font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.flow h3 i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.flow.phys h3 i{background:var(--cobalt)}
+.flow.info h3 i{background:var(--jade)}
+.flow.fin h3 i{background:var(--copper)}
+.flow p{font-size:.84rem;color:var(--soft);line-height:1.55}
+
+/* Axis footer blocks */
+.axis-foot{display:grid;grid-template-columns:1fr 1fr;gap:30px 44px}
+@media (max-width:760px){.axis-foot{grid-template-columns:1fr;gap:26px}}
+.block h4{
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);
+  font-weight:600;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{
+  font-size:.72rem;color:var(--soft);padding:4px 9px;border-radius:6px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(152,176,210,.13);
+}
+ul.docs li,ul.watch li{
+  font-size:.82rem;color:var(--muted);line-height:1.5;
+  padding-left:14px;position:relative;margin-bottom:7px;
+}
+ul.docs li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--line-strong)}
+ul.watch li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:1px;background:rgba(201,138,94,.65)}
+ul.data-list li{font-size:.82rem;margin-bottom:10px;line-height:1.5}
+ul.data-list b{display:block;font-weight:500;color:var(--soft)}
+ul.data-list em{font-style:normal;color:var(--muted);font-size:.79rem}
+ul.data-list em::before{content:"→ ";color:var(--copper)}
+
+/* Note / encadré */
+.note{
+  border-left:2px solid var(--copper);border-radius:0 10px 10px 0;
+  background:rgba(201,138,94,.07);
+  padding:16px 20px;font-size:.82rem;color:var(--soft);line-height:1.6;
+}
+.note strong{color:var(--copper-2);font-weight:600;display:block;margin-bottom:5px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+.axis-body > .inner > .note{margin-top:-6px}
+
+/* Corridors table inside axis 4 */
+.subhead{
+  font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:12px;
+}
+
+/* ---------- Chaîne observée ---------- */
+.obs-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}
+.obs-step{
+  position:relative;min-width:0;border:1px solid var(--line);border-radius:12px;
+  padding:16px 14px;background:rgba(255,255,255,.022);
+}
+.obs-step .k{font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.obs-step b{display:block;font-size:.85rem;font-weight:600;color:#fff;margin:6px 0 4px;line-height:1.3}
+.obs-step p{font-size:.75rem;color:var(--muted);line-height:1.45}
+.obs-step::after{
+  content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);
+  color:var(--copper);font-size:.8rem;line-height:1;
+}
+.obs-step:last-child::after{display:none}
+@media (max-width:1040px){
+  .obs-flow{grid-template-columns:repeat(2,1fr)}
+  .obs-step::after{display:none}
+}
+@media (max-width:560px){.obs-flow{grid-template-columns:1fr}}
+
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
+.stat{
+  border:1px solid rgba(201,138,94,.24);border-radius:12px;padding:18px;
+  background:linear-gradient(160deg, rgba(201,138,94,.08), rgba(255,255,255,.012));
+}
+.stat b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--copper-2);line-height:1.08}
+.stat span{display:block;font-size:.73rem;color:var(--muted);margin-top:7px;line-height:1.45}
+
+/* ---------- Synthesis ---------- */
+.table-wrap{
+  border:1px solid var(--line);border-radius:16px;overflow:auto;min-width:0;max-width:100%;
+  background:rgba(255,255,255,.018);margin-top:30px;
+}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.86rem}
+th{
+  text-align:left;padding:14px 18px;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;background:rgba(255,255,255,.03);
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:15px 18px;border-bottom:1px solid rgba(152,176,210,.08);color:var(--muted);vertical-align:top;line-height:1.5}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s ease}
+tbody tr:hover{background:rgba(255,255,255,.028)}
+td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+td:first-child span{color:var(--copper);margin-right:10px;font-variant-numeric:tabular-nums;font-size:.76rem}
+td:last-child{color:var(--soft)}
+table.corridors{min-width:600px;font-size:.82rem}
+table.corridors td:first-child{white-space:normal}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px;margin-top:26px}
+.kpi{
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  background:rgba(255,255,255,.022);
+}
+.kpi span{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:6px}
+.kpi p{font-size:.83rem;color:var(--soft);line-height:1.5}
+
+/* ---------- Footer ---------- */
+footer{margin-top:96px;border-top:1px solid var(--line);padding:40px 0 60px}
+.foot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:22px}}
+.foot-grid h5{
+  margin:0 0 8px;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;
+}
+.foot-grid p{font-size:.76rem;color:var(--muted);line-height:1.65;max-width:60ch}
+.foot-bottom{
+  margin-top:30px;padding-top:18px;border-top:1px solid rgba(152,176,210,.1);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.7rem;color:rgba(147,163,184,.75);
+}
+
+/* ---------- Reveal ---------- */
+html.js .reveal{opacity:0;transform:translateY(18px)}
+html.js .reveal.in{
+  opacity:1;transform:none;
+  transition:opacity .75s cubic-bezier(.22,.61,.36,1), transform .75s cubic-bezier(.22,.61,.36,1);
+  transition-delay:var(--d,0s);
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none}
+  .flow:hover,.btn-primary:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <div class="bar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt">
+        <b>Chaîne d'exportation</b>
+        <em>Cuivre &amp; cobalt · RDC → Côte d'Ivoire</em>
+      </span>
+    </a>
+    <nav class="jump" aria-label="Accès direct aux sept axes">
+      <a href="#a1">01</a>
+      <a href="#a2">02</a>
+      <a href="#a3">03</a>
+      <a href="#a4">04</a>
+      <a href="#a5">05</a>
+      <a href="#a6">06</a>
+      <a href="#a7">07</a>
+      <a href="#synthese" class="synth">Synthèse</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Projet final · Commerce extérieur · M2 Data Science</span>
+        <h1>Les <span class="accent">sept axes</span> de la chaîne d'exportation</h1>
+        <p class="hero-lead">
+          Du minerai du Haut-Katanga à l'usine d'Abidjan, un conteneur de cathodes de cuivre
+          et d'hydroxyde de cobalt traverse <strong>sept maillons</strong>, deux États membres
+          de l'OHADA et trois familles de flux qui circulent en parallèle.
+        </p>
+        <div class="chips">
+          <span class="chip"><i>◆</i>CIF Abidjan · Incoterms 2020</span>
+          <span class="chip"><i>◆</i>Crédit documentaire · UCP 600</span>
+          <span class="chip"><i>◆</i>Corridor Sud via Durban</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#a1">Explorer les sept axes</a>
+          <a class="btn btn-ghost" href="#chaine">Fiche du cas</a>
+        </div>
+      </div>
+
+      <aside class="route-card" aria-label="Itinéraire de référence">
+        <div class="route-head">
+          <span class="kicker">Itinéraire de référence</span>
+          <strong>Corridor Sud</strong>
+        </div>
+        <ol class="route">
+          <li><b>Lubumbashi</b><em>Usine — lot pesé, analysé, conteneur scellé</em><span class="mode">route</span></li>
+          <li><b>Kasumbalesa</b><em>Sortie de la RDC, contrôle des scellés</em><span class="mode">route</span></li>
+          <li><b>Zambie · Zimbabwe</b><em>Transit, garanties et passages de frontières</em><span class="mode">route</span></li>
+          <li><b>Durban</b><em>Terminal portuaire et mise à quai</em><span class="mode">route</span></li>
+          <li class="mer"><b>Durban → Abidjan</b><em>Fret maritime, connaissement et assurance</em><span class="mode">mer</span></li>
+          <li><b>Abidjan</b><em>Dédouanement, mainlevée, livraison à l'usine</em><span class="mode">route</span></li>
+        </ol>
+        <p class="route-note">Alternatives étudiées : Dar es Salaam · Beira · Lobito</p>
+      </aside>
+    </div>
+
+    <div class="chain-block reveal">
+      <nav class="chain" aria-label="Les sept axes de la chaîne">
+        <a class="chev" href="#a1"><span class="n">1</span><span class="t">Production &amp; préparation du lot</span></a>
+        <a class="chev" href="#a2"><span class="n">2</span><span class="t">Contrat &amp; conformité commerciale</span></a>
+        <a class="chev" href="#a3"><span class="n">3</span><span class="t">Formalités d'exportation (RDC)</span></a>
+        <a class="chev" href="#a4"><span class="n">4</span><span class="t">Transport terrestre &amp; transit</span></a>
+        <a class="chev" href="#a5"><span class="n">5</span><span class="t">Fret maritime &amp; assurance</span></a>
+        <a class="chev" href="#a6"><span class="n">6</span><span class="t">Importation &amp; dédouanement (CI)</span></a>
+        <a class="chev" href="#a7"><span class="n">7</span><span class="t">Livraison &amp; clôture financière</span></a>
+      </nav>
+
+      <div class="ribbons">
+        <div class="ribbon phys"><b>Flux physiques</b><span>la marchandise — de la mine à l'usine de l'acheteur</span></div>
+        <div class="ribbon info"><b>Information</b><span>contrats, certificats, déclarations, B/L, mainlevées</span></div>
+        <div class="ribbon fin"><b>Flux financiers</b><span>lettre de crédit, taxes et redevances, fret, assurance, règlement</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CADRE ================= -->
+<section class="section" id="chaine">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Cadre du cas</span>
+      <h2>Comment lire la chaîne</h2>
+      <p class="lead">
+        La chaîne se lit comme une succession de sept axes, de la mine à l'usine de l'acheteur.
+        Trois familles de flux circulent en parallèle : la marchandise, l'information et les
+        documents qui l'accompagnent ou la représentent, et l'argent qui la rémunère ou finance
+        son parcours.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div class="prose reveal">
+        <p>
+          Chaque axe est présenté avec son <strong>déroulé logique</strong>, puis ses trois familles
+          de flux. Les documents et organismes cités sont ceux du dossier de référence ; ils
+          indiquent où chaque donnée est produite, par qui et à quel moment de la chaîne.
+        </p>
+        <p>
+          Le pays acheteur a été tiré parmi les États membres de l'OHADA : la
+          <strong>Côte d'Ivoire</strong> (port d'Abidjan). La RDC et la Côte d'Ivoire appliquent le
+          même droit des affaires uniforme, ce qui harmonise le contrat de vente, les sûretés,
+          l'arbitrage et la comptabilité (SYSCOHADA) et rend les transactions comparables.
+        </p>
+        <p>
+          L'enjeu du terrain de jeu data scientist est double : disposer de la
+          <strong>cartographie des flux et des acteurs</strong>, puis mesurer chaque maillon —
+          délais, coûts, conformité, écarts de prix — pour comparer, prévoir et détecter les
+          anomalies.
+        </p>
+      </div>
+
+      <aside class="fiche reveal" style="--d:.08s">
+        <div class="fiche-head"><span>Hypothèses du cas de référence</span><span>2026</span></div>
+        <dl>
+          <div class="row"><dt>Exportateur</dt><dd>Producteur-affineur industriel installé au Haut-Katanga / Lualaba (Lubumbashi, Kolwezi), société de droit congolais.</dd></div>
+          <div class="row"><dt>Acheteur</dt><dd>Importateur industriel / négociant basé à Abidjan — OHADA, UEMOA, CEDEAO ; monnaie XOF.</dd></div>
+          <div class="row"><dt>Produits</dt><dd>Cathodes de cuivre (grade A) et cobalt sous forme d'hydroxyde ou de métal ; les concentrés sont exclus du cas.</dd></div>
+          <div class="row"><dt>Conditionnement</dt><dd>Conteneurs 20 pieds plombés : cathodes en paquets sanglés, hydroxyde en sacs jumbo (big bags).</dd></div>
+          <div class="row"><dt>Incoterm</dt><dd>CIF Abidjan (Incoterms 2020) comme référence ; variantes CIP ou FCA Lubumbashi.</dd></div>
+          <div class="row"><dt>Itinéraire</dt><dd>Corridor Sud : Kasumbalesa, Zambie, Zimbabwe, Afrique du Sud, Durban, puis fret maritime vers Abidjan.</dd></div>
+          <div class="row"><dt>Paiement</dt><dd>Crédit documentaire irrévocable et confirmé (règles UCP 600), en dollars américains.</dd></div>
+          <div class="row"><dt>Cadre juridique</dt><dd>OHADA : vente, sûretés, arbitrage CCJA ; plus Incoterms et UCP 600.</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AXE 1 ================= -->
+<article class="axis" id="a1">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">01</div>
+      <div>
+        <div class="axis-tag">RDC · Haut-Katanga / Lualaba</div>
+        <h2>Production &amp; préparation du lot</h2>
+        <p class="lead">
+          Tout commence à l'usine : le minerai devient un produit marchand, puis un lot identifié,
+          pesé, analysé et scellé.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Traitement du minerai</b><p>Extraction par solvant et électrolyse pour les cathodes de cuivre ; précipitation de l'hydroxyde de cobalt.</p></li>
+          <li><b>Constitution du lot</b><p>Tonnage destiné à l'export, tolérance de quantité, numérotation du lot et des unités de conditionnement.</p></li>
+          <li><b>Échantillonnage contradictoire</b><p>Échantillon scellé, prélevé en présence des services concernés et d'un inspecteur indépendant.</p></li>
+          <li><b>Analyse en laboratoire</b><p>Teneurs, impuretés, humidité ; émission du certificat d'analyse et du certificat de poids.</p></li>
+          <li><b>Conditionnement</b><p>Conteneurs de 20 pieds plombés : cathodes en paquets sanglés, hydroxyde de cobalt en big bags.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Matière première puis produit raffiné, jusqu'au conteneur scellé prêt à quitter l'usine.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Rapport d'échantillonnage, certificat d'analyse et de poids, dossier de traçabilité du lot.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Coûts de production, redevances minières et, le cas échéant, préfinancement par l'acheteur ou un négociant.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>Exportateur</span><span>Inspecteurs indépendants</span><span>Laboratoires</span><span>Services miniers</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Pièces &amp; documents</h4>
+            <ul class="docs">
+              <li>Rapport d'échantillonnage et procès-verbal de scellage</li>
+              <li>Certificat d'analyse (CoA) et certificat de poids</li>
+              <li>Dossier de traçabilité du lot</li>
+              <li>Fiche de données de sécurité (hydroxyde de cobalt)</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Tonnage, teneurs, impuretés, humidité</b><em>contrôle statistique de la qualité</em></li>
+              <li><b>Numéros de lot et de scellés</b><em>traçabilité, détection des ruptures de scellé</em></li>
+              <li><b>Dates de production</b><em>prévision de disponibilité et de production</em></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Points de vigilance</h4>
+            <ul class="watch">
+              <li>Écart de qualité ou de poids entre l'expédition et l'arrivée</li>
+              <li>Échantillon scellé de référence et laboratoire arbitre en cas de litige</li>
+              <li>Diligence raisonnable sur l'origine et l'éthique (lignes directrices OCDE)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= AXE 2 ================= -->
+<article class="axis" id="a2">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">02</div>
+      <div>
+        <div class="axis-tag">RDC ↔ Côte d'Ivoire · Droit OHADA</div>
+        <h2>Contrat &amp; conformité commerciale</h2>
+        <p class="lead">
+          Le lot devient une transaction : un contrat de vente unique en droit OHADA fixe le prix,
+          la qualité, l'Incoterm et le mode de paiement.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Demande d'offre et offre</b><p>Produit et qualité, quantité et tolérance, Incoterm envisagé, calendrier de livraison.</p></li>
+          <li><b>Contrat de vente (SPA)</b><p>Prix indexé sur le LME pour le cuivre ou une cotation spécialisée pour le cobalt, prime ou décote, période de cotation, clause d'arbitrage CCJA.</p></li>
+          <li><b>Vérification des contreparties</b><p>KYC, lutte anti-blanchiment et diligence raisonnable documentée sur l'origine, surtout pour le cobalt.</p></li>
+          <li><b>Facture pro forma et ouverture du crédit</b><p>L'acheteur demande l'ouverture d'un crédit documentaire irrévocable et confirmé, conforme aux règles UCP 600.</p></li>
+          <li><b>Couvertures</b><p>Couverture du prix sur le marché à terme et du risque de change entre USD et franc CFA.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Échantillons de référence envoyés à l'acheteur ; inspection préalable éventuelle sur site.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Offre, contrat (SPA), facture pro forma, dossier KYC, déclaration de diligence, fiche de données de sécurité.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Négociation du prix, lettre de crédit comme garantie de paiement, couvertures de prix et de change.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>Exportateur</span><span>Acheteur</span><span>Banques</span><span>LME / Fastmarkets</span><span>CCJA</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Pièces &amp; documents</h4>
+            <ul class="docs">
+              <li>Offre et contrat de vente (SPA)</li>
+              <li>Facture pro forma</li>
+              <li>Dossier KYC et déclaration de diligence raisonnable</li>
+              <li>Demande d'ouverture de crédit (SWIFT MT700)</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Prix, primes, volumes, Incoterm, périodes de cotation</b><em>modélisation des prix, détection d'écarts anormaux</em></li>
+              <li><b>Dossiers KYC et historique des transactions</b><em>score de risque de contrepartie</em></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Points de vigilance</h4>
+            <ul class="watch">
+              <li>Non-conformité documentaire : crédit refusé par la banque</li>
+              <li>Fraude documentaire et risque de contrepartie</li>
+              <li>Risque de prix et de change entre l'offre et le règlement</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= AXE 3 ================= -->
+<article class="axis" id="a3">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">03</div>
+      <div>
+        <div class="axis-tag">RDC · Administration &amp; douane</div>
+        <h2>Formalités d'exportation</h2>
+        <p class="lead">
+          L'axe administrativement le plus dense : titres, quotas, certificats et déclarations
+          conditionnent la sortie du territoire.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Titres et agréments</b><p>Licence d'exportation, agréments du CAMI, situation fiscale de l'exportateur.</p></li>
+          <li><b>Quota et déclarations</b><p>Allocation de quota ARECOMS pour le cobalt, déclarations d'origine et de vente.</p></li>
+          <li><b>Redevances et frais</b><p>Redevance préalable du cobalt, droits de sortie, notes de perception de la DGRAD.</p></li>
+          <li><b>Certificats</b><p>Certificat d'origine (CEEC), certificat de contrôle qualité (OCC), certificat de radioactivité (CGEA).</p></li>
+          <li><b>Déclaration de sortie</b><p>Déclaration en douane (DGDA), contrôle, bon à enlever et mainlevée du lot scellé.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Pointage, contrôle, scellage et pesage du lot avant le départ du site.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Quota, déclarations, licence d'exportation, certificats, déclaration en douane, bon à enlever.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Redevance préalable (cobalt), droits de sortie et frais de certification.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>ARECOMS</span><span>CEEC</span><span>OCC</span><span>CGEA</span><span>DGDA</span><span>DGI</span><span>DGRAD</span><span>Transitaire</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Pièces &amp; documents</h4>
+            <ul class="docs">
+              <li>Allocation de quota et déclarations ARECOMS</li>
+              <li>Licence d'exportation et notes de perception</li>
+              <li>Certificat d'origine CEEC, certificat OCC, certificat CGEA</li>
+              <li>Déclaration de sortie et bon à enlever</li>
+              <li>Facture commerciale et liste de colisage</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Délais de certification, quotas utilisés, redevances, rejets</b><em>analyse des goulots, prévision d'utilisation des quotas</em></li>
+              <li><b>Dates et numéros de déclaration</b><em>reconstitution du délai administratif par axe</em></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Points de vigilance</h4>
+            <ul class="watch">
+              <li>Changement réglementaire : quotas, redevances, interdictions</li>
+              <li>Retards de certification et de délivrance des quittances</li>
+              <li>Contrôle de radioactivité, particulier pour l'hydroxyde de cobalt</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="note reveal" style="--d:.16s">
+          <strong>Cadre réglementaire mouvant</strong>
+          Exportations de cobalt suspendues de février à octobre 2025, puis remplacées par un système
+          de quotas gérés par l'ARECOMS — plafond annoncé d'environ 96 600 t/an pour 2026-2027 — avec
+          redevance prépayée de 10 % sur les quotas alloués et quittance libératoire avant le
+          dédouanement. L'exportation des concentrés a par ailleurs été annoncée interdite début
+          août 2026, ce qui oriente le cas vers les produits raffinés. À vérifier auprès des textes
+          officiels avant toute publication.
+        </aside>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= AXE 4 ================= -->
+<article class="axis" id="a4">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">04</div>
+      <div>
+        <div class="axis-tag corridor">Corridor Sud · Zambie, Zimbabwe, Afrique du Sud</div>
+        <h2>Transport terrestre &amp; transit</h2>
+        <p class="lead">
+          Le conteneur scellé traverse quatre pays avant la mer. C'est l'axe le plus long et le
+          plus exposé aux aléas.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Départ de Lubumbashi</b><p>Camion ou rail (SNCC) vers la frontière de Kasumbalesa.</p></li>
+          <li><b>Sortie de la RDC</b><p>Contrôle des scellés numérotés et déclaration de transit.</p></li>
+          <li><b>Traversée Zambie → Zimbabwe</b><p>Régimes et garanties de transit, contrôles à chaque frontière, stockage temporaire éventuel.</p></li>
+          <li><b>Entrée en Afrique du Sud</b><p>Acheminement vers Durban et réception au terminal portuaire.</p></li>
+          <li><b>Pilotage du dossier</b><p>Transitaire, suivi GPS ou scellés électroniques ; toute rupture de scellé déclenche un contrôle.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Camion ou rail, passages de frontières, stockage temporaire, jusqu'au terminal de Durban.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Lettre de voiture, déclarations et garanties de transit, manifeste routier.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Frais de transport, cautions de transit, frais de frontière, surestaries éventuelles.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>Transporteurs routiers</span><span>SNCC (rail)</span><span>Transitaire</span><span>Douanes de transit</span><span>Terminal de Durban</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Positions GPS, temps d'attente aux frontières, coûts</b><em>prédiction des délais, choix optimal de corridor</em></li>
+              <li><b>Événements sur scellés</b><em>détection des ruptures et des contrôles inhabituels</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reveal" style="--d:.16s">
+          <p class="subhead">Quatre corridors d'évacuation comparés</p>
+          <div class="table-wrap">
+            <table class="corridors">
+              <thead>
+                <tr><th>Corridor</th><th>Port</th><th>Atouts</th><th>Limites / points d'attention</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Sud <em>(référence)</em></td><td>Durban</td><td>Port très équipé, services maritimes fréquents, réseau routier dense.</td><td>Distance importante, plusieurs frontières, coûts de transit élevés.</td></tr>
+                <tr><td>Est</td><td>Dar es Salaam</td><td>Accès à l'océan Indien, chemin plus court vers l'Asie.</td><td>Moins adapté à l'Atlantique : transbordement nécessaire pour Abidjan.</td></tr>
+                <tr><td>Sud-Est</td><td>Beira</td><td>Alternative de désengorgement du corridor Sud.</td><td>Capacité et services plus limités.</td></tr>
+                <tr><td>Ouest</td><td>Lobito</td><td>Accès direct à l'Atlantique, donc plus proche d'Abidjan.</td><td>Infrastructure en développement, connexion côté RDC à confirmer.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= AXE 5 ================= -->
+<article class="axis" id="a5">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">05</div>
+      <div>
+        <div class="axis-tag corridor">Durban → Abidjan · CIF / Incoterms 2020</div>
+        <h2>Fret maritime &amp; assurance</h2>
+        <p class="lead">
+          En mer, le connaissement devient à la fois preuve de prise en charge, contrat de
+          transport et titre représentatif de la marchandise.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Entrée au terminal de Durban</b><p>Réception du conteneur, formalités de sortie, mise à quai.</p></li>
+          <li><b>Chargement</b><p>Conteneur arrimé, plan de chargement et manifeste transmis.</p></li>
+          <li><b>Émission du connaissement</b><p>Booking confirmé puis B/L remis au chargeur : preuve de prise en charge et titre de transport.</p></li>
+          <li><b>Assurance de la cargaison</b><p>Sous CIF, le vendeur assure : clauses Institute Cargo Clauses, couverture usuelle de 110 % de la valeur CIF.</p></li>
+          <li><b>Traversée et avis d'arrivée</b><p>Navire de Durban à Abidjan, transbordement possible ; l'émission du B/L déclenche la présentation des documents à la banque.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Navire de Durban à Abidjan, avec transbordement éventuel.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Booking, connaissement (B/L), certificat d'assurance, manifeste, avis d'arrivée.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Fret maritime, frais de terminal et prime d'assurance.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>Compagnie maritime</span><span>Terminal de Durban</span><span>Assureur / courtier</span><span>Banque de l'exportateur</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Pièces &amp; documents</h4>
+            <ul class="docs">
+              <li>Booking et instructions d'expédition</li>
+              <li>Connaissement maritime (B/L)</li>
+              <li>Certificat d'assurance</li>
+              <li>Manifeste et avis d'arrivée</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Horaires, retards, taux de fret, B/L</b><em>prévision de l'heure d'arrivée et coût par tonne</em></li>
+              <li><b>Dates d'émission des documents</b><em>mesure du délai entre embarquement et paiement</em></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Points de vigilance</h4>
+            <ul class="watch">
+              <li>Perte ou dommage en transport</li>
+              <li>B/L non conforme : refus du crédit documentaire</li>
+              <li>Surestaries et frais de terminal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= AXE 6 ================= -->
+<article class="axis" id="a6">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">06</div>
+      <div>
+        <div class="axis-tag ci">Côte d'Ivoire · Abidjan, GUCE-CI</div>
+        <h2>Importation &amp; dédouanement</h2>
+        <p class="lead">
+          À Abidjan, l'importateur reprend la main : déclaration, domiciliation, contrôles,
+          droits et taxes, puis mainlevée.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Arrivée au Port autonome d'Abidjan</b><p>Déchargement du navire et stockage au terminal.</p></li>
+          <li><b>Déclaration d'importation</b><p>Dépôt par un commissionnaire agréé, via le guichet unique GUCE-CI et le système douanier.</p></li>
+          <li><b>Domiciliation bancaire</b><p>Enregistrement de l'opération auprès de la banque de l'acheteur, selon la réglementation de change applicable.</p></li>
+          <li><b>Contrôles</b><p>Vérification documentaire, éventuellement contrôle physique et prélèvement d'échantillons.</p></li>
+          <li><b>Liquidation et mainlevée</b><p>Droits et taxes acquittés, quittance, bon à enlever, livraison au transporteur local.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Déchargement, stockage au terminal, contrôle puis enlèvement.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Déclaration d'importation, B/L original, facture, certificat d'origine, domiciliation bancaire, mainlevée.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Droits et taxes à l'importation, frais portuaires, surestaries éventuelles.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>Douane ivoirienne (DGD)</span><span>GUCE-CI</span><span>Port autonome d'Abidjan</span><span>Commissionnaire en douane</span><span>Banque de l'acheteur</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Pièces &amp; documents</h4>
+            <ul class="docs">
+              <li>Déclaration d'importation et quittance de droits</li>
+              <li>Connaissement original et facture commerciale</li>
+              <li>Certificat d'origine</li>
+              <li>Domiciliation bancaire de l'importation</li>
+              <li>Bon à enlever / mainlevée</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Déclarations, valeurs, classification tarifaire</b><em>détection d'anomalies et de sous-évaluation</em></li>
+              <li><b>Flux déclarés par la RDC et par la Côte d'Ivoire</b><em>analyse miroir et qualité des données du commerce extérieur</em></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Points de vigilance</h4>
+            <ul class="watch">
+              <li>Classement tarifaire et valeur déclarée contestés</li>
+              <li>Retards de mainlevée et surestaries portuaires</li>
+              <li>Écart entre statistiques d'exportation et d'importation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= AXE 7 ================= -->
+<article class="axis" id="a7">
+  <div class="wrap">
+    <header class="axis-head reveal">
+      <div class="axis-num">07</div>
+      <div>
+        <div class="axis-tag ci">Abidjan → usine · Clôture de l'opération</div>
+        <h2>Livraison &amp; clôture financière</h2>
+        <p class="lead">
+          Le conteneur arrive à l'usine et la chaîne se referme : réception contradictoire,
+          facture finale, solde et rapatriement des recettes.
+        </p>
+      </div>
+    </header>
+    <div class="axis-body">
+      <div aria-hidden="true"></div>
+      <div class="inner">
+        <ol class="steps reveal">
+          <li><b>Livraison à l'usine</b><p>Transport local, rendez-vous de réception et dépotage du conteneur.</p></li>
+          <li><b>Réception contradictoire</b><p>Contrôle de quantité et de qualité, essais d'arrivée, réserves éventuelles.</p></li>
+          <li><b>Facture finale</b><p>Poids et analyses définitifs, période de cotation retenue, ajustement de prix.</p></li>
+          <li><b>Règlement du solde</b><p>Présentation de documents conformes, paiement par la banque, notes de débit et de crédit.</p></li>
+          <li><b>Rapatriement et archivage</b><p>Recettes rapatriées via une banque agréée en RDC, données archivées pour la douane et le reporting.</p></li>
+        </ol>
+
+        <div class="flows reveal" style="--d:.06s">
+          <div class="flow phys"><h3><i></i>Flux physique</h3><p>Transport local, réception à l'usine, réclamations éventuelles.</p></div>
+          <div class="flow info"><h3><i></i>Information &amp; documents</h3><p>Procès-verbal de réception, essais d'arrivée, facture finale, notes de débit et de crédit.</p></div>
+          <div class="flow fin"><h3><i></i>Flux financiers</h3><p>Règlement du solde, ajustement de prix et rapatriement des recettes.</p></div>
+        </div>
+
+        <div class="axis-foot reveal" style="--d:.12s">
+          <div class="block">
+            <h4>Acteurs clés</h4>
+            <div class="tags">
+              <span>Acheteur</span><span>Banques</span><span>Exportateur</span><span>Commissionnaire</span><span>Douane</span>
+            </div>
+          </div>
+          <div class="block">
+            <h4>Pièces &amp; documents</h4>
+            <ul class="docs">
+              <li>Procès-verbal de réception et essais d'arrivée</li>
+              <li>Facture finale et notes de débit / crédit</li>
+              <li>Présentation des documents et lettre de remise</li>
+              <li>Justificatifs de rapatriement des recettes</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Données générées</h4>
+            <ul class="data-list">
+              <li><b>Lettres de crédit, rejets documentaires, délais de paiement</b><em>score de risque de contrepartie, prévision de non-conformité</em></li>
+              <li><b>Écarts entre prix facturé et prix de référence</b><em>contrôle des ajustements de prix</em></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h4>Points de vigilance</h4>
+            <ul class="watch">
+              <li>Écart de qualité ou de poids constaté à l'arrivée</li>
+              <li>Retard ou refus de paiement du solde</li>
+              <li>Non-rapatriement des recettes d'exportation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ================= CHAÎNE OBSERVÉE ================= -->
+<section class="section" id="terrain">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Du terrain au modèle</span>
+      <h2>La chaîne observée, confrontée au modèle</h2>
+      <p class="lead">
+        Le communiqué du 18 février 2026 décrit la chaîne réelle de Kamoa-Kakula (Ivahnoe Mines).
+        Le modèle de référence retenu pour le projet — cathodes de cuivre et hydroxyde de cobalt vers
+        un acheteur ivoirien — en diffère sur trois points : le produit, la destination et l'absence de
+        cobalt. Le modèle de référence est conservé pour les maillons non couverts (axes 6 et 7, côté
+        acheteur) ; les paramètres réels observés servent à calibrer les axes 1 à 5.
+      </p>
+    </div>
+
+    <div class="obs-flow reveal">
+      <div class="obs-step"><span class="k">Mine</span><b>Kamoa &amp; Kakula</b><p>Minerai à 3,15 % Cu (2025).</p></div>
+      <div class="obs-step"><span class="k">Concentration</span><b>Concentrateurs</b><p>Phases 1, 2 et 3 ; concentré à 30 à 45 % Cu.</p></div>
+      <div class="obs-step"><span class="k">Transformation</span><b>Fonderie &amp; export</b><p>Anodes 99,7 % sur site (dès décembre 2025) ; blister 95 % chez LCS Kolwezi ; concentré exporté sans transformation.</p></div>
+      <div class="obs-step"><span class="k">Corridors</span><b>Transport</b><p>Rail de Lobito (≈ 20 % des anodes), camions vers Durban, Dar es Salaam, Beira, Walvis Bay ; dry port de Trafigura à Kolwezi.</p></div>
+      <div class="obs-step"><span class="k">Débouché</span><b>Affinage &amp; marché</b><p>Affinage chez Aurobis (Europe) ; destination finale typique : la Chine.</p></div>
+    </div>
+    <p class="route-note" style="border-top:none;margin-top:14px;padding-top:0">
+      Sous-produit : acide sulfurique ≈ 1 200 t/jour · stock de concentré non vendu : 50 000 t à fin décembre 2025.
+    </p>
+
+    <div class="stats-strip reveal" style="--d:.06s">
+      <div class="stat"><b>800 M$</b><span>Prépaiements reçus des clients en 2025</span></div>
+      <div class="stat"><b>+151,9 M$</b><span>Prix provisoire puis remise sur les ventes</span></div>
+      <div class="stat"><b>337 M$</b><span>Découverts de banques en RDC, à 6,5 %</span></div>
+      <div class="stat"><b>247,1 M$</b><span>Redevances et taxes de production en 2025</span></div>
+    </div>
+
+    <div class="reveal" style="--d:.1s">
+      <p class="subhead" style="margin-top:48px">Écarts entre le modèle de référence et la chaîne observée</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Axe</th><th>Modèle de référence</th><th>Réalité observée (Kamoa-Kakula / Ivahnoe Mines)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span>01</span>Production &amp; lot</td><td>Cathodes de cuivre (grade A) et hydroxyde de cobalt, en conteneurs scellés.</td><td>Concentrés des phases 1 à 3, fonderie sur site ; 50 000 t de concentré non vendu fin décembre 2025.</td></tr>
+            <tr><td><span>02</span>Contrat</td><td>SPA en droit OHADA, crédit documentaire UCP 600, KYC et diligence.</td><td>Contrats d'enlèvement avec prépaiements ; prix provisoire puis remise ; facture de paiabilité d'environ 97 % ; financement adossé à un acheteur (Kipushi, Mercuria).</td></tr>
+            <tr><td><span>03</span>Formalités RDC</td><td>Quota ARECOMS, certificats CEEC, OCC et CGEA, déclaration DGDA.</td><td>Redevances et taxes de production, taxes extraordinaires (montants agrégés) ; formalités détaillées non décrites.</td></tr>
+            <tr><td><span>04</span>Transport terrestre</td><td>Corridor Sud : Kasumbalesa, Zambie, Zimbabwe, Durban.</td><td>Camions et rail, cinq corridors ; dry port de Trafigura à Kolwezi ; coûts logistiques par livre de métal.</td></tr>
+            <tr><td><span>05</span>Fret maritime</td><td>Durban → Abidjan sous CIF, assurance à 110 % de la valeur CIF.</td><td>Anodes expédiées vers l'Europe (affinage Aurobis), destination finale typique la Chine ; détails de fret non fournis.</td></tr>
+            <tr><td><span>06</span>Importation CI</td><td>Déclaration GUCE-CI, domiciliation bancaire, mainlevée.</td><td>Non couvert : le document ne comporte pas d'acheteur de l'OHADA.</td></tr>
+            <tr><td><span>07</span>Clôture financière</td><td>Facture finale, règlement du solde, rapatriement des recettes.</td><td>Remboursement des prépaiements par compensation avec les factures provisoires ; ajustements de prix ; financements bancaires.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:34px">
+      <aside class="note reveal">
+        <strong>Systèmes d'information</strong>
+        À compléter : systèmes de suivi des expéditions, de la douane et de la comptabilité.
+        Ces données, à obtenir en entretien, conditionnent la mesure des délais et des coûts par axe.
+      </aside>
+      <aside class="note reveal" style="--d:.06s">
+        <strong>Difficultés déclarées</strong>
+        Événement sismique à Kakula en 2025 et assèchement de la mine ; incendie d'un générateur
+        en janvier 2025 ; installation du réseau électrique ; coûts logistiques élevés au quatrième
+        trimestre 2025.
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYNTHÈSE ================= -->
+<section class="section" id="synthese">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Synthèse</span>
+      <h2>Du maillon à la donnée</h2>
+      <p class="lead">
+        Chaque maillon produit des données exploitables. Ce tableau relie l'étape, les données
+        générées et les analyses envisageables : il peut servir de schéma conceptuel pour
+        construire la base du terrain de jeu data scientist.
+      </p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>Axe</th><th>Données générées</th><th>Analyses possibles</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span>01</span>Production &amp; lot</td><td>Tonnage, teneurs, impuretés, dates, numéros de lot et de scellés</td><td>Prévision de production, contrôle statistique de la qualité</td></tr>
+          <tr><td><span>02</span>Contrat &amp; prix</td><td>Prix, primes, volumes, Incoterm, périodes de cotation</td><td>Modèles de prix, détection d'écarts anormaux</td></tr>
+          <tr><td><span>03</span>Formalités RDC</td><td>Délais de certification, quotas utilisés, redevances, rejets</td><td>Analyse des goulots, prévision d'utilisation des quotas</td></tr>
+          <tr><td><span>04</span>Transport terrestre</td><td>Positions GPS, temps d'attente aux frontières, coûts</td><td>Prédiction des délais, choix optimal de corridor</td></tr>
+          <tr><td><span>05</span>Fret maritime</td><td>Horaires, retards, taux de fret, connaissements</td><td>Prévision de l'heure d'arrivée, coût par tonne</td></tr>
+          <tr><td><span>06</span>Douane ivoirienne</td><td>Déclarations, valeurs, classification tarifaire</td><td>Détection d'anomalies et de sous-évaluation, analyse miroir</td></tr>
+          <tr><td><span>07</span>Finance</td><td>Lettres de crédit, rejets documentaires, délais de paiement</td><td>Score de risque de contrepartie, prévision de non-conformité</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reveal" style="--d:.08s">
+      <p class="subhead" style="margin-top:44px">Indicateurs proposés</p>
+      <div class="kpis">
+        <div class="kpi"><span>Délai</span><p>Délai total de bout en bout, et délai par axe.</p></div>
+        <div class="kpi"><span>Goulots</span><p>Part du temps passée dans les formalités et aux frontières.</p></div>
+        <div class="kpi"><span>Coût</span><p>Coût logistique par tonne : terrestre, maritime, assurance, taxes.</p></div>
+        <div class="kpi"><span>Prélèvements</span><p>Part des prélèvements publics dans le prix payé.</p></div>
+        <div class="kpi"><span>Conformité</span><p>Taux de conformité documentaire du premier coup.</p></div>
+        <div class="kpi"><span>Prix</span><p>Écart entre prix facturé et prix de référence de marché.</p></div>
+        <div class="kpi"><span>Miroir</span><p>Écart entre statistiques d'exportation RDC et d'importation ivoiriennes.</p></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:.12s">
+      <p class="subhead" style="margin-top:44px">Outils data science mobilisables</p>
+      <div class="chips">
+        <span class="chip">Prévision des retards (ML, recherche opérationnelle)</span>
+        <span class="chip">Optimisation d'itinéraires et de stocks</span>
+        <span class="chip">Scoring fournisseurs et contreparties</span>
+        <span class="chip">Prévision des prix</span>
+        <span class="chip">OCR / NLP pour l'automatisation documentaire</span>
+        <span class="chip">Classification tarifaire</span>
+        <span class="chip">Détection d'anomalies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>Nature du document</h5>
+        <p>
+          Modèle pédagogique : les montants, durées et procédures détaillées doivent être validés
+          auprès des textes officiels et des opérateurs (ARECOMS, DGDA, CEEC, OCC, CGEA, douane
+          ivoirienne, banques), la réglementation minière congolaise évoluant rapidement.
+          Le trajet via Durban est un choix de référence, non une affirmation sur les flux réels.
+        </p>
+      </div>
+      <div>
+        <h5>Sources principales</h5>
+        <p>
+          Communiqué du 18 février 2026 sur la chaîne Kamoa-Kakula ; Fastmarkets (août 2026) ;
+          Mining Technology ; Engineering News / Mining Weekly (avril 2026) ; Miningmx et SMM
+          (juin 2026) ; Le360 Afrique (août 2026) ; Agence internationale de l'énergie ;
+          Impact Transform, fiches techniques d'exportation RDC ; manuel des procédures de
+          traçabilité des produits miniers marchands (leganet.cd).
+        </p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Université Don Bosco de Lubumbashi · Master 2 Data Science · Commerce extérieur</span>
+      <span>Projet final 2026-2027 · Document de travail, novembre 2026</span>
+      <span style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="index.html" style="color:var(--copper-2)">Version interactive →</a>
+        <a href="carte.html" style="color:var(--copper-2)">Carte animée →</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var topbar = document.querySelector('.topbar');
+  var bar = document.getElementById('bar');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.jump a'));
+  var targets = links.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  });
+  var ticking = false;
+
+  function update(){
+    ticking = false;
+    var doc = document.documentElement;
+    var scrollTop = window.pageYOffset || doc.scrollTop;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, scrollTop / max)) : 0;
+    bar.style.transform = 'scaleX(' + ratio + ')';
+    topbar.classList.toggle('scrolled', scrollTop > 24);
+
+    var current = -1;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].getBoundingClientRect().top <= 140) current = i;
+    }
+    links.forEach(function(a, i){
+      a.classList.toggle('active', i === current);
+    });
+  }
+
+  function onScroll(){
+    if (!ticking){
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

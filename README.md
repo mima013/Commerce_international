@@ -10,8 +10,9 @@ livraison et clôture financière.
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html` | Version éditoriale : les 7 axes détaillés, la chaîne observée (Kamoa-Kakula) et la synthèse. |
-| `index-v2.html` | Explorateur interactif : rail de navigation, sélecteur d'axes, onglets (déroulé, flux, acteurs, données, vigilance), compteurs animés. |
+| `index.html` | Explorateur interactif (page d'accueil) : rail de navigation, sélecteur d'axes, onglets (déroulé, flux, acteurs, données, vigilance), compteurs animés. |
+| `editorial.html` | Version éditoriale : les 7 axes détaillés, la chaîne observée (Kamoa-Kakula) et la synthèse. |
+| `index-v2.html` | Ancienne adresse de l'explorateur : redirige vers l'accueil. |
 | `carte.html` | Carte animée : bâtiments (usine, banque, douane, gare, ports), route, voie ferrée, route maritime, corridors alternatifs et simulation du trajet étape par étape. |
 
 Les pages sont reliées entre elles par des liens relatifs et fonctionnent sans serveur :
@@ -25,8 +26,8 @@ Site publié avec GitHub Pages à l'adresse :
 
 Accès direct à chaque page :
 
-- Version éditoriale : https://mima013.github.io/Commerce_international/index.html
-- Explorateur interactif : https://mima013.github.io/Commerce_international/index-v2.html
+- Explorateur interactif (accueil) : https://mima013.github.io/Commerce_international/
+- Version éditoriale : https://mima013.github.io/Commerce_international/editorial.html
 - Carte animée : https://mima013.github.io/Commerce_international/carte.html
 
 Le code source est sur https://github.com/mima013/Commerce_international.
