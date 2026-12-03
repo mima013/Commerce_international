@@ -1,0 +1,14 @@
+# Outils locaux
+.freebuff/
+.cloud-attachments/
+
+# Documents sources et travaux (non publiés)
+*.pdf
+*.xlsx
+*.docx
+Tp/
+Projet final Commerce extérieur/
+
+# Système
+.DS_Store
+Thumbs.db
