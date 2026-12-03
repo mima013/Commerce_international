@@ -12,3 +12,6 @@ Projet final Commerce extérieur/
 # Système
 .DS_Store
 Thumbs.db
+
+# Python
+__pycache__/

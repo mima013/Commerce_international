@@ -1,854 +1,565 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte animée — le trajet du conteneur | Cuivre & cobalt RDC → Côte d'Ivoire</title>
-<meta name="description" content="Carte illustrée et animée de la chaîne d'exportation du cuivre et du cobalt : usine, douane, gare, port, fret maritime et livraison, étape par étape.">
-<script>document.documentElement.classList.add('js');</script>
+<meta name="theme-color" content="#f5f1e8">
+<meta name="description" content="Prévisions des sept axes d’une expédition de cuivre ou de cobalt de la RDC vers Abidjan.">
+<title>Prévisions en chaîne | Cuivre &amp; cobalt</title>
 <style>
-:root{
-  --paper:#f4efe5;--paper-2:#ece4d5;--card:#fffdf8;--ink:#141b25;--soft:#3e4a5b;
-  --muted:#75808f;--line:#e4dccc;--line-2:#d2c7b2;--copper:#ac6739;--copper-ink:#8a5028;
-  --copper-soft:#f5e7d8;--cobalt:#2258b8;--cobalt-soft:#e6ecf9;--jade:#0f7c67;--jade-soft:#e1f0eb;
-  --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
-  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
-  --shadow:0 26px 55px -36px rgba(28,36,48,.5);--shadow-sm:0 10px 24px -18px rgba(28,36,48,.4);
-  --r:18px;--sea:#e2edf1;--land:#efe7d7;--coast:#d9ccb6;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(900px 600px at 84% -8%,rgba(34,88,184,.09),transparent 62%),
-  radial-gradient(720px 520px at 4% 2%,rgba(172,103,57,.1),transparent 60%),
-  radial-gradient(900px 700px at 62% 106%,rgba(15,124,103,.07),transparent 60%)}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4,p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:6px}
-::selection{background:rgba(172,103,57,.24)}
-.shell{width:min(100% - 52px,1180px);margin-inline:auto}
-@media (max-width:600px){.shell{width:calc(100% - 30px)}}
-
-/* ---------- Topbar ---------- */
-.topbar{position:sticky;top:0;z-index:60;background:rgba(244,239,229,.9);
-  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);border-bottom:1px solid var(--line)}
-.tb{display:flex;align-items:center;gap:16px;min-height:62px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
-.brand-mark{position:relative;flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:var(--ink);overflow:hidden}
-.brand-mark::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,rgba(255,255,255,.2) 0 2px,transparent 2px 6px)}
-.brand-mark::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--copper-2,#e7c3a2)}
-.brand b{display:block;font-size:.8rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.brand em{display:block;font-style:normal;font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.tb-nav{display:flex;gap:3px;flex-wrap:nowrap}
-.tb-nav a{font-size:.74rem;color:var(--soft);padding:7px 10px;border-radius:8px;white-space:nowrap;transition:.2s}
-.tb-nav a:hover{background:rgba(20,27,37,.055);color:var(--ink)}
-.tb-nav a[aria-current="page"]{background:var(--ink);color:#fdf8ee}
-@media (max-width:720px){
-  .brand em{display:none}
-  .tb-nav a{padding:6px 7px;font-size:.68rem}
-  .tb-nav a[href="editorial.html"]{display:none}
-}
-
-/* ---------- Intro ---------- */
-.intro{padding:38px 0 0}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:.56rem;letter-spacing:.19em;text-transform:uppercase;
-  color:var(--copper-ink);background:var(--copper-soft);border:1px solid rgba(172,103,57,.22);
-  padding:4px 9px;border-radius:999px;margin-bottom:12px}
-h1{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.035em;font-weight:650;max-width:22ch}
-h1 em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--copper);letter-spacing:-.02em}
-.intro .lead{max-width:74ch;color:var(--soft);margin-top:12px;font-size:.94rem}
-.intro-row{display:flex;align-items:flex-bottom;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.intro-hint{font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:8px}
-.intro-hint i{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 4px rgba(15,124,103,.12)}
-
-/* ---------- Simulator ---------- */
-.sim{margin-top:24px;border:1px solid var(--line-2);border-radius:22px;background:var(--card);
-  box-shadow:var(--shadow);overflow:hidden}
-.sim-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,#fffdf8,#faf4e9)}
-.sim-top h2{font-size:.96rem;letter-spacing:-.015em;font-weight:650}
-.sim-top h2 span{font-weight:400;color:var(--muted);font-size:.8rem;margin-left:6px}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:.63rem;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.legend i{display:inline-block;width:16px;height:0;border-top:3px solid var(--line-2)}
-.legend .l-road{border-color:#b9a88b}
-.legend .l-rail{border-top-style:double;border-top-width:4px;border-color:#8d8069}
-.legend .l-sea{border-color:var(--cobalt)}
-.legend .l-alt{border-top-style:dashed;border-color:#b3a692}
-.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px}
-@media (max-width:980px){.sim-grid{grid-template-columns:1fr}}
-.map-area{padding:14px 16px 10px;min-width:0;border-right:1px solid var(--line)}
-@media (max-width:980px){.map-area{border-right:none;border-bottom:1px solid var(--line)}}
-.map-scroll{overflow-x:auto;overflow-y:hidden;border-radius:14px;background:var(--sea);
-  border:1px solid var(--line);scrollbar-width:thin}
-.map-svg{display:block;width:100%;height:auto;min-width:780px}
-@media (max-width:980px){.map-svg{min-width:820px}}
-.map-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:9px;font-size:.63rem;color:var(--muted)}
-.map-note b{font-weight:600;color:var(--soft)}
-
-/* ---------- SVG map ---------- */
-.sea-bg{fill:url(#seaGrad)}
-.waves{opacity:.55}
-.land{fill:var(--land);stroke:var(--coast);stroke-width:2}
-.border{fill:none;stroke:#d6c9b2;stroke-width:1.4;stroke-dasharray:7 5}
-.country{font:600 13.5px var(--sans);fill:#a1957f;letter-spacing:.2em;paint-order:stroke;stroke:#efe7d7;stroke-width:4px}
-.ocean{font:italic 16.5px var(--display);fill:#93acb8;letter-spacing:.18em}
-.compass{font:600 12px var(--sans);fill:#9db4be;letter-spacing:.1em}
-.base-road{fill:none;stroke:#c9ba9f;stroke-width:3.4;stroke-dasharray:2 9;stroke-linecap:round}
-.base-sea{fill:none;stroke:#a9c3cf;stroke-width:3.4;stroke-dasharray:2 9;stroke-linecap:round}
-.rail{fill:none;stroke:#8d8069;stroke-width:2.6;stroke-dasharray:3 9;stroke-linecap:round}
-.trail{fill:none;stroke:url(#trailGrad);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
-.alt{fill:none;stroke:#b3a692;stroke-width:1.6;stroke-dasharray:5 7;opacity:.6}
-.alt-dot{fill:#b3a692;opacity:.75}
-.alt-label{font:500 12.5px var(--sans);fill:#9a8f7c;letter-spacing:.05em;paint-order:stroke;stroke:#efe7d7;stroke-width:4px}
-.wp{fill:#fdf8ee;stroke:#8a7c66;stroke-width:1.8}
-.bld{fill:#fdf8ee;stroke:#2b3441;stroke-width:1.7;stroke-linejoin:round}
-.detail{stroke:#ac6739;stroke-width:1.7;fill:none;stroke-linecap:round}
-.door{fill:#ece1cd;stroke:#2b3441;stroke-width:1.1}
-.quay{fill:#dccfb8;stroke:#2b3441;stroke-width:1.1}
-.ctn{fill:#ac6739;stroke:#8a5028;stroke-width:1}
-.coin{fill:#f5e7d8;stroke:#ac6739;stroke-width:1.6}
-.coin-t{font:600 14px var(--sans);fill:#8a5028}
-.signal{fill:var(--jade)}
-.arm{fill:#fdf8ee;stroke:#2b3441;stroke-width:1}
-.shadow{fill:rgba(20,27,37,.1)}
-.lm{cursor:pointer}
-.lm .halo{fill:none;stroke:var(--accent,#ac6739);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
-.lm.active .halo{opacity:.6;animation:halo 2.2s ease-out infinite}
-.lm:hover .halo{opacity:.28}
-@keyframes halo{0%{transform:scale(.72);opacity:.6}100%{transform:scale(1.4);opacity:0}}
-.lm-label{font:600 15px var(--sans);fill:#3e4a5b;paint-order:stroke;stroke:#f4efe5;stroke-width:4.5px;stroke-linejoin:round;letter-spacing:0}
-.lm.active .lm-label{fill:#141b25}
-.veh{filter:drop-shadow(0 2px 2px rgba(20,27,37,.22))}
-.wake{animation:wake 2.4s ease-in-out infinite}
-@keyframes wake{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:.7;transform:translateX(-3px)}}
-#doc{opacity:0;transition:opacity .3s}
-#doc.on{opacity:1}
-.smoke{fill:#c9bfae;opacity:0;animation:smoke 4.5s ease-out infinite}
-.smoke.s2{animation-delay:1.5s}
-.smoke.s3{animation-delay:3s}
-@keyframes smoke{0%{opacity:.55;transform:translateY(0) scale(.8)}70%{opacity:0;transform:translateY(-14px) scale(1.4)}100%{opacity:0}}
-.sea-dash{fill:none;stroke:#b6cdd7;stroke-width:1.4;stroke-dasharray:10 12;opacity:.6;animation:current 22s linear infinite}
-@keyframes current{to{stroke-dashoffset:-220}}
-
-/* ---------- Panel ---------- */
-.sim-panel{padding:18px 20px 20px;background:linear-gradient(180deg,#fffdf8,#fdf8ee);display:flex;flex-direction:column;gap:10px;min-width:0}
-.sim-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sim-stepno{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.sim-stepno b{color:var(--ink);font-size:.7rem}
-.mode-chip{font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:5px;border:1px solid;background:#fff}
-.mode-chip.route{color:#7a6440;border-color:#d8c7a6;background:#f8f1e2}
-.mode-chip.rail{color:#5c5140;border-color:#c8bba3;background:#f3ece0}
-.mode-chip.sea{color:var(--cobalt);border-color:rgba(34,88,184,.3);background:var(--cobalt-soft)}
-.mode-chip.usine,.mode-chip.documents{color:var(--copper-ink);border-color:rgba(172,103,57,.3);background:var(--copper-soft)}
-.sim-panel h3{font-size:1.14rem;line-height:1.2;letter-spacing:-.025em;font-weight:650}
-.sim-route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.72rem;color:var(--soft)}
-.sim-route i{font-style:normal;color:var(--copper)}
-.sim-text{font-size:.79rem;color:var(--muted);line-height:1.55}
-.sim-progress{height:4px;border-radius:4px;background:var(--paper-2);overflow:hidden;margin-top:2px}
-.sim-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--copper),var(--cobalt));transition:width .08s linear}
-.sim-status{font-size:.65rem;color:var(--muted);letter-spacing:.02em}
-.sim-status b{color:var(--copper-ink);font-weight:600}
-.sim-block{margin-top:2px}
-.sim-block h4{font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;
-  padding-bottom:5px;border-bottom:1px solid var(--line);margin-bottom:7px}
-.sim-actors{display:flex;flex-wrap:wrap;gap:4px}
-.sim-actors span{font-size:.65rem;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
-.sim-docs li{font-size:.68rem;color:var(--muted);line-height:1.45;padding-left:11px;position:relative;margin-bottom:3px}
-.sim-docs li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:1px;background:var(--line-2)}
-.sim-link{margin-top:auto;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
-  border:1px solid var(--line-2);border-radius:9px;padding:9px 12px;font-size:.72rem;font-weight:600;
-  color:var(--ink);background:#fff;transition:.2s}
-.sim-link:hover{background:var(--ink);color:#fdf8ee;border-color:var(--ink)}
-.sim-link span{color:var(--copper)}
-
-/* ---------- Step rail ---------- */
-.sim-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:10px 14px 14px;border-top:1px solid var(--line);background:#fffdf8}
-@media (max-width:860px){.sim-steps{display:flex;overflow-x:auto;scrollbar-width:thin}}
-.sim-step-btn{position:relative;text-align:left;border:1px solid transparent;background:rgba(244,239,229,.55);
-  border-radius:8px;padding:7px 8px 10px;cursor:pointer;transition:background .2s,border-color .2s;min-width:0}
-@media (max-width:860px){.sim-step-btn{min-width:96px}}
-.sim-step-btn span{display:block;font-size:.5rem;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
-.sim-step-btn b{display:block;font-size:.68rem;font-weight:600;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sim-step-btn::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:calc(var(--p,0)*100%);background:var(--copper);border-radius:2px}
-.sim-step-btn.done::after{background:var(--jade)}
-.sim-step-btn:hover{background:rgba(20,27,37,.05)}
-.sim-step-btn[aria-current="true"]{background:var(--card);border-color:var(--line-2);box-shadow:var(--shadow-sm)}
-.sim-step-btn[aria-current="true"] b{color:var(--ink)}
-.sim-step-btn[aria-current="true"] span{color:var(--copper-ink)}
-
-/* ---------- Notes ---------- */
-.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-@media (max-width:820px){.howto{grid-template-columns:1fr}}
-.howto div{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:rgba(255,253,248,.6)}
-.howto b{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:4px}
-.howto p{font-size:.76rem;color:var(--muted);line-height:1.5}
-.notes{margin-top:34px}
-.note-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:14px}
-@media (max-width:820px){.note-grid{grid-template-columns:1fr}}
-.note-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
-.note-card h3{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:7px}
-.note-card p{font-size:.79rem;color:var(--muted);line-height:1.6}
-.note-card ul li{font-size:.78rem;color:var(--muted);line-height:1.55;padding-left:13px;position:relative;margin-bottom:4px}
-.note-card ul li::before{content:"—";position:absolute;left:0;color:var(--line-2)}
-
-footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;background:rgba(255,253,248,.45)}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.68rem;color:var(--muted)}
-.foot a{color:var(--copper-ink);font-weight:600}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .smoke,.wake,.sea-dash,.lm.active .halo{animation:none}
-  .smoke{opacity:.3}
-}
-#simText,#simRoute,#simMode{transition:opacity .3s ease}
+:root{color-scheme:light;--paper:#f5f1e8;--card:#fffdf8;--ink:#202922;--muted:#545f56;--line:#d8d2c3;--green:#164f43;--rust:#8b4527;--sand:#efe8d9;--serif:Georgia,"Iowan Old Style",serif;--sans:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}a{color:var(--green);text-underline-offset:3px}
+input,select,button{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{touch-action:manipulation}
+:focus-visible{outline:3px solid #2363ad;outline-offset:3px}.wrap{width:min(calc(100% - 64px),1220px);margin:auto}
+header{border-bottom:1px solid var(--line);background:#faf7ef}.top{display:flex;min-height:66px;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink);text-decoration:none}.mark{width:32px;height:32px;border-radius:9px;background:repeating-linear-gradient(112deg,transparent 0 5px,#ffffff18 6px 7px),#24392f;display:grid;place-items:center}.mark:after{content:"";width:8px;height:8px;background:#d59c69;border-radius:50%}.top nav{display:flex;align-items:center;gap:18px}.top nav a{font-size:13px;text-decoration:none;color:var(--muted)}.top nav a:hover{text-decoration:underline}.top nav [aria-current]{background:var(--green);color:white;padding:6px 12px;border-radius:20px}
+.intro{padding:31px 0 24px}.route{font-size:12px;letter-spacing:.08em;color:var(--rust);font-weight:700;margin:0 0 6px}.intro h1{font:normal clamp(34px,4vw,52px)/1.1 var(--serif);margin:0 0 9px;letter-spacing:-.035em}.intro p:last-child{font-size:16px;color:var(--muted);margin:0;max-width:74ch}
+.layout{display:grid;grid-template-columns:minmax(272px,335px) minmax(0,1fr);align-items:start;gap:20px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.setup{padding:21px}.section-title{font:normal 25px/1.15 var(--serif);margin:0}.examples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 17px;color:var(--muted);font-size:12px}.examples button{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:3px 10px}.examples button:hover{border-color:var(--rust);color:var(--rust)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}.field{display:flex;flex-direction:column;gap:3px;min-width:0}.wide{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:600}.field input,.field select{background:#fffefa;border:1px solid #bcb9ab;border-radius:6px;min-width:0;width:100%;padding:7px 8px;height:38px;font-size:14px}.field select{padding-right:4px}.action{margin-top:18px;width:100%;padding:10px 14px;border-radius:7px;border:0;background:var(--green);color:white;font-weight:650}.action:hover{background:#0c392f}
+.feedback{color:var(--rust);font-size:13px;margin:8px 0 0}.feedback:empty{display:none}.res-head{padding:21px 22px 16px;background:#e7eee6;border-bottom:1px solid #c9d4c8}.res-head h2{color:#193b31}.res-head p{margin:5px 0 0;font-size:13px;color:#385046}
+.results{padding:0 20px 11px}.result-table,.score-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.result-table th,.score-table th{font-size:11px;letter-spacing:.045em;color:var(--muted);font-weight:650;text-align:left}.result-table th{padding:12px 4px 6px}.result-table td{padding:10px 4px;border-top:1px solid var(--line);line-height:1.28}.result-table td:first-child{width:42%}.result-table td:nth-child(2){width:24%;color:var(--muted)}.result-table .group{display:flex;align-items:center;gap:10px}.num{display:inline-grid;flex:0 0 28px;height:28px;place-items:center;border:1px solid #cfc8b8;color:var(--rust);background:#faf5e9;border-radius:8px;font:600 12px var(--sans)}.name{display:block;font-weight:600;font-size:14px}.sub,.quantity,.minor{display:block}.sub,.minor{color:var(--muted);font-size:12px;margin-top:2px}.quantity{color:var(--green);font-size:16px;font-weight:700}.from{font-size:12px;font-weight:600}.old{color:var(--rust)}.notice{margin:16px 0;color:var(--muted)}
+.validation{margin:18px 0 32px;padding:0 18px}.validation summary{padding:14px 0;font-weight:650;color:var(--green)}.validation summary span{font-weight:normal;font-size:13px;color:var(--muted)}.validation p{margin:0 0 12px;max-width:90ch;font-size:14px}.scrollable{overflow-x:auto}.score-table{margin:5px 0 14px;max-width:850px}.score-table th,.score-table td{padding:6px;border-bottom:1px solid var(--line)}.score-table td{font-size:13px}.validation .fine{color:var(--muted);font-size:12px}footer{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:12px}noscript p{padding:14px;background:#fff3cd}
+@media(max-width:900px){.wrap{width:calc(100% - 36px)}.layout{grid-template-columns:270px minmax(0,1fr);gap:12px}.results{padding:0 10px 8px}.result-table .group{gap:5px}.setup{padding:16px}.res-head{padding:16px}}
+@media(max-width:725px){.wrap{width:calc(100% - 24px)}.top{min-height:58px;flex-wrap:wrap;gap:6px;padding:9px 0}.top nav{gap:10px}.top nav a{font-size:12px}.mark{width:27px;height:27px}.layout{grid-template-columns:1fr}.intro{padding:22px 0 18px}.intro p:last-child{font-size:15px}.setup{padding:16px}.examples{margin:8px 0 12px}.action{margin-top:12px}.res-head{padding:15px}.validation{margin:12px 0 24px}.num{flex-basis:25px;height:25px}}
+@media(max-width:480px){.top .brand{width:100%}.top nav{width:100%;justify-content:space-between}.result-table th{font-size:10px}.result-table td{padding:10px 2px}.result-table td:first-child{width:40%}.result-table td:nth-child(2){width:25%}.result-table .group{align-items:flex-start;gap:5px}.name{font-size:12px}.sub,.minor,.from{font-size:11px}.quantity{font-size:14px}.num{font-size:10px;flex-basis:21px;height:22px}.results{padding:0 8px 5px}.validation summary span{display:block;margin-left:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="shell tb">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span><b>Cuivre &amp; cobalt</b><em>RDC → Côte d'Ivoire</em></span>
-    </a>
-    <nav class="tb-nav" aria-label="Pages du dossier">
-      <a href="index.html">Explorateur</a>
-      <a href="carte.html" aria-current="page">Carte animée</a>
-      <a href="editorial.html">Version éditoriale</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-<section class="intro">
-  <div class="shell">
-    <span class="tag">Carte animée</span>
-    <div class="intro-row">
-      <div>
-        <h1>La marchandise, <em>du point A au point B</em></h1>
-        <p class="lead">
-          Usine, banque, douane, gare, port, haute mer, puis usine de l'acheteur : suivez le
-          conteneur sur la carte, un maillon après l'autre. Chaque étape montre le véhicule qui
-          part, le bâtiment qui contrôle et la route qui le mène au point suivant.
-        </p>
-      </div>
-      <p class="intro-hint"><i></i>Lancez la simulation ou cliquez un bâtiment</p>
-    </div>
-
-    <div class="sim">
-      <div class="sim-top">
-        <h2>Corridor Sud <span>· simulation du trajet</span></h2>
-        <div class="legend" aria-hidden="true">
-          <span><i class="l-road"></i>route</span>
-          <span><i class="l-rail"></i>rail</span>
-          <span><i class="l-sea"></i>mer</span>
-          <span><i class="l-alt"></i>corridor alternatif</span>
-        </div>
-        <div class="controls">
-          <button class="ctl" id="restart" type="button" aria-label="Revenir au début" title="Revenir au début">↺</button>
-          <button class="ctl" id="prevStep" type="button" aria-label="Étape précédente" title="Étape précédente">←</button>
-          <button class="ctl play" id="playBtn" type="button"><span class="ic" aria-hidden="true">▶</span><span id="playLabel">Lancer</span></button>
-          <button class="ctl" id="nextStep" type="button" aria-label="Étape suivante" title="Étape suivante">→</button>
-        </div>
-      </div>
-
-      <div class="sim-grid">
-        <div class="map-area">
-          <div class="map-scroll">
-            <svg class="map-svg" id="map" viewBox="0 0 1240 760" role="img" aria-label="Carte du corridor Sud, de l'usine de Lubumbashi au port d'Abidjan, avec douanes, gare, ports et corridors alternatifs">
-              <defs>
-                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#e9f1f4"/><stop offset="1" stop-color="#d7e6ec"/>
-                </linearGradient>
-                <linearGradient id="trailGrad" gradientUnits="userSpaceOnUse" x1="860" y1="392" x2="200" y2="440">
-                  <stop offset="0" stop-color="#ac6739"/><stop offset=".42" stop-color="#2258b8"/><stop offset="1" stop-color="#0f7c67"/>
-                </linearGradient>
-                <pattern id="waves" width="58" height="26" patternUnits="userSpaceOnUse">
-                  <path d="M0 13 q7.5 -5 15 0 t15 0 t15 0 t13 0" fill="none" stroke="#bcd3db" stroke-width="1.1" opacity=".5"/>
-                </pattern>
-                <marker id="altArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                  <path d="M0 0 L10 5 L0 10 z" fill="#b3a692"/>
-                </marker>
-              </defs>
-
-              <rect class="sea-bg" width="1240" height="760"/>
-              <rect class="waves" width="1240" height="760" fill="url(#waves)"/>
-
-              <path class="sea-dash" d="M 60 470 C 130 500 150 560 110 620 M 300 700 C 400 726 520 736 640 728 M 960 690 C 1020 660 1080 610 1110 550"/>
-
-              <!-- Terre -->
-              <path class="land" d="M 131 355 C 168 306 250 292 326 302 C 372 262 402 148 470 96 C 560 34 742 40 880 82 C 992 116 1042 192 1032 282 C 1022 362 982 412 962 472 C 942 532 922 582 882 622 C 847 657 802 662 762 637 C 722 612 700 572 660 547 C 600 507 520 492 450 462 C 382 434 332 422 300 402 C 250 432 168 445 124 420 C 88 400 96 382 131 355 Z"/>
-
-              <!-- Frontières schématiques -->
-              <path class="border" d="M 632 214 C 700 208 800 206 900 214 C 960 220 990 250 992 300 C 994 352 972 392 958 430 L 942 458"/>
-              <path class="border" d="M 664 430 C 720 424 790 424 848 430 M 660 505 C 720 499 790 499 838 505"/>
-              <path class="border" d="M 628 560 C 690 552 806 552 886 560"/>
-              <path class="border" d="M 322 306 C 318 340 306 370 296 398"/>
-
-              <text class="country" x="760" y="232">RDC</text>
-              <text class="country" x="792" y="478">ZAMBIE</text>
-              <text class="country" x="762" y="532">ZIMBABWE</text>
-              <text class="country" x="742" y="632">AFRIQUE DU SUD</text>
-              <text class="ocean" x="188" y="596" transform="rotate(-22 188 596)">OCÉAN ATLANTIQUE</text>
-
-              <g transform="translate(64 96)" opacity=".55">
-                <circle r="21" fill="none" stroke="#b3c7d0" stroke-width="1.2"/>
-                <path d="M 0 -17 L 4.5 2 L 0 -2 L -4.5 2 Z" fill="#8fa9b6"/>
-                <text class="compass" y="-27" text-anchor="middle">N</text>
-              </g>
-
-              <!-- Corridors alternatifs -->
-              <path class="alt" d="M 856 396 C 900 380 950 350 1002 330" marker-end="url(#altArrow)"/>
-              <path class="alt" d="M 858 398 C 900 450 930 505 942 552" marker-end="url(#altArrow)"/>
-              <path class="alt" d="M 854 400 C 720 460 560 492 402 486" marker-end="url(#altArrow)"/>
-              <circle class="alt-dot" cx="1002" cy="330" r="2.6"/>
-              <circle class="alt-dot" cx="942" cy="552" r="2.6"/>
-              <circle class="alt-dot" cx="402" cy="486" r="2.6"/>
-              <text class="alt-label" x="1008" y="322">Dar es Salaam</text>
-              <text class="alt-label" x="950" y="566">Beira</text>
-              <text class="alt-label" x="392" y="500" text-anchor="end">Lobito</text>
-
-              <!-- Tracés de référence -->
-              <path id="seg3" class="base-road" d="M 860 392 C 832 394 802 400 776 410"/>
-              <path id="seg4" class="rail" d="M 776 410 C 738 428 706 444 706 470 C 706 500 722 520 742 540 C 768 566 812 590 850 606 L 872 610"/>
-              <path id="seg5" class="base-sea" d="M 872 610 C 900 680 842 724 752 724 C 606 724 438 704 308 654 C 222 620 186 548 190 486 C 186 476 180 470 176 466"/>
-              <path id="seg6" class="base-road" d="M 176 466 C 198 440 228 406 258 386"/>
-              <path id="seg7" class="base-road" d="M 258 386 C 282 372 302 356 322 346"/>
-
-              <path id="trail" class="trail" d="M 860 392 C 832 394 802 400 776 410 C 738 428 706 444 706 470 C 706 500 722 520 742 540 C 768 566 812 590 850 606 L 872 610 C 900 680 842 724 752 724 C 606 724 438 704 308 654 C 222 620 186 548 186 486 C 198 440 228 406 258 386 C 282 372 302 356 322 346"/>
-
-              <path class="base-road" d="M 928 306 C 898 336 878 360 862 388" stroke-dasharray="1 6"/>
-
-              <circle class="wp" cx="860" cy="392" r="3"/>
-              <circle class="wp" cx="776" cy="410" r="3"/>
-              <circle class="wp" cx="872" cy="610" r="3"/>
-              <circle class="wp" cx="176" cy="466" r="3"/>
-
-              <text x="40" y="736" style="font:500 12.5px var(--sans);fill:#9db2bb;letter-spacing:.05em">Schéma non à l'échelle · les bâtiments figurent des fonctions, non des sites</text>
-
-              <!-- Usine de Lubumbashi -->
-              <g class="lm" data-axis="0" transform="translate(860 392)" tabindex="0" role="button" aria-label="Usine de Lubumbashi, axe 1 : production et préparation du lot" style="--accent:#ac6739">
-                <title>Usine de Lubumbashi — production et préparation du lot</title>
-                <circle class="halo" cy="-18" r="46"/>
-                <ellipse class="shadow" cy="1" rx="34" ry="5"/>
-                <use href="#ic-factory"/>
-                <circle class="smoke" cx="23.5" cy="-46" r="3.2"/>
-                <circle class="smoke s2" cx="27" cy="-48" r="4"/>
-                <circle class="smoke s3" cx="23" cy="-47" r="3"/>
-                <text class="lm-label" y="-66" text-anchor="middle">Usine de Lubumbashi</text>
-              </g>
-
-              <!-- Banque -->
-              <g class="lm" data-axis="1" transform="translate(930 306)" tabindex="0" role="button" aria-label="Banque, axe 2 : contrat et crédit documentaire" style="--accent:#ac6739">
-                <title>Banque — contrat et crédit documentaire</title>
-                <circle class="halo" cy="-18" r="38"/>
-                <ellipse class="shadow" cy="1" rx="28" ry="4.5"/>
-                <use href="#ic-bank"/>
-                <text class="lm-label" y="-60" text-anchor="middle">Banque</text>
-              </g>
-
-              <!-- Douane RDC -->
-              <g class="lm" data-axis="2" transform="translate(776 410)" tabindex="0" role="button" aria-label="Douane congolaise à Kasumbalesa, axe 3 : formalités d'exportation" style="--accent:#ac6739">
-                <title>Douane RDC — Kasumbalesa, formalités d'exportation</title>
-                <circle class="halo" cy="-16" r="39"/>
-                <ellipse class="shadow" cy="1" rx="30" ry="4.5"/>
-                <use href="#ic-customs"/>
-                <g aria-hidden="true">
-                  <circle cx="52" cy="-27" r="3.4" fill="#2b3441"/>
-                  <path d="M 52 -23 v8 M 52 -15 l-5 7 M 52 -15 l5 7 M 46 -20 h12" stroke="#2b3441" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-                  <path d="M 47 -31 h10" stroke="#ac6739" stroke-width="2.2" stroke-linecap="round"/>
-                </g>
-                <text class="lm-label" y="-54" text-anchor="middle">Douane RDC · Kasumbalesa</text>
-              </g>
-
-              <!-- Gare / transit -->
-              <g class="lm" data-axis="3" transform="translate(706 470)" tabindex="0" role="button" aria-label="Gare de transit en Zambie, axe 4 : transport terrestre et transit" style="--accent:#8a7c66">
-                <title>Gare de transit — Zambie et Zimbabwe</title>
-                <circle class="halo" cy="-16" r="38"/>
-                <ellipse class="shadow" cy="1" rx="29" ry="4.5"/>
-                <use href="#ic-station"/>
-                <text class="lm-label" x="-30" y="-46" text-anchor="end">Gare · Zambie</text>
-              </g>
-
-              <!-- Port de Durban -->
-              <g class="lm" data-axis="4" transform="translate(872 610)" tabindex="0" role="button" aria-label="Port de Durban, axe 5 : fret maritime et assurance" style="--accent:#2258b8">
-                <title>Port de Durban — fret maritime et assurance</title>
-                <circle class="halo" cy="-16" r="42"/>
-                <ellipse class="shadow" cy="1" rx="34" ry="4.5"/>
-                <use href="#ic-port"/>
-                <text class="lm-label" y="-66" text-anchor="middle">Port de Durban</text>
-              </g>
-
-              <!-- Port d'Abidjan -->
-              <g class="lm" data-axis="5" transform="translate(180 452)" tabindex="0" role="button" aria-label="Port d'Abidjan, axe 6 : importation et dédouanement" style="--accent:#0f7c67">
-                <title>Port d'Abidjan — importation et dédouanement</title>
-                <circle class="halo" cy="-16" r="42"/>
-                <ellipse class="shadow" cy="1" rx="34" ry="4.5"/>
-                <use href="#ic-port"/>
-                <text class="lm-label" y="-64" text-anchor="middle">Port d'Abidjan</text>
-              </g>
-
-              <!-- Douane ivoirienne -->
-              <g class="lm" data-axis="5" transform="translate(258 386)" tabindex="0" role="button" aria-label="Douane ivoirienne, axe 6 : contrôle et mainlevée" style="--accent:#0f7c67">
-                <title>Douane ivoirienne — contrôle et mainlevée</title>
-                <circle class="halo" cy="-16" r="37"/>
-                <ellipse class="shadow" cy="1" rx="28" ry="4"/>
-                <use href="#ic-customs"/>
-                <text class="lm-label" y="-54" text-anchor="middle">Douane ivoirienne</text>
-              </g>
-
-              <!-- Usine de l'acheteur -->
-              <g class="lm" data-axis="6" transform="translate(330 340)" tabindex="0" role="button" aria-label="Usine de l'acheteur à Abidjan, axe 7 : livraison et clôture" style="--accent:#0f7c67">
-                <title>Usine de l'acheteur — livraison et clôture financière</title>
-                <circle class="halo" cy="-18" r="42"/>
-                <ellipse class="shadow" cy="1" rx="31" ry="4.5"/>
-                <use href="#ic-factory"/>
-                <text class="lm-label" y="-60" text-anchor="middle">Usine acheteur</text>
-              </g>
-
-              <!-- Enveloppe des documents (axe 2) -->
-              <path id="docPath" d="M 928 306 C 898 336 878 360 862 388" fill="none" stroke="none"/>
-              <g id="doc" aria-hidden="true">
-                <rect x="-8" y="-6" width="16" height="12" rx="1.5" fill="#fdf8ee" stroke="#2258b8" stroke-width="1.4"/>
-                <path d="M -8 -6 L 0 1 L 8 -6" fill="none" stroke="#2258b8" stroke-width="1.2"/>
-              </g>
-
-              <!-- Véhicules -->
-              <g id="cargo" transform="translate(860 392)">
-                <g class="veh" data-veh="crate">
-                  <rect x="-11" y="-9" width="22" height="18" rx="2" fill="#fdf8ee" stroke="#8a5028" stroke-width="1.6"/>
-                  <path d="M -11 -3 h22 M -11 3 h22" stroke="#ac6739" stroke-width="1.2"/>
-                </g>
-                <g class="veh" data-veh="truck">
-                  <rect x="-22" y="-9" width="28" height="15" rx="1.5" fill="#fdf8ee" stroke="#2b3441" stroke-width="1.5"/>
-                  <path d="M -19 -6 h21 M -19 -3 h21 M -19 0 h21" stroke="#ac6739" stroke-width="1"/>
-                  <path d="M 6 -9 h8 l6 7 v8 h-14 z" fill="#2258b8" stroke="#2b3441" stroke-width="1.5" stroke-linejoin="round"/>
-                  <rect x="12" y="-6" width="5" height="5" fill="#dce8f8"/>
-                  <circle cx="-12" cy="7" r="3.4" fill="#2b3441"/><circle cx="0" cy="7" r="3.4" fill="#2b3441"/><circle cx="13" cy="7" r="3.4" fill="#2b3441"/>
-                </g>
-                <g class="veh" data-veh="train">
-                  <rect x="-34" y="-8" width="22" height="14" rx="2" fill="#fdf8ee" stroke="#2b3441" stroke-width="1.5"/>
-                  <rect x="-32" y="-13" width="18" height="6" rx="1" fill="#2258b8" stroke="#2b3441" stroke-width="1.2"/>
-                  <rect x="-8" y="-6" width="30" height="12" rx="2" fill="#f5e7d8" stroke="#2b3441" stroke-width="1.5"/>
-                  <path d="M -5 -3 h24 M -5 1 h24" stroke="#ac6739" stroke-width="1"/>
-                  <circle cx="-28" cy="7" r="2.8" fill="#2b3441"/><circle cx="-18" cy="7" r="2.8" fill="#2b3441"/>
-                  <circle cx="-1" cy="7" r="2.8" fill="#2b3441"/><circle cx="9" cy="7" r="2.8" fill="#2b3441"/><circle cx="19" cy="7" r="2.8" fill="#2b3441"/>
-                </g>
-                <g class="veh" data-veh="ship">
-                  <path d="M -26 -2 h52 l-7 11 h-38 z" fill="#2258b8" stroke="#16202c" stroke-width="1.4" stroke-linejoin="round"/>
-                  <rect x="-14" y="-14" width="13" height="11" rx="1" fill="#fdf8ee" stroke="#2b3441" stroke-width="1.2"/>
-                  <rect x="-10" y="-11" width="5" height="3" fill="#2258b8"/>
-                  <rect x="-2" y="-10" width="9" height="7" fill="#ac6739" stroke="#8a5028" stroke-width="1"/>
-                  <rect x="9" y="-10" width="9" height="7" fill="#0f7c67" stroke="#0a5f4f" stroke-width="1"/>
-                  <path d="M -15 -2 v7 M -5 -2 v7 M 5 -2 v7" stroke="#fdf8ee" stroke-width="1" opacity=".45"/>
-                  <path class="wake" d="M -34 7 q7 4 14 0 t14 0" fill="none" stroke="#8fb0c4" stroke-width="1.6"/>
-                </g>
-              </g>
-            </svg>
-          </div>
-          <p class="map-note">
-            <span><b>Schéma non à l'échelle</b> · corridor Sud de référence</span>
-            <span>Cliquez un bâtiment pour ouvrir son étape</span>
-          </p>
-        </div>
-
-        <aside class="sim-panel" aria-live="polite">
-          <div class="sim-kicker">
-            <span class="sim-stepno">Étape <b id="simNum">01</b> / 07</span>
-            <span class="mode-chip usine" id="simMode">Usine</span>
-          </div>
-          <h3 id="simTitle">Production & préparation du lot</h3>
-          <p class="sim-route" id="simRoute"><i>●</i> Usine de Lubumbashi · Haut-Katanga</p>
-          <p class="sim-text" id="simText">Le lot est pesé, échantillonné, analysé puis scellé dans des conteneurs de 20 pieds.</p>
-          <div class="sim-progress" aria-hidden="true"><i id="simBar"></i></div>
-          <p class="sim-status" id="simStatus">À l'usine · lot en préparation</p>
-          <div class="sim-block">
-            <h4>Acteurs</h4>
-            <div class="sim-actors" id="simActors"><span>Exportateur</span><span>Laboratoire</span></div>
-          </div>
-          <div class="sim-block">
-            <h4>Documents</h4>
-            <ul class="sim-docs" id="simDocs"><li>Certificat d'analyse</li><li>Certificat de poids</li></ul>
-          </div>
-          <a class="sim-link" id="simLink" href="index.html#axe-1">Ouvrir l'axe 01 en détail <span>→</span></a>
-          <!-- Prédictions IA par axe -->
-          <div class="sim-block" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
-            <h4 style="font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-ink);font-weight:600;margin-bottom:6px;">Prédictions IA par axe</h4>
-            <div id="axisPredictions" style="font-size:.72rem;color:var(--muted);line-height:1.5">
-              <!-- Will be filled by JS -->
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="sim-steps" role="tablist" aria-label="Les sept étapes du trajet">
-        <button class="sim-step-btn" type="button" data-step="0" role="tab" aria-current="true"><span>01</span><b>Production</b></button>
-        <button class="sim-step-btn" type="button" data-step="1" role="tab" aria-current="false"><span>02</span><b>Contrat</b></button>
-        <button class="sim-step-btn" type="button" data-step="2" role="tab" aria-current="false"><span>03</span><b>Douane RDC</b></button>
-        <button class="sim-step-btn" type="button" data-step="3" role="tab" aria-current="false"><span>04</span><b>Transit</b></button>
-        <button class="sim-step-btn" type="button" data-step="4" role="tab" aria-current="false"><span>05</span><b>Maritime</b></button>
-        <button class="sim-step-btn" type="button" data-step="5" role="tab" aria-current="false"><span>06</span><b>Douane CI</b></button>
-        <button class="sim-step-btn" type="button" data-step="6" role="tab" aria-current="false"><span>07</span><b>Livraison</b></button>
-      </div>
-    </div>
-
-    <div class="howto">
-      <div><b>Un bâtiment = un acteur</b><p>Usine, banque, douane,gare et ports : cliquez un bâtiment pour ouvrir l'étape qu'il occupe.</p></div>
-      <div><b>Un véhicule = un maillon</b><p>Le camion quitte l'usine vers la douane, le train traverse la Zambie, le navire longe la côte jusqu'à Abidjan.</p></div>
-      <div><b>Un trait = un trajet</b><p>La ligne se dessine au fur et à mesure : ce qui est parcouru reste tracé, ce qui reste à faire demeure pointillé.</p></div>
-    </div>
-
-    <div class="notes">
-      <div class="note-grid">
-        <div class="note-card">
-          <h3>Ce que la carte raconte</h3>
-          <p>
-            Le corridor Sud retenu pour le projet traverse quatre pays avant la mer : RDC,
-            Zambie, Zimbabwe et Afrique du Sud, puis l'Atlantique jusqu'à Abidjan. Les
-            corridors de Lobito, Beira et Dar es Salaam sont tracés en pointillé comme
-            alternatives étudiées, mais ne sont pas empruntés par la simulation.
-          </p>
-        </div>
-        <div class="note-card">
-          <h3>Précautions de lecture</h3>
-          <ul>
-            <li>Schéma pédagogique : distances, formes et positions ne sont pas à l'échelle.</li>
-            <li>Le trajet via Durban est le choix de référence du dossier, pas une donnée de flux réels.</li>
-            <li>Les bâtiments représentent des fonctions (douane, port, banque), pas des sites précis.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Cuivre &amp; cobalt</a>
+<nav aria-label="Pages du dossier"><a href="index.html">Explorateur</a><a aria-current="page" href="#previsions">Prévisions en chaîne</a><a href="editorial.html">Version éditoriale</a></nav>
+</div></header>
+<main class="wrap" id="previsions">
+<div class="intro"><p class="route">RDC → CÔTE D’IVOIRE · <span id="serie-visible"></span></p><h1>Prévisions par expédition</h1>
+<p>Du lot au paiement, chaque modèle transmet son estimation au suivant. Modifie un paramètre pour voir son effet sur le reste du trajet.</p></div>
+<noscript><p>Active JavaScript pour calculer les sept prévisions dans cette page.</p></noscript>
+<div class="layout">
+<section class="panel setup" aria-labelledby="params"><h2 class="section-title" id="params">Paramètres du lot</h2>
+<div class="examples"><span>Charger un exemple</span><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
+<form id="scenario"><div class="fields">
+<div class="field wide"><label for="produit">Produit</label><select id="produit" name="produit"><option value="cathode_cuivre">Cathodes de cuivre</option><option value="hydroxyde_cobalt">Hydroxyde de cobalt</option></select></div>
+<div class="field"><label for="masse">Masse nette (t)</label><input id="masse" name="masse_nette_t" type="number" step="any" required></div>
+<div class="field"><label for="jour">Date du lot</label><input id="jour" name="date_lot" type="date" required></div>
+<div class="field"><label for="prix">Prix de référence (USD/t)</label><input id="prix" name="prix_ref_usd_t" type="number" step="any" required></div>
+<div class="field"><label for="prime">Prime ou décote (USD/t)</label><input id="prime" name="prime_usd_t" type="number" step="any" required></div>
+<div class="field"><label for="taux">Payabilité (%)</label><input id="taux" name="payabilite_pct" type="number" step="any" max="100" required></div>
+<div class="field"><label for="port">Port de chargement</label><select id="port" name="port_transit"><option>Durban</option><option>Dar es Salaam</option></select></div>
+<div class="field wide"><label for="mode">Mode de paiement convenu</label><select id="mode" name="mode_paiement"><option>Lettre de crédit à paiement différé</option><option>Virement à échéance</option></select></div>
+</div><button class="action" type="submit">Calculer les 7 axes</button><p class="feedback" id="erreur" role="alert"></p></form>
 </section>
+<section class="panel" aria-labelledby="res-title"><div class="res-head"><h2 class="section-title" id="res-title">Résultats de la chaîne</h2><p id="statut" aria-live="polite"></p></div>
+<div class="results"><p id="attente" class="notice" hidden>Relance le calcul pour afficher les prévisions de ce lot.</p>
+<table class="result-table" id="table-resultats"><thead><tr><th scope="col">Axe</th><th scope="col">Entrée reçue</th><th scope="col">Prévision</th></tr></thead><tbody id="sorties"></tbody></table></div></section>
+</div>
+<details class="panel validation" id="evaluation"><summary>Évaluation des modèles <span id="origine-donnees"></span></summary>
+<p id="protocole"></p><div class="scrollable"><table class="score-table"><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="fine">Une erreur plus petite indique une meilleure estimation. La référence utilise la médiane historique par produit pour A1–A3, par port pour A4–A6 et par port et mode de paiement pour A7. Tous les jalons en jours partent de la date du lot. Le traitement bancaire peut se dérouler en parallèle du dédouanement.</p></details>
 </main>
-
-<footer>
-  <div class="shell foot">
-    <span>Université Don Bosco de Lubumbashi · Master 2 Data Science · Commerce extérieur · Projet final 2026-2027</span>
-    <span><a href="index.html">Explorateur des 7 axes</a> · <a href="editorial.html">Version éditoriale</a></span>
-  </div>
-</footer>
-
+<footer><div class="wrap">Cuivre &amp; cobalt · Commerce extérieur · Corridor vers Abidjan</div></footer>
+<script id="parametres-appris" type="application/json">{
+  "modeles": [
+    {
+      "axe": 1,
+      "table": "A1_Lots",
+      "nom": "Production et lot",
+      "cible": "metal_contenu_t",
+      "libelle": "Métal contenu",
+      "unite": "t",
+      "traits": [
+        "masse_cathodes_t",
+        "masse_hydroxyde_t"
+      ],
+      "definition": "Métal contenu dans le lot, avant réception du résultat d’analyse.",
+      "famille": "Régression linéaire par produit, sans constante",
+      "coefficients": [
+        0.9999573488457499,
+        0.22178293688217016
+      ],
+      "interception": 0.0,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    },
+    {
+      "axe": 2,
+      "table": "A2_Contrats",
+      "nom": "Contrat et prix",
+      "cible": "valeur_facture_usd",
+      "libelle": "Valeur facturée",
+      "unite": "USD",
+      "traits": [
+        "valeur_indicative_cu_usd",
+        "valeur_indicative_co_usd"
+      ],
+      "definition": "Métal estimé par A1 × payabilité × (prix de référence + prime), puis calibration par produit.",
+      "famille": "Régression linéaire par produit, sans constante",
+      "coefficients": [
+        1.000000061508904,
+        0.9987258306948164
+      ],
+      "interception": 0.0,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    },
+    {
+      "axe": 3,
+      "table": "A3_Formalites",
+      "nom": "Formalités RDC",
+      "cible": "sortie_depuis_lot_j",
+      "libelle": "Sortie autorisée",
+      "unite": "j",
+      "traits": [
+        "facture_predite_usd",
+        "cobalt"
+      ],
+      "definition": "Date de sortie autorisée, estimée à partir de la valeur A2 et du produit.",
+      "famille": "Régression ridge sur entrées standardisées",
+      "coefficients": [
+        4.364370054760093e-06,
+        0.1714238491148872
+      ],
+      "interception": 3.6662676681076007,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    },
+    {
+      "axe": 4,
+      "table": "A4_Terrestre",
+      "nom": "Transport terrestre",
+      "cible": "port_depuis_lot_j",
+      "libelle": "Arrivée au port de chargement",
+      "unite": "j",
+      "traits": [
+        "via_dar_es_salaam"
+      ],
+      "definition": "Date A3 augmentée du temps estimé jusqu’au port de chargement.",
+      "famille": "Régression ridge sur entrées standardisées",
+      "coefficients": [
+        -1.6804034494981133
+      ],
+      "interception": 20.339930709443458,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    },
+    {
+      "axe": 5,
+      "table": "A5_Maritime",
+      "nom": "Fret maritime",
+      "cible": "abidjan_depuis_lot_j",
+      "libelle": "Arrivée à Abidjan",
+      "unite": "j",
+      "traits": [
+        "via_dar_es_salaam"
+      ],
+      "definition": "Date A4 augmentée de l’attente au port et de la traversée estimées.",
+      "famille": "Régression ridge sur entrées standardisées",
+      "coefficients": [
+        7.769768374047242
+      ],
+      "interception": 22.87335601110395,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    },
+    {
+      "axe": 6,
+      "table": "A6_Douane_CI",
+      "nom": "Douane ivoirienne",
+      "cible": "mainlevee_depuis_lot_j",
+      "libelle": "Mainlevée",
+      "unite": "j",
+      "traits": [
+        "cobalt"
+      ],
+      "definition": "Date A5 augmentée du temps estimé entre l’arrivée du navire et la mainlevée.",
+      "famille": "Régression ridge sur entrées standardisées",
+      "coefficients": [
+        1.0885327697287184
+      ],
+      "interception": 3.1631256820463296,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    },
+    {
+      "axe": 7,
+      "table": "A7_Finance",
+      "nom": "Clôture financière",
+      "cible": "paiement_depuis_lot_j",
+      "libelle": "Paiement",
+      "unite": "j",
+      "traits": [
+        "mainlevee_predite_j",
+        "via_dar_es_salaam",
+        "virement"
+      ],
+      "definition": "Date estimée du règlement. L’écart avec la date A6 peut être négatif.",
+      "famille": "Régression ridge sur entrées standardisées",
+      "coefficients": [
+        -0.12339736953519137,
+        2.228570084212103,
+        1.9345932085676885
+      ],
+      "interception": 14.320055946316277,
+      "n_entrainement": 48,
+      "serie": "b57b5b958a447b03"
+    }
+  ],
+  "validation": {
+    "statut": "SIMULE",
+    "n_total": 48,
+    "n_apprentissage_test": 22,
+    "n_intermediaires": 16,
+    "n_test": 10,
+    "coupure": "2026-05-21",
+    "debut": "2026-01-02",
+    "fin": "2026-06-23",
+    "n_plis": 7,
+    "ridge_alpha": 8.0,
+    "mesures": [
+      {
+        "axe": 1,
+        "cible": "metal_contenu_t",
+        "unite": "t",
+        "mae": 0.26214261597557764,
+        "mae_reference": 1.8533711000000004,
+        "groupes_reference": [
+          "produit"
+        ]
+      },
+      {
+        "axe": 2,
+        "cible": "valeur_facture_usd",
+        "unite": "USD",
+        "mae": 6750.875431172595,
+        "mae_reference": 28409.588999999996,
+        "groupes_reference": [
+          "produit"
+        ]
+      },
+      {
+        "axe": 3,
+        "cible": "sortie_depuis_lot_j",
+        "unite": "j",
+        "mae": 1.5307408717391913,
+        "mae_reference": 1.55,
+        "groupes_reference": [
+          "produit"
+        ]
+      },
+      {
+        "axe": 4,
+        "cible": "port_depuis_lot_j",
+        "unite": "j",
+        "mae": 2.545634706039684,
+        "mae_reference": 2.7,
+        "groupes_reference": [
+          "port_transit"
+        ]
+      },
+      {
+        "axe": 5,
+        "cible": "abidjan_depuis_lot_j",
+        "unite": "j",
+        "mae": 2.958722668361532,
+        "mae_reference": 3.2,
+        "groupes_reference": [
+          "port_transit"
+        ]
+      },
+      {
+        "axe": 6,
+        "cible": "mainlevee_depuis_lot_j",
+        "unite": "j",
+        "mae": 3.2459771532527113,
+        "mae_reference": 3.2,
+        "groupes_reference": [
+          "port_transit"
+        ]
+      },
+      {
+        "axe": 7,
+        "cible": "paiement_depuis_lot_j",
+        "unite": "j",
+        "mae": 4.630829324659919,
+        "mae_reference": 5.4,
+        "groupes_reference": [
+          "port_transit",
+          "mode_paiement"
+        ]
+      }
+    ],
+    "plages_par_produit": {
+      "cathode_cuivre": {
+        "masse_nette_t": [
+          18.009,
+          25.473
+        ],
+        "prix_ref_usd_t": [
+          8883.0,
+          9392.0
+        ],
+        "prime_usd_t": [
+          -33.0,
+          90.0
+        ],
+        "taux_payabilite": [
+          1.0,
+          1.0
+        ]
+      },
+      "hydroxyde_cobalt": {
+        "masse_nette_t": [
+          16.784,
+          24.784
+        ],
+        "prix_ref_usd_t": [
+          30243.0,
+          31590.0
+        ],
+        "prime_usd_t": [
+          -443.0,
+          207.0
+        ],
+        "taux_payabilite": [
+          0.76,
+          0.875
+        ]
+      }
+    }
+  },
+  "exemples": {
+    "cobalt": {
+      "produit": "hydroxyde_cobalt",
+      "masse_nette_t": 20,
+      "prix_ref_usd_t": 31000,
+      "prime_usd_t": -150,
+      "taux_payabilite": 0.8,
+      "port_transit": "Dar es Salaam",
+      "mode_paiement": "Virement à échéance",
+      "date_lot": "2026-09-01"
+    },
+    "cuivre": {
+      "produit": "cathode_cuivre",
+      "masse_nette_t": 22,
+      "prix_ref_usd_t": 9100,
+      "prime_usd_t": 30,
+      "taux_payabilite": 1,
+      "port_transit": "Durban",
+      "mode_paiement": "Lettre de crédit à paiement différé",
+      "date_lot": "2026-09-01"
+    }
+  }
+}
+</script>
 <script>
-(function(){
+// Même contrat d'inférence que chaine.py. Les poids sont chargés depuis les JSON entraînés.
 "use strict";
 
-var STEPS = [
-  {
-    n:"01", mode:"usine", modeLabel:"Usine",
-    title:"Production & préparation du lot",
-    route:"Usine de Lubumbashi · Haut-Katanga",
-    text:"Le lot est pesé, échantillonné, analysé puis scellé dans des conteneurs de 20 pieds. La marchandise devient un lot exportable, prêt à quitter l'usine.",
-    start:"À l'usine · lot en préparation", end:"Lot scellé, prêt à partir",
-    actors:["Exportateur","Laboratoire","Inspecteur indépendant"],
-    docs:["Certificat d'analyse (CoA)","Certificat de poids","Dossier de traçabilité du lot"],
-    // Prédictions IA
-    prediction:"Prédiction métal/teneur : basée sur le ratio masse/teneur du lot Cu/Co",
-    predictionValue:"Variable selon la qualité du concentré"
-  },
-  {
-    n:"02", mode:"documents", modeLabel:"Documents",
-    title:"Contrat & conformité commerciale",
-    route:"Banque ↔ usine · crédit documentaire",
-    text:"Le contrat de vente est signé et le crédit documentaire ouvert. Les documents font l'aller-retour entre la banque et l'usine ; le lot attend l'ordre d'enlèvement.",
-    start:"Documents en circulation", end:"Crédit ouvert · ordre d'enlèvement",
-    actors:["Acheteur","Banques","CCJA"],
-    docs:["Contrat de vente (SPA)","Facture pro forma","Crédit documentaire (MT700)"],
-    // Prédictions IA
-    prediction:"Prédiction prix facture : basé sur prix réf + quantité + petite variation marché",
-    predictionValue:"8 803 - 31 009 USD (variable selon métrage)"
-  },
-  {
-    n:"03", mode:"route", modeLabel:"Route",
-    title:"Formalités d'exportation",
-    route:"Usine → Kasumbalesa",
-    text:"Le camion quitte l'usine, conteneur scellé. À Kasumbalesa, l'agent de contrôle vérifie les scellés, les titres et les quittances avant la sortie du territoire.",
-    start:"Départ de l'usine", end:"Contrôle à Kasumbalesa",
-    actors:["DGDA","CEEC","OCC","CGEA","ARECOMS"],
-    docs:["Licence d'exportation","Certificats CEEC, OCC, CGEA","Déclaration de sortie"],
-    // Prédictions IA
-    prediction:"Prédiction date sortie : 5-7 jours après dépôt + 2j par rejet de certification",
-    predictionValue:"Variable selon la rapidité administrative"
-  },
-  {
-    n:"04", mode:"rail", modeLabel:"Rail",
-    title:"Transport terrestre & transit",
-    route:"Kasumbalesa → Durban",
-    text:"Le conteneur poursuit en train à travers la Zambie et le Zimbabwe. À chaque frontière, le régime de transit et les garanties sont contrôlés jusqu'au terminal de Durban.",
-    start:"Passage en Zambie", end:"Arrivée au terminal de Durban",
-    actors:["SNCC","Transitaire","Douanes de transit"],
-    docs:["Lettre de voiture","Déclaration de transit","Manifeste routier"],
-    // Prédictions IA
-    prediction:"Prédiction coût terrestre : base + pénalité €50/h attente frontiere",
-    predictionValue:"12 - 46 USD (variable selon temps passage frontières)"
-  },
-  {
-    n:"05", mode:"mer", modeLabel:"Mer",
-    title:"Fret maritime & assurance",
-    route:"Durban → Abidjan",
-    text:"Le navire appareille de Durban et longe la côte africaine jusqu'à Abidjan. Le connaissement et le certificat d'assurance accompagnent la cargaison.",
-    start:"Appareillage de Durban", end:"À quai à Abidjan",
-    actors:["Compagnie maritime","Assureur","Banque de l'exportateur"],
-    docs:["Connaissement (B/L)","Certificat d'assurance","Manifeste"],
-    // Prédictions IA
-    prediction:"Prédiction tarif fret : base + variation -10% à +15% selon route",
-    predictionValue:"85 - 104 USD par tonne (variable selon marché)"
-  },
-  {
-    n:"06", mode:"route", modeLabel:"Route",
-    title:"Importation & dédouanement",
-    route:"Port d'Abidjan → douane ivoirienne",
-    text:"Le conteneur quitte le terminal pour la douane : déclaration GUCE-CI, contrôle documentaire et physique, liquidation des droits et taxes, puis mainlevée.",
-    start:"Du terminal à la douane", end:"Mainlevée obtenue",
-    actors:["DGD","GUCE-CI","Commissionnaire en douane"],
-    docs:["Déclaration d'importation","Quittance de droits","Bon à enlever"],
-    // Prédictions IA
-    prediction:"Prédiction droits/taxes : ~2.5% valeur douane + variation marché",
-    predictionValue:"229 - 557 USD (variable selon valeur déclarée)"
-  },
-  {
-    n:"07", mode:"route", modeLabel:"Route",
-    title:"Livraison & clôture financière",
-    route:"Douane → usine de l'acheteur",
-    text:"Livraison à l'usine, réception contradictoire, facture finale et règlement du solde. Les recettes sont rapatriées et le dossier archivé : la chaîne se referme.",
-    start:"Vers l'usine de l'acheteur", end:"Livré · dossier clôturé",
-    actors:["Acheteur","Banques","Exportateur"],
-    docs:["PV de réception","Facture finale","Justificatifs de rapatriement"],
-    // Prédictions IA
-    prediction:"Prédiction date paiement : sous échéance (conforme) ou 1-7j après (non conforme)",
-    predictionValue:"Variable selon conformité premier dépôt"
+function preparerScenario(s) {
+  const produits = ["cathode_cuivre", "hydroxyde_cobalt"];
+  const ports = ["Durban", "Dar es Salaam"];
+  const paiements = ["Lettre de crédit à paiement différé", "Virement à échéance"];
+  if (!produits.includes(s.produit) || !ports.includes(s.port_transit) || !paiements.includes(s.mode_paiement)) {
+    throw new Error("Vérifie le produit, le port et le mode de paiement.");
   }
-];
-
-var DUR = [2600, 2800, 3400, 4600, 5400, 3200, 3600];
-var VEH = ["crate","crate","truck","train","ship","truck","truck"];
-
-var trail = document.getElementById("trail");
-var cargo = document.getElementById("cargo");
-var doc = document.getElementById("doc");
-var docPath = document.getElementById("docPath");
-var simBar = document.getElementById("simBar");
-var simStatus = document.getElementById("simStatus");
-var simNum = document.getElementById("simNum");
-var simMode = document.getElementById("simMode");
-var simTitle = document.getElementById("simTitle");
-var simRoute = document.getElementById("simRoute");
-var simText = document.getElementById("simText");
-var simActors = document.getElementById("simActors");
-var simDocs = document.getElementById("simDocs");
-var simLink = document.getElementById("simLink");
-var playBtn = document.getElementById("playBtn");
-var playLabel = document.getElementById("playLabel");
-var prevBtn = document.getElementById("prevStep");
-var nextBtn = document.getElementById("nextStep");
-var restartBtn = document.getElementById("restart");
-var stepBtns = Array.prototype.slice.call(document.querySelectorAll(".sim-step-btn"));
-var vehs = Array.prototype.slice.call(document.querySelectorAll(".veh"));
-var lms = Array.prototype.slice.call(document.querySelectorAll(".lm"));
-
-var SEGS = {};
-[3,4,5,6,7].forEach(function(k){ SEGS[k] = document.getElementById("seg" + k); });
-var LEN = {};
-[3,4,5,6,7].forEach(function(k){ LEN[k] = SEGS[k].getTotalLength(); });
-var AXIS_LEN = [0, 0, LEN[3], LEN[4], LEN[5], LEN[6], LEN[7]];
-var BEFORE = [];
-var totalTrail = 0;
-AXIS_LEN.forEach(function(l, i){ BEFORE[i] = totalTrail; totalTrail += l; });
-trail.style.strokeDasharray = String(totalTrail);
-trail.style.strokeDashoffset = String(totalTrail);
-var docLen = docPath.getTotalLength();
-
-var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-var cur = 0, prog = 0, playing = false, animating = false, holdUntil = 0, lastTs = 0, rafId = null;
-
-function statusText(i, p){
-  if (p >= 1) return STEPS[i].end;
-  if (p <= 0) return STEPS[i].start;
-  return "En cours · " + Math.round(p * 100) + " %";
-}
-
-function apply(i, p){
-  var revealed = BEFORE[i] + AXIS_LEN[i] * p;
-  trail.style.strokeDashoffset = String(totalTrail - revealed);
-  simBar.style.width = (p * 100).toFixed(1) + "%";
-  simStatus.textContent = statusText(i, p);
-
-  stepBtns.forEach(function(b, k){
-    b.style.setProperty("--p", String(k < i ? 1 : (k === i ? p : 0)));
-    b.classList.toggle("done", k < i || (k === i && p >= 1));
-  });
-
-  vehs.forEach(function(v){
-    v.style.display = v.getAttribute("data-veh") === VEH[i] ? "" : "none";
-  });
-
-  if (i <= 1){
-    cargo.setAttribute("transform", "translate(860 392)");
-  } else {
-    var path = SEGS[i + 1];
-    var len = AXIS_LEN[i];
-    var pt = path.getPointAtLength(len * p);
-    var pt2 = path.getPointAtLength(Math.min(len, len * p + 0.6));
-    var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
-    ang = Math.max(-22, Math.min(22, ang));
-    cargo.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") rotate(" + ang.toFixed(1) + ")");
+  const nombres = [s.masse_nette_t, s.prix_ref_usd_t, s.prime_usd_t, s.taux_payabilite];
+  const prixNet = s.prix_ref_usd_t + s.prime_usd_t;
+  if (!nombres.every(Number.isFinite) || s.masse_nette_t <= 0 || s.prix_ref_usd_t <= 0 ||
+      !Number.isFinite(prixNet) || prixNet <= 0 || s.taux_payabilite <= 0 || s.taux_payabilite > 1) {
+    throw new Error("Vérifie la masse, le prix net et la payabilité.");
   }
-
-  if (i === 1){
-    doc.classList.add("on");
-    var q = p < 0.5 ? p * 2 : 1 - (p * 2 - 1);
-    var dp = docPath.getPointAtLength(docLen * q);
-    doc.setAttribute("transform", "translate(" + dp.x.toFixed(1) + " " + dp.y.toFixed(1) + ")");
-  } else {
-    doc.classList.remove("on");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date_lot) || s.date_lot.startsWith("0000")) {
+    throw new Error("Saisis une date valide au format AAAA-MM-JJ.");
   }
-}
-
-function updatePanel(i){
-  simText.style.opacity=0;
-  simRoute.style.opacity=0;
-  simMode.style.opacity=0;
-  var s = STEPS[i];
-  simNum.textContent = s.n;
-  simMode.textContent = s.modeLabel;
-  simMode.className = "mode-chip " + s.mode;
-  simTitle.textContent = s.title;
-  simRoute.innerHTML = "<i>●</i> " + s.route;
-  simText.textContent = s.text;
-  simActors.innerHTML = s.actors.map(function(a){ return "<span>" + a + "</span>"; }).join("");
-  simDocs.innerHTML = s.docs.map(function(d){ return "<li>" + d + "</li>"; }).join("");
-  simLink.href = "index.html#axe-" + (i + 1);
-  simLink.innerHTML = "Ouvrir l'axe " + s.n + " en détail <span>→</span>";
-
-  stepBtns.forEach(function(b, k){
-    b.setAttribute("aria-current", k === i ? "true" : "false");
-    b.tabIndex = k === i ? 0 : -1;
-  });
-  lms.forEach(function(lm){
-    lm.classList.toggle("active", parseInt(lm.getAttribute("data-axis"), 10) === i);
-  });
-  prevBtn.disabled = i === 0;
-  nextBtn.disabled = i === STEPS.length - 1;
-  centerMapOn(i);
-  setTimeout(function(){simText.style.opacity=1;simRoute.style.opacity=1;simMode.style.opacity=1;},120);
-  
-  // Update predictions display
-  updatePredictions(i);
-}
-
-function updatePredictions(i){
-  var s = STEPS[i];
-  var predDiv = document.getElementById("axisPredictions");
-  if (predDiv){
-    predDiv.innerHTML = "<strong>" + s.prediction + "</strong><br><small>" + s.predictionValue + "</small>";
+  const origine = new Date(s.date_lot + "T00:00:00Z");
+  if (!Number.isFinite(origine.getTime()) || origine.toISOString().slice(0, 10) !== s.date_lot) {
+    throw new Error("La date du lot est invalide.");
   }
+  return {masse: s.masse_nette_t, cobalt: Number(s.produit === produits[1]), prixNet,
+    taux: s.taux_payabilite, dar: Number(s.port_transit === ports[1]),
+    virement: Number(s.mode_paiement === paiements[1]), origine};
 }
 
-function updatePlay(){
-  var atEnd = cur === STEPS.length - 1 && prog >= 1;
-  playBtn.querySelector(".ic").textContent = playing ? "❚❚" : (atEnd ? "↻" : "▶");
-  playLabel.textContent = playing ? "Pause" : (atEnd ? "Rejouer" : "Lancer");
-  playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-}
-
-function ensureLoop(){
-  if (rafId === null){
-    lastTs = 0;
-    rafId = requestAnimationFrame(loop);
+function traitsPour(axe, x, precedent) {
+  if (axe <= 2) {
+    const base = axe === 1 ? x.masse : precedent * x.taux * x.prixNet;
+    return [base * (1 - x.cobalt), base * x.cobalt];
   }
+  if (axe === 3) return [precedent, x.cobalt];
+  if (axe === 4 || axe === 5) return [x.dar];
+  if (axe === 6) return [x.cobalt];
+  return [precedent, x.dar, x.virement];
 }
 
-function loop(ts){
-  rafId = null;
-  if (!lastTs) lastTs = ts;
-  var dt = Math.min(0.08, (ts - lastTs) / 1000);
-  lastTs = ts;
-
-  if (animating){
-    prog = Math.min(1, prog + dt / (DUR[cur] / 1000));
-    apply(cur, prog);
-    if (prog >= 1){
-      animating = false;
-      if (playing) holdUntil = performance.now() + 900;
+function predireCascade(modeles, scenario) {
+  if (modeles.length !== 7) throw new Error("La série doit contenir sept modèles.");
+  const x = preparerScenario(scenario);
+  const resultats = [];
+  let precedent = null;
+  for (const [i, modele] of modeles.entries()) {
+    const axe = i + 1;
+    const traits = traitsPour(axe, x, precedent);
+    if (modele.axe !== axe || traits.length !== modele.coefficients.length) {
+      throw new Error("Les paramètres du modèle A" + axe + " sont incohérents.");
     }
-  } else if (playing && holdUntil && performance.now() >= holdUntil){
-    holdUntil = 0;
-    if (cur < STEPS.length - 1){
-      cur++;
-      prog = 0;
-      updatePanel(cur);
-      apply(cur, 0);
-      animating = true;
-    } else {
-      playing = false;
-      updatePlay();
+    const ajustement = traits.reduce((somme, v, j) => somme + v * modele.coefficients[j], modele.interception);
+    let valeur;
+    if (axe === 1) valeur = Math.min(x.masse, Math.max(0, ajustement));
+    else if (axe >= 4 && axe <= 6) valeur = precedent + Math.max(0, ajustement);
+    else if (axe === 7) valeur = Math.max(0, precedent + ajustement);
+    else valeur = Math.max(0, ajustement);
+    if (!Number.isFinite(valeur)) throw new Error("Résultat hors limites à l’axe " + axe + ".");
+    const etape = {axe, cible: modele.cible, entree_amont: precedent, prevision: valeur, unite: modele.unite};
+    if (modele.unite === "j") {
+      const date = new Date(x.origine);
+      date.setUTCDate(date.getUTCDate() + Math.round(valeur));
+      if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw new Error("Date estimée hors limites.");
+      etape.date_estimee = date.toISOString().slice(0, 10);
     }
+    resultats.push(etape);
+    precedent = valeur;
   }
-
-  if (animating || playing) rafId = requestAnimationFrame(loop);
+  return resultats;
 }
 
-function goTo(i){
-  i = Math.max(0, Math.min(STEPS.length - 1, i));
-  cur = i;
-  prog = 0;
-  holdUntil = 0;
-  updatePanel(i);
-  apply(i, 0);
-  if (reduce){
-    prog = 1;
-    apply(i, 1);
-    animating = false;
-  } else {
-    animating = true;
-    ensureLoop();
-  }
-  updatePlay();
-}
-
-function pause(){
-  playing = false;
-  animating = false;
-  holdUntil = 0;
-  updatePlay();
-}
-
-function play(){
-  if (playing){ pause(); return; }
-  if (prog >= 1){
-    if (cur < STEPS.length - 1) cur++;
-    else cur = 0;
-    prog = 0;
-    holdUntil = 0;
-    updatePanel(cur);
-  }
-  playing = true;
-  animating = true;
-  ensureLoop();
-  updatePlay();
-}
-
-playBtn.addEventListener("click", play);
-prevBtn.addEventListener("click", function(){ goTo(cur - 1); });
-nextBtn.addEventListener("click", function(){ goTo(cur + 1); });
-restartBtn.addEventListener("click", function(){ pause(); goTo(0); });
-
-stepBtns.forEach(function(b){
-  b.addEventListener("click", function(){
-    goTo(parseInt(b.getAttribute("data-step"), 10));
-  });
-  b.addEventListener("keydown", function(e){
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  });
-});
-
-})();
 </script>
+<script>
+const paquet = JSON.parse(document.getElementById("parametres-appris").textContent);
+const formulaire = document.getElementById("scenario");
+const parId = id => document.getElementById(id);
+const formatDate = new Intl.DateTimeFormat("fr-FR", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+const nombre = (v, dec = 1) => new Intl.NumberFormat("fr-FR", {maximumFractionDigits: dec}).format(v);
+const dateLisible = iso => formatDate.format(new Date(iso + "T00:00:00Z"));
+const portee = paquet.validation.statut === "SIMULE" ? "expéditions simulées" : "expéditions · " + paquet.validation.statut;
 
+function valeurLisible(v, unite) {
+  if (unite === "USD") return nombre(v, 0) + " USD";
+  if (unite === "t") return nombre(v, 3) + " t";
+  return "J+" + nombre(v, 1);
+}
+
+function element(tag, texte, classe) {
+  const node = document.createElement(tag);
+  if (texte !== undefined) node.textContent = texte;
+  if (classe) node.className = classe;
+  return node;
+}
+
+function lireFormulaire() {
+  const champs = formulaire.elements;
+  return {
+    produit: champs.produit.value, date_lot: champs.date_lot.value,
+    masse_nette_t: champs.masse_nette_t.valueAsNumber, prix_ref_usd_t: champs.prix_ref_usd_t.valueAsNumber,
+    prime_usd_t: champs.prime_usd_t.valueAsNumber, taux_payabilite: champs.payabilite_pct.valueAsNumber / 100,
+    port_transit: champs.port_transit.value, mode_paiement: champs.mode_paiement.value
+  };
+}
+
+function verifierPlages(s) {
+  const plages = paquet.validation.plages_par_produit[s.produit];
+  const titres = {masse_nette_t: "masse nette", prix_ref_usd_t: "prix de référence",
+    prime_usd_t: "prime ou décote", taux_payabilite: "payabilité"};
+  const ecarts = Object.entries(plages).filter(([k, [min, max]]) => s[k] < min || s[k] > max);
+  return ecarts.length ? "Hors des valeurs d’entraînement pour ce produit (" +
+    ecarts.map(([k]) => titres[k]).join(", ") + "). Les estimations extrapolent." : "";
+}
+
+function tracer(s, resultats) {
+  const lignes = resultats.map((r, i) => {
+    const m = paquet.modeles[i];
+    const ligne = element("tr");
+    ligne.dataset.axe = String(m.axe);
+    const description = ligne.insertCell();
+    const groupe = element("div", undefined, "group");
+    const nom = element("div");
+    const lienAxe = element("a", m.nom, "name");
+    lienAxe.href = "index.html#axe-" + m.axe;
+    nom.append(lienAxe, element("span", m.libelle, "sub"));
+    groupe.append(element("span", "A" + m.axe, "num"), nom);
+    description.append(groupe);
+    const entree = ligne.insertCell();
+    const v = i ? valeurLisible(r.entree_amont, resultats[i - 1].unite) : valeurLisible(s.masse_nette_t, "t");
+    entree.append(element("span", v, "from"), element("span", i ? "depuis A" + i : "masse du lot", "minor"));
+    const sortie = ligne.insertCell();
+    sortie.append(element("span", r.date_estimee ? dateLisible(r.date_estimee) : valeurLisible(r.prevision, r.unite), "quantity"));
+    if (r.date_estimee) sortie.append(element("span", valeurLisible(r.prevision, "j") + " depuis le lot", "minor"));
+    return ligne;
+  });
+  parId("sorties").replaceChildren(...lignes);
+  parId("table-resultats").hidden = false;
+  parId("attente").hidden = true;
+  parId("statut").textContent = s.port_transit + " → Abidjan · Lot du " + dateLisible(s.date_lot) + " · 7 prévisions calculées";
+}
+
+function effacer() {
+  parId("sorties").replaceChildren();
+  parId("table-resultats").hidden = true;
+  parId("attente").hidden = false;
+  parId("statut").textContent = "Paramètres en cours de saisie";
+  parId("erreur").textContent = "";
+}
+
+function calculer() {
+  try {
+    const s = lireFormulaire();
+    const resultats = predireCascade(paquet.modeles, s);
+    tracer(s, resultats);
+    parId("erreur").textContent = verifierPlages(s);
+  } catch (erreur) {
+    effacer();
+    parId("erreur").textContent = erreur.message;
+  }
+}
+
+function chargerExemple(nom) {
+  const exemple = paquet.exemples[nom];
+  for (const [champ, v] of Object.entries(exemple)) {
+    if (champ === "taux_payabilite") formulaire.elements.payabilite_pct.value = v * 100;
+    else formulaire.elements[champ].value = v;
+  }
+  calculer();
+}
+
+function afficherEvaluation() {
+  const bilan = paquet.validation;
+  parId("serie-visible").textContent = bilan.n_total + " " + portee;
+  parId("origine-donnees").textContent = "· " + bilan.n_test + " lots de test";
+  parId("protocole").textContent = "Au " + dateLisible(bilan.coupure) + ", " + bilan.n_apprentissage_test +
+    " expéditions clôturées servent à l’apprentissage. Les " + bilan.n_intermediaires +
+    " dossiers en cours à cette date sont écartés. Les erreurs ci-dessous portent sur les " +
+    bilan.n_test + " lots suivants, prédits de bout en bout. Les modèles de cette page ont ensuite été réentraînés sur les " +
+    bilan.n_total + " dossiers.";
+  const lignes = bilan.mesures.map((s, i) => {
+    const ligne = element("tr");
+    ligne.insertCell().textContent = "A" + s.axe + " · " + paquet.modeles[i].libelle;
+    for (const v of [s.mae, s.mae_reference]) {
+      ligne.insertCell().textContent = nombre(v, s.unite === "USD" ? 0 : 2) + " " + s.unite;
+    }
+    return ligne;
+  });
+  parId("scores").replaceChildren(...lignes);
+}
+
+function ouvrirEvaluationCiblee() {
+  if (location.hash === "#evaluation") parId("evaluation").open = true;
+}
+window.addEventListener("hashchange", ouvrirEvaluationCiblee);
+ouvrirEvaluationCiblee();
+for (const bouton of document.querySelectorAll("[data-exemple]")) {
+  bouton.addEventListener("click", () => chargerExemple(bouton.dataset.exemple));
+}
+formulaire.addEventListener("input", effacer);
+formulaire.addEventListener("change", effacer);
+formulaire.addEventListener("invalid", effacer, true);
+formulaire.addEventListener("submit", e => {
+  e.preventDefault();
+  calculer();
+  if (!parId("table-resultats").hidden && matchMedia("(max-width: 725px)").matches) {
+    parId("res-title").scrollIntoView({block: "start"});
+  }
+});
+afficherEvaluation();
+chargerExemple("cuivre");
+
+</script>
 </body>
-</html>
+</html>

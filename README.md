@@ -13,7 +13,7 @@ livraison et clôture financière.
 | `index.html` | Explorateur interactif (page d'accueil) : rail de navigation, sélecteur d'axes, onglets (déroulé, flux, acteurs, données, vigilance), compteurs animés. |
 | `editorial.html` | Version éditoriale : les 7 axes détaillés, la chaîne observée (Kamoa-Kakula) et la synthèse. |
 | `index-v2.html` | Ancienne adresse de l'explorateur : redirige vers l'accueil. |
-| `carte.html` | Carte animée : bâtiments (usine, banque, douane, gare, ports), route, voie ferrée, route maritime, corridors alternatifs et simulation du trajet étape par étape. |
+| `carte.html` | Prévisions en chaîne du métal contenu, de la facture et des cinq jalons jusqu’au paiement. Les sept modèles s’exécutent dans le navigateur. |
 
 Les pages sont reliées entre elles par des liens relatifs et fonctionnent sans serveur :
 ouvrir `index.html` dans un navigateur suffit.
@@ -28,9 +28,13 @@ Accès direct à chaque page :
 
 - Explorateur interactif (accueil) : https://mima013.github.io/Commerce_international/
 - Version éditoriale : https://mima013.github.io/Commerce_international/editorial.html
-- Carte animée : https://mima013.github.io/Commerce_international/carte.html
+- Prévisions par expédition sur cette branche : [carte.html](carte.html)
 
 Le code source est sur https://github.com/mima013/Commerce_international.
+
+## Modèles prédictifs
+
+Ouvrir `carte.html` pour comparer deux scénarios ou examiner les erreurs sur les envois simulés. Depuis la racine du dépôt, la commande `python previsions/entrainer.py` régénère cette page et les sept modèles après installation de `previsions/requirements.txt`. Les hypothèses, les données et le protocole de validation figurent dans le [guide des modèles](previsions/README.md).
 
 ## Cadre et limites
 
@@ -38,8 +42,7 @@ Modèle pédagogique réalisé dans le cadre du projet final de Commerce extéri
 Science, Université Don Bosco de Lubumbashi, 2026-2027). Les montants, durées et procédures
 doivent être validés auprès des textes officiels et des opérateurs (ARECOMS, DGDA, CEEC, OCC,
 CGEA, douane ivoirienne, banques) : la réglementation minière congolaise évolue rapidement.
-Le corridor Sud via Durban est un choix de référence, non une affirmation sur les flux réels ;
-la carte est un schéma, non un plan à l'échelle.
+Le dossier pédagogique utilise le corridor Sud via Durban. Les expéditions simulées d’entraînement passent par Durban ou Dar es Salaam.
 
 Sources principales : communiqué du 18 février 2026 sur la chaîne Kamoa-Kakula ; Fastmarkets
 (août 2026) ; Mining Technology ; Engineering News / Mining Weekly (avril 2026) ; Miningmx et
