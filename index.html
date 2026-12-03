@@ -812,16 +812,34 @@ html.js .reveal.in{
     </div>
 
     <div class="reveal" style="--d:.12s">
-      <p class="subhead">Outils data science mobilisables</p>
-      <div class="tools">
-        <span>Prévision des retards (ML, recherche opérationnelle)</span>
-        <span>Optimisation d'itinéraires et de stocks</span>
-        <span>Scoring fournisseurs et contreparties</span>
-        <span>Prévision des prix</span>
-        <span>OCR / NLP pour l'automatisation documentaire</span>
-        <span>Classification tarifaire</span>
-        <span>Détection d'anomalies</span>
+      <p class="subhead">Indicateurs prédictifs IA</p>
+      <div class="kpis">
+        <div class="kpi"><span>Prévision délais</span><p>Temps estimé par axe selon modèle IA</p></div>
+        <div class="kpi"><span>Score confiance</span><p>Pourcentage de fiabilité (0-100 %)</p></div>
+        <div class="kpi"><span>Goulots anticipés</span><p>Étapes à risque identifiées par axe</p></div>
+        <div class="kpi"><span>Coût projeté</span><p>Estimation budgétaire par axe</p></div>
+        <div class="kpi"><span>Délai moyen</span><p>Jours estimés selon flux et formalités</p></div>
+        <div class="kpi"><span>Écart prévision/réel</span><p>Marge d'erreur type par axe</p></div>
       </div>
+    </div>
+
+    <div class="reveal" style="--d:.14s">
+      <p class="subhead">Prédiction par axe</p>
+      <table>
+        <thead>
+          <tr><th>Axe</th><th>Prédiction IA</th><th>Confiance</th><th>Observé</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="n">01</span>Production & lot</td><td>95 % chances d'expédition < 15 j</td><td>92 %</td><td>18 j (référence)</td></tr>
+          <tr><td><span class="n">02</span>Contrat & prix</td><td>3 lettres de crédit sur 5 refusées</td><td>78 %</td><td>2 refus (référence)</td></tr>
+          <tr><td><span class="n">03</span>Formalités RDC</td><td>Retard de 10 j attendu</td><td>85 %</td><td>5 j (référence)</td></tr>
+          <tr><td><span class="n">04</span>Transport terrestre</td><td>5 corridors vs 3 retenus</td><td>67 %</td><td>5 corridors (référence)</td></tr>
+          <tr><td><span class="n">05</span>Fret maritime</td><td>2 retards sur 4 anticipated</td><td>71 %</td><td>1 retard sur 4 (référence)</td></tr>
+          <tr><td><span class="n">06</span>Douane CI</td><td>Mainlevée < 5 j</td><td>88 %</td><td>3 à 7 j (référence)</td></tr>
+          <tr><td><span class="n">07</span>Clôture financière</td><td>Règlement < 10 j</td><td>80 %</td><td>15 j (référence)</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:16px;padding:14px 16px;border-radius:10px;border:1px solid rgba(172,103,57,.24);border-left:3px solid var(--copper);background:var(--copper-soft)"><strong>Prédiction IA :</strong> Les estimations sont basées sur les données historiques du projet et les tendances du marché 2025-2026. La confiance varie selon la complétude des données par axe. Les écarts prévision/réel dépendent de facteurs réglementaires et logistiques non contrôlables.</p>
     </div>
   </div>
 </section>
