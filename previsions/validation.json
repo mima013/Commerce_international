@@ -1,0 +1,123 @@
+{
+  "statut": "SIMULE",
+  "n_total": 48,
+  "n_apprentissage_test": 22,
+  "n_intermediaires": 16,
+  "n_test": 10,
+  "coupure": "2026-05-21",
+  "debut": "2026-01-02",
+  "fin": "2026-06-23",
+  "n_plis": 7,
+  "ridge_alpha": 8.0,
+  "mesures": [
+    {
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "mae": 0.26214261597557764,
+      "mae_reference": 1.8533711000000004,
+      "groupes_reference": [
+        "produit"
+      ]
+    },
+    {
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "mae": 6750.875431172595,
+      "mae_reference": 28409.588999999996,
+      "groupes_reference": [
+        "produit"
+      ]
+    },
+    {
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "mae": 1.5307408717391913,
+      "mae_reference": 1.55,
+      "groupes_reference": [
+        "produit"
+      ]
+    },
+    {
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "mae": 2.545634706039684,
+      "mae_reference": 2.7,
+      "groupes_reference": [
+        "port_transit"
+      ]
+    },
+    {
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "mae": 2.958722668361532,
+      "mae_reference": 3.2,
+      "groupes_reference": [
+        "port_transit"
+      ]
+    },
+    {
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "mae": 3.2459771532527113,
+      "mae_reference": 3.2,
+      "groupes_reference": [
+        "port_transit"
+      ]
+    },
+    {
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "mae": 4.630829324659919,
+      "mae_reference": 5.4,
+      "groupes_reference": [
+        "port_transit",
+        "mode_paiement"
+      ]
+    }
+  ],
+  "plages_par_produit": {
+    "cathode_cuivre": {
+      "masse_nette_t": [
+        18.009,
+        25.473
+      ],
+      "prix_ref_usd_t": [
+        8883.0,
+        9392.0
+      ],
+      "prime_usd_t": [
+        -33.0,
+        90.0
+      ],
+      "taux_payabilite": [
+        1.0,
+        1.0
+      ]
+    },
+    "hydroxyde_cobalt": {
+      "masse_nette_t": [
+        16.784,
+        24.784
+      ],
+      "prix_ref_usd_t": [
+        30243.0,
+        31590.0
+      ],
+      "prime_usd_t": [
+        -443.0,
+        207.0
+      ],
+      "taux_payabilite": [
+        0.76,
+        0.875
+      ]
+    }
+  }
+}

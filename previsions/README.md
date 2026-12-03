@@ -1,0 +1,94 @@
+# Cuivre et cobalt · Prévisions en chaîne
+
+Ce projet remplace la carte animée du dossier de commerce extérieur par sept modèles supervisés. À la constitution du lot, la page estime le métal contenu, la valeur facturée et cinq dates. Chaque sortie numérique alimente directement le modèle suivant. L’entraînement utilise les 48 expéditions **simulées** fournies, avec une ligne par expédition dans chacun des sept axes.
+
+## Essayer depuis le site
+
+Ouvrir l’explorateur à la racine du dépôt et choisir **Prévisions en chaîne**, ou ouvrir directement la [page de prévision](../carte.html). Les modèles et leurs coefficients sont intégrés dans cette page, qui fonctionne également sur disque. Choisir **Cobalt** ou **Cuivre**, modifier les conditions du scénario et lancer le calcul. Les intitulés des axes renvoient vers le dossier pédagogique. Le volet **Évaluation des modèles** donne l’erreur mesurée et celle de la référence médiane.
+
+## Exécuter les modèles en Python
+
+Depuis le dossier contenant ce README, avec Python 3.12 et un environnement virtuel activé, exécuter les commandes suivantes.
+
+```bash
+python -m pip install -r requirements.txt
+python chaine.py exemples/cobalt.json
+```
+
+Le résultat JSON donne la valeur transmise à chaque axe (`entree_amont`), sa prévision, son unité et, lorsqu’il s’agit d’un jalon, sa date estimée. Le navigateur et Python utilisent les mêmes poids. La date se calcule en arrondissant le nombre de jours au jour le plus proche. La valeur transmise au modèle suivant conserve toute sa précision.
+
+## Les sept modèles
+
+Le jour de constitution du lot est J+0. Un jalon en J+ correspond au temps total écoulé depuis cette date. Toutes les dates A3 à A7 utilisent cette origine commune.
+
+| Axe et table d’apprentissage | Entrées au moment de la prévision | Valeur apprise dans la table de l’axe |
+|---|---|---|
+| A1 · `A1_Lots` | Produit et masse nette du lot | `metal_contenu_t`, en tonnes de métal. Un rendement est ajusté pour chaque produit. |
+| A2 · `A2_Contrats` | Métal prédit par A1, produit, taux de payabilité, prix de référence et prime ou décote | `valeur_facture_usd`, en USD. Le tonnage payable prévu est multiplié par le prix net, puis calibré par produit. |
+| A3 · `A3_Formalites` | Valeur facturée prédite par A2, produit | `date_sortie_autorisee − date_lot`, en jours. |
+| A4 · `A4_Terrestre` | Sortie RDC prédite par A3, port de chargement prévu | `arrivee_port − date_lot`. Le modèle ajoute au jalon A3 le délai de transfert estimé pour ce port. |
+| A5 · `A5_Maritime` | Arrivée au port prédite par A4, même port de chargement | `arrivee_reelle − date_lot`. L’ajustement couvre l’attente au port et la traversée jusqu’à Abidjan. |
+| A6 · `A6_Douane_CI` | Arrivée à Abidjan prédite par A5, produit | `date_mainlevee − date_lot`. Le modèle estime le temps supplémentaire jusqu’à la mainlevée. |
+| A7 · `A7_Finance` | Mainlevée prédite par A6, port et mode de paiement convenu | `date_paiement − date_lot`. L’écart entre paiement et mainlevée peut être négatif, car le circuit bancaire peut avancer en parallèle. |
+
+Pour A1, l’estimation intervient avant réception de la teneur certifiée. Une fois le certificat disponible, le métal contenu s’obtient directement par masse nette × (1 − humidité) × teneur sur sec. Pour A2, le contrat, la payabilité, la cotation et la prime sont supposés disponibles au jour du lot. Le port prévu et le mode de paiement convenu sont également connus à cet instant. Dans le jeu fourni, ces choix figurent dans le registre et dans la table financière. Sur le terrain, il faut conserver leur valeur telle qu’elle était connue à la date de prévision.
+
+Le fichier JSON d’un scénario représente la payabilité entre 0 et 1. L’interface l’affiche en pourcentage. Le prix de référence et la prime s’expriment par tonne de métal payable. Le champ `masse_nette_t` correspond à la masse du produit, y compris l’humidité de l’hydroxyde. Les 48 envois couvrent 24 lots de chaque produit, 32 départs maritimes de Durban et 16 de Dar es Salaam, tous vers Abidjan.
+
+## Exemple cobalt
+
+Pour un lot de 20 t constitué le 1er septembre 2026, le scénario fourni retient une payabilité de 80 %, un prix de référence de 31 000 USD/t, une décote de 150 USD/t, un chargement à Dar es Salaam et un virement à échéance.
+
+| A1 · Métal | A2 · Facture | A3 · Sortie RDC | A4 · Port de chargement | A5 · Abidjan | A6 · Mainlevée | A7 · Paiement |
+|---|---:|---|---|---|---|---|
+| 4,436 t | 109 333 USD | 5 sept. | 24 sept. | 25 oct. | 29 oct. | 9 nov. |
+
+## Réentraîner
+
+Les huit CSV inclus sont ceux du registre et des sept axes de l’archive fournie. Le script accepte également le ZIP d’origine directement et le classeur Excel fourni, dont les en-têtes commencent à la quatrième ligne. Choisir une seule des trois commandes.
+
+```bash
+python entrainer.py --donnees donnees
+python entrainer.py --donnees "../Cuivre_cobalt_7_axes_CSV(1).zip"
+python entrainer.py --donnees "../Cuivre_cobalt_7_axes(1).xlsx"
+```
+
+Le script régénère `carte.html` à la racine du site et les paramètres sous `previsions/modeles/`. L’option `--sortie` permet de choisir un autre dossier racine. Les CSV conservent les dates de sortie et de paiement observées dans la simulation. Le classeur du dépôt portant le suffixe `_with_predictions.xlsx` contient des colonnes de prédiction à ces deux emplacements. Pour l’entraînement, utiliser les CSV inclus ou le classeur d’origine décrit ci-dessus.
+
+Le script vérifie l’unicité de `id_expedition`, la correspondance exacte des sept tables et la cohérence des produits, ports et dates. Il utilise uniquement les champs nécessaires au scénario et aux étiquettes d’apprentissage. Les KPI récapitulatifs et les repères miniers publics restent en dehors de la matrice d’entrée. Chaque table d’axe fournit sa propre cible. Les identifiants servent à la jointure.
+
+A1 et A2 sont deux régressions linéaires sans constante, ajustées séparément par produit. A3 à A7 sont des régressions ridge, avec standardisation apprise dans chaque ajustement et coefficient de régularisation fixé à 8. Les coefficients sont reconvertis dans leurs unités d’origine pour l’inférence. A4 à A6 reçoivent le jalon prédit comme origine et apprennent une durée supplémentaire, rendue positive ou nulle. A7 apprend un ajustement signé. La fonction `cascade` dans `chaine.py` exécute les modèles en série.
+
+**Transmission pendant l’apprentissage.** Lorsqu’un dossier sert à ajuster A2 ou un axe suivant, son entrée amont est calculée par une chaîne qui a exclu son pli à tous les niveaux. Les sept plis sont stratifiés par produit. L’imbrication évite qu’un résultat constaté sur le dossier se retrouve dans sa propre prévision amont. Les deux premières régressions peuvent ainsi commencer sur de petits sous-ensembles. Il faut au moins sept lots de chaque produit dans l’historique admissible pour ce protocole.
+
+## Erreurs sur dix expéditions réservées au test
+
+La coupure est le **21 mai 2026**. Les sept modèles d’évaluation apprennent sur les **22 expéditions** dont les résultats étaient tous disponibles avant cette date. Les **16 envois** déjà entamés et encore ouverts à la coupure sont écartés. La chaîne prédit ensuite, du début à la fin, les **10 lots** constitués à partir de la coupure. Les sept modèles livrés sont réajustés sur les 48 dossiers après cette évaluation.
+
+| Sortie | Erreur absolue moyenne de la chaîne | Erreur de la référence médiane |
+|---|---:|---:|
+| A1 · Métal contenu | 0,262 t | 1,853 t |
+| A2 · Valeur facturée | 6 751 USD | 28 410 USD |
+| A3 · Sortie RDC | 1,53 j | 1,55 j |
+| A4 · Arrivée au port de chargement | 2,55 j | 2,70 j |
+| A5 · Arrivée à Abidjan | 2,96 j | 3,20 j |
+| A6 · Mainlevée | 3,25 j | 3,20 j |
+| A7 · Paiement | 4,63 j | 5,40 j |
+
+La référence est une médiane apprise sur le même historique, par produit pour A1–A3, par port pour A4–A6 et par port et mode de paiement pour A7. Une médiane globale sert de repli si un groupe est absent de l’historique. À l’axe A6, cette référence fait légèrement mieux que le modèle. Le petit test simulé mesure le comportement du prototype. Une mesure de performance opérationnelle demande des expéditions réelles et une nouvelle période de test. Les différences entre scénarios décrivent le fonctionnement des modèles et ne suffisent pas à établir un effet causal.
+
+## Où trouver le code et les résultats
+
+| Chemin | Usage |
+|---|---|
+| `donnees/`, `donnees.py` | Registre, sept CSV et chargement des données |
+| `entrainer.py` | Apprentissage, test chronologique, export des coefficients et de la page |
+| `chaine.py` | Définition des cibles, préparation des entrées et prédiction Python |
+| `modeles/` | Sept modèles JSON numérotés A1 à A7 et manifeste de série |
+| `web/` | Gabarit de la page, calcul JavaScript et gestion du formulaire |
+| `../carte.html` | Page autonome, prête à intégrer |
+| `validation.json` | Protocole, effectifs, erreurs et bornes observées pour chaque produit |
+| `predictions_test.csv` | 70 lignes pour comparer prévision, observation et médiane, dossier par dossier |
+| `exemples/`, `test_chaine.py` | Deux scénarios et tests de non-régression |
+
+Exécuter `python test_chaine.py` pour vérifier le passage des sorties, les entrées invalides et l’indépendance des prévisions vis-à-vis des résultats des dossiers tenus à part. Si Node.js est installé, le même test compare également les sept sorties de Python et du JavaScript embarqué sur les 48 expéditions et l’exemple cobalt.
