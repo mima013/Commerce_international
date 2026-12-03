@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<meta name="description" content="Prévisions des sept axes d’une expédition de cuivre ou de cobalt de la RDC vers Abidjan.">
+<title>Prévisions en chaîne | Cuivre &amp; cobalt</title>
+<style>
+:root{color-scheme:light;--paper:#f5f1e8;--card:#fffdf8;--ink:#202922;--muted:#545f56;--line:#d8d2c3;--green:#164f43;--rust:#8b4527;--sand:#efe8d9;--serif:Georgia,"Iowan Old Style",serif;--sans:"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}a{color:var(--green);text-underline-offset:3px}
+input,select,button{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{touch-action:manipulation}
+:focus-visible{outline:3px solid #2363ad;outline-offset:3px}.wrap{width:min(calc(100% - 64px),1220px);margin:auto}
+header{border-bottom:1px solid var(--line);background:#faf7ef}.top{display:flex;min-height:66px;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink);text-decoration:none}.mark{width:32px;height:32px;border-radius:9px;background:repeating-linear-gradient(112deg,transparent 0 5px,#ffffff18 6px 7px),#24392f;display:grid;place-items:center}.mark:after{content:"";width:8px;height:8px;background:#d59c69;border-radius:50%}.top nav{display:flex;align-items:center;gap:18px}.top nav a{font-size:13px;text-decoration:none;color:var(--muted)}.top nav a:hover{text-decoration:underline}.top nav [aria-current]{background:var(--green);color:white;padding:6px 12px;border-radius:20px}
+.intro{padding:31px 0 24px}.route{font-size:12px;letter-spacing:.08em;color:var(--rust);font-weight:700;margin:0 0 6px}.intro h1{font:normal clamp(34px,4vw,52px)/1.1 var(--serif);margin:0 0 9px;letter-spacing:-.035em}.intro p:last-child{font-size:16px;color:var(--muted);margin:0;max-width:74ch}
+.layout{display:grid;grid-template-columns:minmax(272px,335px) minmax(0,1fr);align-items:start;gap:20px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.setup{padding:21px}.section-title{font:normal 25px/1.15 var(--serif);margin:0}.examples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 17px;color:var(--muted);font-size:12px}.examples button{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:3px 10px}.examples button:hover{border-color:var(--rust);color:var(--rust)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px 10px}.field{display:flex;flex-direction:column;gap:3px;min-width:0}.wide{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:600}.field input,.field select{background:#fffefa;border:1px solid #bcb9ab;border-radius:6px;min-width:0;width:100%;padding:7px 8px;height:38px;font-size:14px}.field select{padding-right:4px}.action{margin-top:18px;width:100%;padding:10px 14px;border-radius:7px;border:0;background:var(--green);color:white;font-weight:650}.action:hover{background:#0c392f}
+.feedback{color:var(--rust);font-size:13px;margin:8px 0 0}.feedback:empty{display:none}.res-head{padding:21px 22px 16px;background:#e7eee6;border-bottom:1px solid #c9d4c8}.res-head h2{color:#193b31}.res-head p{margin:5px 0 0;font-size:13px;color:#385046}
+.results{padding:0 20px 11px}.result-table,.score-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.result-table th,.score-table th{font-size:11px;letter-spacing:.045em;color:var(--muted);font-weight:650;text-align:left}.result-table th{padding:12px 4px 6px}.result-table td{padding:10px 4px;border-top:1px solid var(--line);line-height:1.28}.result-table td:first-child{width:42%}.result-table td:nth-child(2){width:24%;color:var(--muted)}.result-table .group{display:flex;align-items:center;gap:10px}.num{display:inline-grid;flex:0 0 28px;height:28px;place-items:center;border:1px solid #cfc8b8;color:var(--rust);background:#faf5e9;border-radius:8px;font:600 12px var(--sans)}.name{display:block;font-weight:600;font-size:14px}.sub,.quantity,.minor{display:block}.sub,.minor{color:var(--muted);font-size:12px;margin-top:2px}.quantity{color:var(--green);font-size:16px;font-weight:700}.from{font-size:12px;font-weight:600}.old{color:var(--rust)}.notice{margin:16px 0;color:var(--muted)}
+.validation{margin:18px 0 32px;padding:0 18px}.validation summary{padding:14px 0;font-weight:650;color:var(--green)}.validation summary span{font-weight:normal;font-size:13px;color:var(--muted)}.validation p{margin:0 0 12px;max-width:90ch;font-size:14px}.scrollable{overflow-x:auto}.score-table{margin:5px 0 14px;max-width:850px}.score-table th,.score-table td{padding:6px;border-bottom:1px solid var(--line)}.score-table td{font-size:13px}.validation .fine{color:var(--muted);font-size:12px}footer{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:12px}noscript p{padding:14px;background:#fff3cd}
+@media(max-width:900px){.wrap{width:calc(100% - 36px)}.layout{grid-template-columns:270px minmax(0,1fr);gap:12px}.results{padding:0 10px 8px}.result-table .group{gap:5px}.setup{padding:16px}.res-head{padding:16px}}
+@media(max-width:725px){.wrap{width:calc(100% - 24px)}.top{min-height:58px;flex-wrap:wrap;gap:6px;padding:9px 0}.top nav{gap:10px}.top nav a{font-size:12px}.mark{width:27px;height:27px}.layout{grid-template-columns:1fr}.intro{padding:22px 0 18px}.intro p:last-child{font-size:15px}.setup{padding:16px}.examples{margin:8px 0 12px}.action{margin-top:12px}.res-head{padding:15px}.validation{margin:12px 0 24px}.num{flex-basis:25px;height:25px}}
+@media(max-width:480px){.top .brand{width:100%}.top nav{width:100%;justify-content:space-between}.result-table th{font-size:10px}.result-table td{padding:10px 2px}.result-table td:first-child{width:40%}.result-table td:nth-child(2){width:25%}.result-table .group{align-items:flex-start;gap:5px}.name{font-size:12px}.sub,.minor,.from{font-size:11px}.quantity{font-size:14px}.num{font-size:10px;flex-basis:21px;height:22px}.results{padding:0 8px 5px}.validation summary span{display:block;margin-left:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Cuivre &amp; cobalt</a>
+<nav aria-label="Pages du dossier"><a href="index.html">Explorateur</a><a aria-current="page" href="#previsions">Prévisions en chaîne</a><a href="editorial.html">Version éditoriale</a></nav>
+</div></header>
+<main class="wrap" id="previsions">
+<div class="intro"><p class="route">RDC → CÔTE D’IVOIRE · <span id="serie-visible"></span></p><h1>Prévisions par expédition</h1>
+<p>Du lot au paiement, chaque modèle transmet son estimation au suivant. Modifie un paramètre pour voir son effet sur le reste du trajet.</p></div>
+<noscript><p>Active JavaScript pour calculer les sept prévisions dans cette page.</p></noscript>
+<div class="layout">
+<section class="panel setup" aria-labelledby="params"><h2 class="section-title" id="params">Paramètres du lot</h2>
+<div class="examples"><span>Charger un exemple</span><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
+<form id="scenario"><div class="fields">
+<div class="field wide"><label for="produit">Produit</label><select id="produit" name="produit"><option value="cathode_cuivre">Cathodes de cuivre</option><option value="hydroxyde_cobalt">Hydroxyde de cobalt</option></select></div>
+<div class="field"><label for="masse">Masse nette (t)</label><input id="masse" name="masse_nette_t" type="number" step="any" required></div>
+<div class="field"><label for="jour">Date du lot</label><input id="jour" name="date_lot" type="date" required></div>
+<div class="field"><label for="prix">Prix de référence (USD/t)</label><input id="prix" name="prix_ref_usd_t" type="number" step="any" required></div>
+<div class="field"><label for="prime">Prime ou décote (USD/t)</label><input id="prime" name="prime_usd_t" type="number" step="any" required></div>
+<div class="field"><label for="taux">Payabilité (%)</label><input id="taux" name="payabilite_pct" type="number" step="any" max="100" required></div>
+<div class="field"><label for="port">Port de chargement</label><select id="port" name="port_transit"><option>Durban</option><option>Dar es Salaam</option></select></div>
+<div class="field wide"><label for="mode">Mode de paiement convenu</label><select id="mode" name="mode_paiement"><option>Lettre de crédit à paiement différé</option><option>Virement à échéance</option></select></div>
+</div><button class="action" type="submit">Calculer les 7 axes</button><p class="feedback" id="erreur" role="alert"></p></form>
+</section>
+<section class="panel" aria-labelledby="res-title"><div class="res-head"><h2 class="section-title" id="res-title">Résultats de la chaîne</h2><p id="statut" aria-live="polite"></p></div>
+<div class="results"><p id="attente" class="notice" hidden>Relance le calcul pour afficher les prévisions de ce lot.</p>
+<table class="result-table" id="table-resultats"><thead><tr><th scope="col">Axe</th><th scope="col">Entrée reçue</th><th scope="col">Prévision</th></tr></thead><tbody id="sorties"></tbody></table></div></section>
+</div>
+<details class="panel validation" id="evaluation"><summary>Évaluation des modèles <span id="origine-donnees"></span></summary>
+<p id="protocole"></p><div class="scrollable"><table class="score-table"><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="fine">Une erreur plus petite indique une meilleure estimation. La référence utilise la médiane historique par produit pour A1–A3, par port pour A4–A6 et par port et mode de paiement pour A7. Tous les jalons en jours partent de la date du lot. Le traitement bancaire peut se dérouler en parallèle du dédouanement.</p></details>
+</main>
+<footer><div class="wrap">Cuivre &amp; cobalt · Commerce extérieur · Corridor vers Abidjan</div></footer>
+<script id="parametres-appris" type="application/json"><!--DONNEES--></script>
+<script>
+/*MOTEUR*/
+</script>
+<script>
+/*INTERFACE*/
+</script>
+</body>
+</html>
