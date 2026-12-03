@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light;
+  --papier: #f7f4eb;
+  --carte: #fffdf7;
+  --encre: #1c302a;
+  --secondaire: #52615a;
+  --vert: #125748;
+  --cuivre: #934e2d;
+  --bord: #d7d5c7;
+  --serif: Georgia, "Iowan Old Style", serif;
+  --sans: "Segoe UI", Arial, sans-serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {margin: 0; background: var(--papier); color: var(--encre); font: 15px/1.5 var(--sans)}
+a {color: var(--vert); text-underline-offset: 3px}
+button, input, select {font: inherit; color: inherit}
+button, summary, select {cursor: pointer}
+button {touch-action: manipulation}
+button:disabled {opacity: .48; cursor: default}
+:focus-visible {outline: 3px solid #225aa6; outline-offset: 3px}
+.wrap {width: min(1230px, calc(100% - 64px)); margin: auto}
+.sr {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+
+.entete, footer {border-color: var(--bord); background: #faf8f0}
+.entete {border-bottom: 1px solid var(--bord)}
+.top, .brand, .top nav, .commandes, .exemples > div, .barre, .intro, .rubrique, figcaption, .legende {display: flex; align-items: center}
+.top {min-height: 62px; justify-content: space-between; gap: 16px}
+.brand {gap: 11px; font-weight: 700; color: var(--encre); text-decoration: none}
+.mark {width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: repeating-linear-gradient(112deg, transparent 0 5px, #ffffff1c 6px 7px), #224538}
+.mark::after {content: ""; width: 8px; height: 8px; background: #e2a16b; border-radius: 50%}
+.top nav {gap: 17px}
+.top nav a {font-size: 13px; color: var(--secondaire); text-decoration: none}
+.top nav a:hover {text-decoration: underline}
+.top nav a[aria-current] {border-radius: 20px; background: var(--vert); color: white; padding: 6px 13px}
+.intro {justify-content: space-between; align-items: flex-end; gap: 18px; padding: 28px 0 21px}
+.surtitre, .rubrique, .exemples > span {margin: 0; color: var(--cuivre); font-size: 11px; letter-spacing: .10em; text-transform: uppercase; font-weight: 700}
+h1, h2, p, figure, ol {margin: 0}
+h1 {font: normal clamp(35px, 4.4vw, 57px)/1.08 var(--serif); letter-spacing: -.045em; margin: 3px 0 8px}
+.intro p:last-child {max-width: 75ch; color: var(--secondaire)}
+.exemples {flex: none; padding-bottom: 3px}
+.exemples > span {display: block; margin-bottom: 5px; color: var(--secondaire); text-align: right; font-size: 10px}
+.exemples > div {border: 1px solid #c9c7b9; border-radius: 8px; padding: 3px; background: #faf8f1; gap: 2px}
+.exemples button {font-size: 13px; padding: 5px 14px; border: 0; border-radius: 5px; background: transparent}
+.exemples button[aria-pressed="true"] {color: #fff; background: var(--vert)}
+.panel {border: 1px solid var(--bord); background: var(--carte); border-radius: 13px}
+.parcours {overflow: hidden}
+.barre {padding: 14px 20px; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--bord)}
+.barre h2 {font: 650 17px/1.4 var(--sans)}
+.barre h2 b {font-weight: inherit}
+.barre h2 span {color: #667e73; font-weight: 400; padding: 0 1px}
+.barre p {font-size: 13px; color: var(--secondaire)}
+.lien {border: 0; background: none; padding: 3px; color: var(--vert); text-decoration: underline; text-underline-offset: 2px}
+.commandes {flex-wrap: wrap; gap: 6px}
+.commandes button, .principal {border-radius: 7px; border: 1px solid #c8ccbf; background: #fffdf7; font-size: 13px; font-weight: 600; min-height: 39px; padding: 7px 13px}
+.commandes button:not(:disabled):hover, .exemples button[aria-pressed="false"]:hover {background: #e7ede2}
+button.principal {background: var(--vert); color: white; border-color: var(--vert)}
+button.principal:hover:not(:disabled) {background: #0b4035}
+#icone-lecture {font-size: 12px; margin-right: 7px}
+#depart {font: 22px/1 var(--sans); padding: 5px 10px}
+.alerte {padding: 8px 20px; background: #fff0dd; color: #763a1d; font-size: 13px}
+.alerte:empty {display: none}
+
+.scene {display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(258px, 1fr)}
+figure {min-width: 0; align-self: start; padding: 14px}
+.dessin {overflow: hidden; border-radius: 9px; background: #dcebed; border: 1px solid #d3e1de}
+.carte {display: block; width: 100%; height: auto}
+figcaption {justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 7px 2px 0; color: var(--secondaire); font-size: 11px}
+.legende {gap: 5px; white-space: nowrap}
+.legende i {width: 21px; border-top: 3px solid #39736b}
+.legende .pointille {border-top: 2px dashed #7b897f; margin-left: 6px}
+.land {fill: #eee6cf; stroke: #c6bca3; stroke-width: 2}
+.border {fill: none; stroke: #b6aa92; stroke-width: 1.3; stroke-dasharray: 7 5}
+.country {font: 650 13px var(--sans); fill: #706957; letter-spacing: .14em; paint-order: stroke; stroke: #eee6cf; stroke-width: 3.2px}
+.ocean {font: italic 19px var(--serif); fill: #54767e; letter-spacing: .07em}
+.nord {font: 600 13px var(--sans); fill: #526b69}
+.routes {fill: none; stroke-linecap: round; stroke-linejoin: round}
+.attendu {stroke: #94856d; stroke-width: 3.4; stroke-dasharray: 4 8}
+.mer .attendu {stroke: #648c9b}
+.liaison {stroke: #9a806b; stroke-width: 2; stroke-dasharray: 1 7}
+.effectue {visibility: hidden; stroke: #a76539; stroke-width: 6}
+.mer .effectue {stroke: #246881}
+#trace-douane-ci {stroke: #28715d}
+.bld {fill: #fffcf2; stroke: #313e39; stroke-width: 1.8; stroke-linejoin: round}
+.detail {stroke: #a55f37; stroke-width: 1.7; fill: none; stroke-linecap: round}
+.door, .quay, .arm {fill: #e7d9ba; stroke: #323e38; stroke-width: 1.3}
+.ctn, .coin {fill: #d3925c; stroke: #865335; stroke-width: 1.2}
+.coin-t {font: 700 14px var(--sans); fill: #3e3029}
+.signal {fill: #19704f}
+.shadow {fill: #243a2b22}
+.lieu .halo {fill: transparent; stroke: transparent; stroke-width: 2.7}
+.lieu.actuel .halo, .lieu:hover .halo, .lieu:focus-visible .halo {fill: #f9fcf15c; stroke: #447a67}
+.lieu.secondaire {opacity: .47}
+.libelle {font: 650 17px var(--sans); fill: #293d36; stroke: #f1ecdD; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke}
+.lieu.actuel .libelle {fill: #104f42}
+.veh {display: none; filter: drop-shadow(0 2px 1px #24342d40)}
+
+.fiche {min-width: 0; display: flex; flex-direction: column; align-items: stretch; padding: clamp(16px, 2.2vw, 29px); border-left: 1px solid var(--bord); background: #f5f6ed}
+.rubrique {justify-content: space-between; gap: 8px; color: var(--secondaire)}
+#etat-lecture {padding: 3px 8px; border: 1px solid #c9d7cc; border-radius: 20px; color: var(--vert); font-size: 10px; letter-spacing: .04em; background: #f8fbf4}
+.fiche h2 {font: normal clamp(25px, 2.4vw, 34px)/1.1 var(--serif); letter-spacing: -.025em; margin: 17px 0 5px}
+.localite {color: var(--secondaire); font-size: 13px}
+.mesure {margin: 21px 0 0; border-left: 3px solid #ad6a3f; padding: 2px 0 3px 13px}
+.mesure span {display: block; color: var(--secondaire); font-size: 12px}
+.mesure strong {display: block; color: var(--vert); font: 600 clamp(22px, 2.3vw, 31px)/1.3 var(--sans); letter-spacing: -.035em; font-variant-numeric: tabular-nums}
+.mesure span:empty {display: none}
+.entree {margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 10px 0; border-block: 1px solid var(--bord); font-size: 13px; color: var(--secondaire)}
+.entree b {color: var(--encre); font-variant-numeric: tabular-nums}
+.detail {margin: 12px 0; color: var(--secondaire); font-size: 14px}
+.transmission {color: var(--vert); font-size: 13px; font-weight: 600}
+.dossier {align-self: flex-start; margin-top: auto; padding-top: 14px; font-size: 13px}
+.etapes {list-style: none; padding: 10px 14px 12px; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 9px; border-top: 1px solid var(--bord)}
+.etapes li {position: relative; border-top: 3px solid #dbdcd0; padding: 6px 1px 2px; color: var(--secondaire); font-size: 12px; font-weight: 600}
+.etapes li > span {display: block; font-size: 10px; font-weight: 550; letter-spacing: .06em}
+.etapes .fait {border-color: #508675}
+.etapes .actif {color: var(--cuivre); border-color: #c69373}
+.etapes .actif::before {content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: var(--cuivre); transform: scaleX(var(--avance,0)); transform-origin: left}
+.volet {margin-top: 10px; padding: 0 18px; scroll-margin-top: 12px}
+.volet summary {color: var(--vert); padding: 13px 0; font-weight: 650}
+.volet summary span {margin-left: 5px; font-size: 12px; color: var(--secondaire); font-weight: 500}
+.volet p {max-width: 90ch; margin: 0 0 12px; font-size: 14px}
+.volet .fine {color: var(--secondaire); font-size: 12px}
+.champs {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 14px}
+.champs label {display: grid; align-content: end; gap: 4px; font-size: 12px; font-weight: 600; color: var(--secondaire)}
+.champs input, .champs select {min-width: 0; width: 100%; padding: 7px; height: 39px; border: 1px solid #bcbeae; border-radius: 6px; background: #fffefa; font-size: 14px; color: var(--encre)}
+form .principal {margin: 14px 0}
+.table-wrap {overflow-x: auto; padding-bottom: 9px}
+table {width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums}
+th, td {padding: 8px 6px; border-bottom: 1px solid var(--bord); text-align: left}
+th {color: var(--secondaire); font-size: 12px}
+td {font-size: 14px}
+td small {display: block; color: var(--secondaire); font-size: 12px}
+td strong {color: var(--vert)}
+footer {margin-top: 28px; border-top: 1px solid var(--bord); padding: 15px 0; color: var(--secondaire); font-size: 12px}
+@media (max-width: 950px) {
+  .wrap {width: calc(100% - 32px)}
+  .scene {grid-template-columns: minmax(0,1.9fr) minmax(246px,1fr)}
+  .fiche {padding: 16px}
+  .etapes {gap: 5px}
+}
+@media (max-width: 735px) {
+  .wrap {width: calc(100% - 24px)}
+  .top {min-height: 54px; flex-wrap: wrap; gap: 6px; padding-block: 8px}
+  .top nav {gap: 9px}
+  .top nav a {font-size: 12px}
+  .intro {align-items: flex-start; padding: 18px 0 13px; flex-wrap: wrap; gap: 10px}
+  .exemples {display: flex; align-items: center; gap: 8px; padding: 0}
+  .exemples > span {margin: 0}
+  .barre {align-items: flex-start; flex-wrap: wrap; padding: 12px; gap: 8px}
+  .scene {grid-template-columns: 1fr}
+  figure {padding: 8px}
+  .fiche {border: 0; border-top: 1px solid var(--bord)}
+  .fiche h2 {margin: 9px 0 3px}
+  .mesure {margin-top: 12px}
+  .entree {margin-top: 10px}
+  .etapes {grid-template-columns: repeat(4,minmax(0,1fr)); padding: 9px; gap: 5px}
+  .champs {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 460px) {
+  .top {gap: 8px}
+  .top nav {width: 100%; justify-content: space-between}
+  .intro p:last-child {font-size: 14px}
+  .barre h2 {font-size: 15px}
+  .commandes button {padding-inline: 10px}
+  .libelle {font-size: 23px; stroke-width: 5.5px}
+  .country {font-size: 16px}
+  .volet {padding: 0 11px}
+  th, td {padding: 7px 3px; font-size: 12px}
+  td small {font-size: 10px}
+}

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="67 84 1060 667" class="carte" id="carte" role="group" aria-labelledby="titre-carte desc-carte">
+  <title id="titre-carte">Le trajet du conteneur de Lubumbashi à Abidjan</title>
+  <desc id="desc-carte">Schéma du parcours. Les bâtiments ouvrent les axes du dossier pédagogique.</desc>
+  <defs>
+    <linearGradient id="mer" x2="0%" y2="100%"><stop stop-color="#eaf2f1"/><stop offset="1" stop-color="#cde2e6"/></linearGradient>
+    <pattern id="vagues" width="58" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 13 q7.5 -4 15 0 t15 0 t15 0 t13 0" fill="none" stroke="#90b7bf" stroke-width="1" opacity=".25"/>
+    </pattern>
+    <path id="sortie-rdc" d="M860 392 C832 394 802 400 776 410"/>
+    <path id="terre-durban" d="M776 410 C738 428 706 444 706 470 C706 500 722 520 742 540 C768 566 812 590 850 606 L872 610"/>
+    <path id="terre-dar" d="M776 410 C738 428 706 444 706 470 C758 491 818 457 866 411 S952 355 1002 330"/>
+    <path id="mer-durban" d="M872 610 C900 680 842 724 752 724 C606 724 438 704 308 654 C222 620 186 548 190 486 Q189 474 180 459"/>
+    <path id="mer-dar" d="M1002 330 C1093 356 1054 537 964 642 C918 700 846 724 752 724 C606 724 438 704 308 654 C222 620 186 548 190 486 Q189 474 180 459"/>
+    <path id="douane-ci" d="M180 459 C198 434 228 406 258 386"/>
+    <path id="contrat-doc" d="M860 392 Q882 345 930 306"/>
+    <path id="paiement-doc" d="M258 386 Q290 374 330 340"/>
+<g id="ic-factory">
+  <path class="bld" d="M-28 0 L-28 -22 L-16 -13 L-16 -22 L-4 -13 L-4 -22 L8 -13 L8 -22 L20 -13 L20 0 Z"/>
+  <rect class="bld" x="20" y="-42" width="7" height="30"/>
+  <path class="detail" d="M-22 -4 h8 M-8 -4 h8 M6 -4 h8"/>
+</g>
+<g id="ic-bank">
+  <path class="bld" d="M-26 -10 L0 -28 L26 -10 Z"/>
+  <rect class="bld" x="-22" y="-10" width="44" height="10"/>
+  <path class="detail" d="M-15 -10 v-7 M-5 -10 v-7 M5 -10 v-7 M15 -10 v-7"/>
+  <circle class="coin" cx="0" cy="-41" r="12"/>
+  <text class="coin-t" x="0" y="-36.5" text-anchor="middle">$</text>
+</g>
+<g id="ic-customs">
+  <path class="bld" d="M-26 -12 L0 -30 L26 -12 Z"/>
+  <rect class="bld" x="-24" y="-12" width="48" height="12"/>
+  <path class="detail" d="M-16 -12 v-9 M-6 -12 v-9 M4 -12 v-9 M14 -12 v-9"/>
+  <rect class="door" x="-5" y="-10" width="10" height="10"/>
+  <rect x="29" y="-8" width="2.6" height="20" fill="#2b3441"/>
+  <rect class="arm" x="31.6" y="-8" width="19" height="3.4"/>
+  <path d="M 33 -6.3 h4 M 40 -6.3 h4" stroke="#ac6739" stroke-width="1.4"/>
+</g>
+<g id="ic-station">
+  <path class="bld" d="M-26 -16 L0 -32 L26 -16 Z"/>
+  <rect class="bld" x="-22" y="-16" width="44" height="16"/>
+  <rect class="door" x="-9" y="-12" width="18" height="12"/>
+  <path class="detail" d="M-18 -6 h6 M12 -6 h6"/>
+  <circle class="signal" cx="22" cy="-26" r="3"/>
+</g>
+<g id="ic-port">
+  <rect class="quay" x="-34" y="-6" width="68" height="6" rx="1"/>
+  <path class="bld" d="M-26 -6 v-34 h4 v34"/>
+  <path class="bld" d="M-28 -40 h44 v4 h-44 z"/>
+  <path class="detail" d="M10 -36 v12"/>
+  <rect class="bld" x="5" y="-24" width="10" height="7" rx="1"/>
+  <rect class="ctn" x="-20" y="-12" width="15" height="6"/>
+  <rect class="ctn" x="-20" y="-18" width="15" height="6"/>
+  <rect class="ctn" x="-3" y="-12" width="15" height="6"/>
+  <path class="detail" d="M-33 5 q6 3 12 0" opacity=".5"/>
+</g>
+  </defs>
+  <rect x="67" y="84" width="1060" height="667" fill="url(#mer)"/>
+  <rect x="67" y="84" width="1060" height="667" fill="url(#vagues)"/>
+<path class="land" d="M 131 355 C 168 306 250 292 326 302 C 372 262 402 148 470 96 C 560 34 742 40 880 82 C 992 116 1042 192 1032 282 C 1022 362 982 412 962 472 C 942 532 922 582 882 622 C 847 657 802 662 762 637 C 722 612 700 572 660 547 C 600 507 520 492 450 462 C 382 434 332 422 300 402 C 250 432 168 445 124 420 C 88 400 96 382 131 355 Z"/>
+
+<!-- Frontières schématiques -->
+<path class="border" d="M 632 214 C 700 208 800 206 900 214 C 960 220 990 250 992 300 C 994 352 972 392 958 430 L 942 458"/>
+<path class="border" d="M 664 430 C 720 424 790 424 848 430 M 660 505 C 720 499 790 499 838 505"/>
+<path class="border" d="M 628 560 C 690 552 806 552 886 560"/>
+<path class="border" d="M 322 306 C 318 340 306 370 296 398"/>
+
+  <g class="country">
+    <text x="714" y="237">RDC</text><text x="786" y="486">ZAMBIE</text>
+    <text x="748" y="535">ZIMBABWE</text><text x="732" y="633">AFRIQUE DU SUD</text>
+    <text x="151" y="303">CÔTE D’IVOIRE</text><text x="954" y="195">TANZANIE</text>
+  </g>
+  <g class="ocean" aria-hidden="true">
+    <text x="300" y="607" transform="rotate(13 300 607)">Océan Atlantique</text>
+    <text x="1008" y="571" transform="rotate(-58 1008 571)">Océan Indien</text>
+  </g>
+  <g transform="translate(133 175)" class="nord" aria-hidden="true">
+    <circle r="17" fill="none" stroke="#77999d"/>
+    <path d="M0 -13 L5 6 L0 2 L-5 6 Z" fill="#527477"/>
+    <text y="-25" text-anchor="middle">N</text>
+  </g>
+  <g class="routes" aria-hidden="true">
+    <g class="segment terre">
+      <use class="attendu" href="#sortie-rdc"/><use class="effectue" id="trace-sortie-rdc" href="#sortie-rdc"/>
+    </g>
+    <g class="segment terre" data-corridor="durban">
+      <use class="attendu" href="#terre-durban"/><use class="effectue" id="trace-terre-durban" href="#terre-durban"/>
+    </g>
+    <g class="segment terre" data-corridor="dar">
+      <use class="attendu" href="#terre-dar"/><use class="effectue" id="trace-terre-dar" href="#terre-dar"/>
+    </g>
+    <g class="segment mer" data-corridor="durban">
+      <use class="attendu" href="#mer-durban"/><use class="effectue" id="trace-mer-durban" href="#mer-durban"/>
+    </g>
+    <g class="segment mer" data-corridor="dar">
+      <use class="attendu" href="#mer-dar"/><use class="effectue" id="trace-mer-dar" href="#mer-dar"/>
+    </g>
+    <g class="segment terre">
+      <use class="attendu" href="#douane-ci"/><use class="effectue" id="trace-douane-ci" href="#douane-ci"/>
+    </g>
+    <use class="liaison" href="#contrat-doc"/><use class="liaison" href="#paiement-doc"/>
+  </g>
+  <a class="lieu" data-lieu="usine" href="index.html#axe-1" target="_blank" rel="noopener" aria-label="Usine de Lubumbashi, ouvrir le dossier de l’axe 1 (nouvel onglet)">
+    <g transform="translate(860 392)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-factory"/><text class="libelle" y="-59" text-anchor="middle">Usine de Lubumbashi</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="banque" href="index.html#axe-2" target="_blank" rel="noopener" aria-label="Banque, ouvrir le dossier de l’axe 2 (nouvel onglet)">
+    <g transform="translate(930 306)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-bank"/><text class="libelle" y="-62" text-anchor="middle">Banque</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="kasumbalesa" href="index.html#axe-3" target="_blank" rel="noopener" aria-label="Kasumbalesa, ouvrir le dossier de l’axe 3 (nouvel onglet)">
+    <g transform="translate(776 410)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-customs"/><text class="libelle" x="-32" y="-19" text-anchor="end">Kasumbalesa</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="gare" href="index.html#axe-4" target="_blank" rel="noopener" aria-label="Gare · Zambie, ouvrir le dossier de l’axe 4 (nouvel onglet)">
+    <g transform="translate(706 470)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-station"/><text class="libelle" x="-37" y="0" text-anchor="end">Gare · Zambie</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="durban" href="index.html#axe-5" target="_blank" rel="noopener" aria-label="Durban, ouvrir le dossier de l’axe 5 (nouvel onglet)">
+    <g transform="translate(872 610)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-port"/><text class="libelle" x="32" y="-33">Durban</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="dar" href="index.html#axe-5" target="_blank" rel="noopener" aria-label="Dar es Salaam, ouvrir le dossier de l’axe 5 (nouvel onglet)">
+    <g transform="translate(1002 330)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-port"/><text class="libelle" x="9" y="-54" text-anchor="middle">Dar es Salaam</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="abidjan" href="index.html#axe-5" target="_blank" rel="noopener" aria-label="Port d’Abidjan, ouvrir le dossier de l’axe 5 (nouvel onglet)">
+    <g transform="translate(180 452)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-port"/><text class="libelle" y="35" text-anchor="middle">Port d’Abidjan</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="douane" href="index.html#axe-6" target="_blank" rel="noopener" aria-label="Douane ivoirienne, ouvrir le dossier de l’axe 6 (nouvel onglet)">
+    <g transform="translate(258 386)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-customs"/><text class="libelle" x="-17" y="-46" text-anchor="middle">Douane ivoirienne</text>
+    </g>
+  </a>
+  <a class="lieu" data-lieu="acheteur" href="index.html#axe-7" target="_blank" rel="noopener" aria-label="Acheteur · Abidjan, ouvrir le dossier de l’axe 7 (nouvel onglet)">
+    <g transform="translate(330 340)">
+      <circle class="halo" cy="-13" r="32"/><ellipse class="shadow" cy="1" rx="28" ry="4"/>
+      <use href="#ic-factory"/><text class="libelle" x="8" y="-58" text-anchor="middle">Acheteur · Abidjan</text>
+    </g>
+  </a>
+<g id="cargo" transform="translate(860 392)">
+  <g class="veh" data-veh="crate" style="display:inline">
+    <rect x="-11" y="-9" width="22" height="18" rx="2" fill="#e6a065" stroke="#8a5028" stroke-width="1.6"/>
+    <path d="M -11 -3 h22 M -11 3 h22" stroke="#ac6739" stroke-width="1.2"/>
+  </g>
+  <g class="veh" data-veh="truck">
+    <rect x="-22" y="-9" width="28" height="15" rx="1.5" fill="#fdf8ee" stroke="#2b3441" stroke-width="1.5"/>
+    <path d="M -19 -6 h21 M -19 -3 h21 M -19 0 h21" stroke="#ac6739" stroke-width="1"/>
+    <path d="M 6 -9 h8 l6 7 v8 h-14 z" fill="#2258b8" stroke="#2b3441" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="12" y="-6" width="5" height="5" fill="#dce8f8"/>
+    <circle cx="-12" cy="7" r="3.4" fill="#2b3441"/><circle cx="0" cy="7" r="3.4" fill="#2b3441"/><circle cx="13" cy="7" r="3.4" fill="#2b3441"/>
+  </g>
+  <g class="veh" data-veh="train">
+    <rect x="-34" y="-8" width="22" height="14" rx="2" fill="#fdf8ee" stroke="#2b3441" stroke-width="1.5"/>
+    <rect x="-32" y="-13" width="18" height="6" rx="1" fill="#2258b8" stroke="#2b3441" stroke-width="1.2"/>
+    <rect x="-8" y="-6" width="30" height="12" rx="2" fill="#f5e7d8" stroke="#2b3441" stroke-width="1.5"/>
+    <path d="M -5 -3 h24 M -5 1 h24" stroke="#ac6739" stroke-width="1"/>
+    <circle cx="-28" cy="7" r="2.8" fill="#2b3441"/><circle cx="-18" cy="7" r="2.8" fill="#2b3441"/>
+    <circle cx="-1" cy="7" r="2.8" fill="#2b3441"/><circle cx="9" cy="7" r="2.8" fill="#2b3441"/><circle cx="19" cy="7" r="2.8" fill="#2b3441"/>
+  </g>
+  <g class="veh" data-veh="ship">
+    <path d="M -26 -2 h52 l-7 11 h-38 z" fill="#2258b8" stroke="#16202c" stroke-width="1.4" stroke-linejoin="round"/>
+    <rect x="-14" y="-14" width="13" height="11" rx="1" fill="#fdf8ee" stroke="#2b3441" stroke-width="1.2"/>
+    <rect x="-10" y="-11" width="5" height="3" fill="#2258b8"/>
+    <rect x="-2" y="-10" width="9" height="7" fill="#ac6739" stroke="#8a5028" stroke-width="1"/>
+    <rect x="9" y="-10" width="9" height="7" fill="#0f7c67" stroke="#0a5f4f" stroke-width="1"/>
+    <path d="M -15 -2 v7 M -5 -2 v7 M 5 -2 v7" stroke="#fdf8ee" stroke-width="1" opacity=".45"/>
+    <path class="wake" d="M -34 7 q7 4 14 0 t14 0" fill="none" stroke="#8fb0c4" stroke-width="1.6"/>
+  </g>
+</g>
+  <g id="courrier" aria-hidden="true" visibility="hidden">
+    <rect x="-10" y="-7" width="20" height="14" rx="2" fill="#fffaf0" stroke="#72452c" stroke-width="2"/>
+    <path d="M-9 -6 L0 1 L9 -6" fill="none" stroke="#ad613d" stroke-width="2"/>
+  </g>
+</svg>

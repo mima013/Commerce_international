@@ -37,10 +37,10 @@ function traitsPour(axe, x, precedent) {
   return [precedent, x.dar, x.virement];
 }
 
-function predireCascade(modeles, scenario) {
+// Chaque appel à next() évalue un seul axe avec la sortie brute du précédent.
+function* predireParEtapes(modeles, scenario) {
   if (modeles.length !== 7) throw new Error("La série doit contenir sept modèles.");
   const x = preparerScenario(scenario);
-  const resultats = [];
   let precedent = null;
   for (const [i, modele] of modeles.entries()) {
     const axe = i + 1;
@@ -62,8 +62,11 @@ function predireCascade(modeles, scenario) {
       if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw new Error("Date estimée hors limites.");
       etape.date_estimee = date.toISOString().slice(0, 10);
     }
-    resultats.push(etape);
     precedent = valeur;
+    yield etape;
   }
-  return resultats;
+}
+
+function predireCascade(modeles, scenario) {
+  return Array.from(predireParEtapes(modeles, scenario));
 }

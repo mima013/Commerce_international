@@ -38,60 +38,230 @@ function verifierPlages(s) {
     ecarts.map(([k]) => titres[k]).join(", ") + "). Les estimations extrapolent." : "";
 }
 
-function tracer(s, resultats) {
-  const lignes = resultats.map((r, i) => {
-    const m = paquet.modeles[i];
-    const ligne = element("tr");
-    ligne.dataset.axe = String(m.axe);
-    const description = ligne.insertCell();
-    const groupe = element("div", undefined, "group");
-    const nom = element("div");
-    const lienAxe = element("a", m.nom, "name");
-    lienAxe.href = "index.html#axe-" + m.axe;
-    nom.append(lienAxe, element("span", m.libelle, "sub"));
-    groupe.append(element("span", "A" + m.axe, "num"), nom);
-    description.append(groupe);
-    const entree = ligne.insertCell();
-    const v = i ? valeurLisible(r.entree_amont, resultats[i - 1].unite) : valeurLisible(s.masse_nette_t, "t");
-    entree.append(element("span", v, "from"), element("span", i ? "depuis A" + i : "masse du lot", "minor"));
-    const sortie = ligne.insertCell();
-    sortie.append(element("span", r.date_estimee ? dateLisible(r.date_estimee) : valeurLisible(r.prevision, r.unite), "quantity"));
-    if (r.date_estimee) sortie.append(element("span", valeurLisible(r.prevision, "j") + " depuis le lot", "minor"));
-    return ligne;
-  });
-  parId("sorties").replaceChildren(...lignes);
-  parId("table-resultats").hidden = false;
-  parId("attente").hidden = true;
-  parId("statut").textContent = s.port_transit + " → Abidjan · Lot du " + dateLisible(s.date_lot) + " · 7 prévisions calculées";
+const courts = ["Production", "Contrat", "Douane RDC", "Transport", "Fret maritime", "Douane CI", "Paiement"];
+const rail = courts.map((nom, i) => {
+  const li = element("li");
+  li.append(element("span", "A" + (i + 1)), document.createTextNode(nom));
+  parId("etapes").append(li);
+  return li;
+});
+const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
+let trajet = [];
+let scenario = null;
+let chaine = null;
+let resultats = [];
+let etat = "pret";
+let automatique = false;
+let temps = 0;
+let image = null;
+let dernierInstant = null;
+
+function arreterHorloge() {
+  if (image !== null) cancelAnimationFrame(image);
+  image = null;
+  dernierInstant = null;
 }
 
-function effacer() {
+function commandes() {
+  const jouer = {pret: "Lancer le parcours", lecture: "Pause", pause: "Reprendre", termine: "Rejouer le parcours"};
+  const statut = {pret: "Prêt", lecture: "En cours", pause: "En pause", termine: "Terminé"};
+  parId("texte-lecture").textContent = jouer[etat];
+  parId("icone-lecture").textContent = etat === "lecture" ? "Ⅱ" : "▶";
+  parId("etat-lecture").textContent = statut[etat];
+  parId("depart").disabled = etat === "pret";
+  parId("suivante").disabled = etat === "lecture" || etat === "termine";
+  const enCours = etat === "pause" && temps < trajet[resultats.length - 1].duree;
+  parId("suivante").textContent = enCours ? "Finir l’étape" : "Étape suivante";
+}
+
+function mettreAJourRail() {
+  const dernier = resultats.length - 1;
+  rail.forEach((li, i) => {
+    const courant = i === dernier && etat !== "termine";
+    const fait = i < dernier || etat === "termine";
+    li.classList.toggle("actif", courant);
+    li.classList.toggle("fait", fait);
+    if (courant) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+    li.firstChild.textContent = "A" + (i + 1) + (fait ? " ✓" : "");
+  });
+}
+
+function reinitialiser() {
+  arreterHorloge();
+  scenario = null;
+  chaine = null;
+  resultats = [];
+  temps = 0;
+  automatique = false;
+  etat = "pret";
+  const s = lireFormulaire();
+  trajet = tracerCorridor(s.port_transit);
+  choisirEtapeCarte(trajet[0]);
+  avancerSurCarte(trajet[0], 0);
+  const masse = Number.isFinite(s.masse_nette_t) ? valeurLisible(s.masse_nette_t, "t") : "–";
+  parId("port-titre").textContent = s.port_transit;
+  parId("lot-resume").textContent = [formulaire.elements.produit.selectedOptions[0].textContent, masse,
+    /^\d{4}-\d{2}-\d{2}$/.test(s.date_lot) ? dateLisible(s.date_lot) : ""].filter(Boolean).join(" · ");
+  for (const b of document.querySelectorAll("[data-exemple]")) {
+    const identique = Object.entries(paquet.exemples[b.dataset.exemple]).every(([k, v]) => s[k] === v);
+    b.setAttribute("aria-pressed", String(identique));
+  }
+  parId("numero-etape").textContent = "Avant le départ";
+  parId("titre-etape").textContent = "Lot prêt à Lubumbashi";
+  parId("lieu-etape").textContent = "Usine de Lubumbashi · RDC";
+  parId("libelle-sortie").textContent = "Masse du lot";
+  parId("valeur-sortie").textContent = masse;
+  parId("precision-sortie").textContent = "";
+  parId("bloc-entree").hidden = true;
+  parId("description-etape").textContent = "Lance le parcours pour suivre les sept modèles en continu. « Étape suivante » permet de les déclencher un par un.";
+  parId("transmission").textContent = "Premier modèle · A1 Production et lot";
+  parId("lien-axe").hidden = true;
+  parId("erreur").textContent = "";
+  parId("annonce").textContent = "";
   parId("sorties").replaceChildren();
+  parId("compteur").textContent = "0 / 7";
   parId("table-resultats").hidden = true;
   parId("attente").hidden = false;
-  parId("statut").textContent = "Paramètres en cours de saisie";
-  parId("erreur").textContent = "";
-}
-
-function calculer() {
-  try {
-    const s = lireFormulaire();
-    const resultats = predireCascade(paquet.modeles, s);
-    tracer(s, resultats);
-    parId("erreur").textContent = verifierPlages(s);
-  } catch (erreur) {
-    effacer();
-    parId("erreur").textContent = erreur.message;
-  }
+  mettreAJourRail();
+  commandes();
 }
 
 function chargerExemple(nom) {
-  const exemple = paquet.exemples[nom];
-  for (const [champ, v] of Object.entries(exemple)) {
+  for (const [champ, v] of Object.entries(paquet.exemples[nom])) {
     if (champ === "taux_payabilite") formulaire.elements.payabilite_pct.value = v * 100;
     else formulaire.elements[champ].value = v;
   }
-  calculer();
+  reinitialiser();
+}
+
+function afficherEtape(r, modele, surCarte) {
+  const axe = r.axe;
+  const source = axe === 1 ? "Masse du lot" : "Entrée reçue de A" + (axe - 1);
+  const entree = axe === 1 ? valeurLisible(scenario.masse_nette_t, "t") :
+    valeurLisible(r.entree_amont, resultats[axe - 2].unite);
+  const sortie = r.date_estimee ? dateLisible(r.date_estimee) : valeurLisible(r.prevision, r.unite);
+  const precision = r.date_estimee ? valeurLisible(r.prevision, "j") + " depuis la date du lot" : "";
+  parId("numero-etape").textContent = "Modèle A" + axe + " sur 7";
+  parId("titre-etape").textContent = modele.nom;
+  parId("lieu-etape").textContent = surCarte.lieu;
+  parId("libelle-sortie").textContent = modele.libelle + " · prévision";
+  parId("valeur-sortie").textContent = sortie;
+  parId("precision-sortie").textContent = precision;
+  parId("bloc-entree").hidden = false;
+  parId("libelle-entree").textContent = source;
+  parId("valeur-entree").textContent = entree;
+  parId("description-etape").textContent = axe === 7 ?
+    "Le règlement peut intervenir avant la mainlevée. L’enveloppe représente l’instruction de paiement." : modele.definition;
+  parId("transmission").textContent = axe < 7 ? "Prochaine entrée → A" + (axe + 1) + " · " + paquet.modeles[axe].nom :
+    "Fin de la chaîne · Paiement estimé";
+  parId("lien-axe").hidden = false;
+  parId("lien-axe").href = "index.html#axe-" + axe;
+  parId("annonce").textContent = "Modèle A" + axe + ", " + modele.nom + ". " + source + ", " + entree + ". " + modele.libelle + ", " + sortie + ".";
+
+  const ligne = parId("sorties").insertRow();
+  ligne.dataset.axe = String(axe);
+  const lien = element("a", "A" + axe + " · " + modele.nom);
+  lien.href = "index.html#axe-" + axe;
+  ligne.insertCell().append(lien, element("small", modele.libelle));
+  ligne.insertCell().append(element("strong", entree), element("small", source));
+  const cellule = ligne.insertCell();
+  cellule.append(element("strong", sortie));
+  if (precision) cellule.append(element("small", precision));
+  parId("compteur").textContent = axe + " / 7";
+  parId("table-resultats").hidden = false;
+  parId("attente").hidden = true;
+}
+
+function lancerModeleSuivant() {
+  const r = chaine.next().value;
+  const etape = trajet[r.axe - 1];
+  resultats.push(r);
+  temps = 0;
+  choisirEtapeCarte(etape);
+  avancerSurCarte(etape, mouvementReduit.matches ? 1 : 0);
+  afficherEtape(r, paquet.modeles[r.axe - 1], etape);
+  mettreAJourRail();
+  rail[r.axe - 1].style.setProperty("--avance", mouvementReduit.matches ? "1" : "0");
+}
+
+function mettreEnPause() {
+  arreterHorloge();
+  etat = "pause";
+  automatique = false;
+  commandes();
+}
+
+function terminerEtape() {
+  if (resultats.length === paquet.modeles.length) {
+    arreterHorloge();
+    etat = "termine";
+    mettreAJourRail();
+    commandes();
+    parId("annonce").textContent = "Parcours terminé. Paiement estimé le " + dateLisible(resultats.at(-1).date_estimee) + ".";
+  } else if (automatique) {
+    lancerModeleSuivant();
+    image = requestAnimationFrame(animer);
+  } else {
+    mettreEnPause();
+  }
+}
+
+function afficherErreur(erreur) {
+  reinitialiser();
+  parId("erreur").textContent = erreur.message;
+}
+
+function animer(instant) {
+  image = null;
+  if (etat !== "lecture") return;
+  try {
+    const i = resultats.length - 1;
+    const etape = trajet[i];
+    if (dernierInstant !== null) temps = Math.min(etape.duree, temps + instant - dernierInstant);
+    dernierInstant = instant;
+    const fraction = temps / etape.duree;
+    if (!mouvementReduit.matches) {
+      avancerSurCarte(etape, fraction);
+      rail[i].style.setProperty("--avance", String(fraction));
+    }
+    if (fraction >= 1) terminerEtape();
+    else image = requestAnimationFrame(animer);
+  } catch (err) {
+    afficherErreur(err);
+  }
+}
+
+function jouer(enContinu) {
+  try {
+    if (etat === "termine") reinitialiser();
+    if (!chaine) {
+      if (!formulaire.checkValidity()) {
+        parId("parametres").open = true;
+        formulaire.reportValidity();
+        return false;
+      }
+      scenario = lireFormulaire();
+      chaine = predireParEtapes(paquet.modeles, scenario);
+      parId("erreur").textContent = verifierPlages(scenario);
+    }
+    automatique = enContinu;
+    etat = "lecture";
+    if (!resultats.length || temps >= trajet[resultats.length - 1].duree) lancerModeleSuivant();
+    commandes();
+    dernierInstant = null;
+    if (mouvementReduit.matches && !automatique) {
+      temps = trajet[resultats.length - 1].duree;
+      terminerEtape();
+    } else {
+      image = requestAnimationFrame(animer);
+    }
+    return true;
+  } catch (err) {
+    afficherErreur(err);
+    parId("parametres").open = true;
+    return false;
+  }
 }
 
 function afficherEvaluation() {
@@ -122,14 +292,35 @@ ouvrirEvaluationCiblee();
 for (const bouton of document.querySelectorAll("[data-exemple]")) {
   bouton.addEventListener("click", () => chargerExemple(bouton.dataset.exemple));
 }
-formulaire.addEventListener("input", effacer);
-formulaire.addEventListener("change", effacer);
-formulaire.addEventListener("invalid", effacer, true);
+parId("lecture").addEventListener("click", () => etat === "lecture" ? mettreEnPause() : jouer(true));
+parId("suivante").addEventListener("click", () => jouer(false));
+parId("depart").addEventListener("click", () => {
+  reinitialiser();
+  parId("lecture").focus();
+});
+parId("modifier").addEventListener("click", () => {
+  if (etat === "lecture") mettreEnPause();
+  parId("parametres").open = true;
+  formulaire.elements.produit.focus();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && etat === "lecture") mettreEnPause();
+});
+mouvementReduit.addEventListener("change", () => {
+  if (!resultats.length) return;
+  const i = resultats.length - 1;
+  const fraction = mouvementReduit.matches ? 1 : temps / trajet[i].duree;
+  avancerSurCarte(trajet[i], fraction);
+  rail[i].style.setProperty("--avance", String(fraction));
+});
+formulaire.addEventListener("input", reinitialiser);
+formulaire.addEventListener("change", reinitialiser);
 formulaire.addEventListener("submit", e => {
   e.preventDefault();
-  calculer();
-  if (!parId("table-resultats").hidden && matchMedia("(max-width: 725px)").matches) {
-    parId("res-title").scrollIntoView({block: "start"});
+  reinitialiser();
+  if (jouer(true)) {
+    parId("parametres").open = false;
+    parId("lecture").focus();
   }
 });
 afficherEvaluation();
