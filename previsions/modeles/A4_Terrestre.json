@@ -1,0 +1,19 @@
+{
+  "axe": 4,
+  "table": "A4_Terrestre",
+  "nom": "Transport terrestre",
+  "cible": "port_depuis_lot_j",
+  "libelle": "Arrivée au port de chargement",
+  "unite": "j",
+  "traits": [
+    "via_dar_es_salaam"
+  ],
+  "definition": "Date A3 augmentée du temps estimé jusqu’au port de chargement.",
+  "famille": "Régression ridge sur entrées standardisées",
+  "coefficients": [
+    -1.6804034494981133
+  ],
+  "interception": 20.339930709443458,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

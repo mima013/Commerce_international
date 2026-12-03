@@ -1,0 +1,23 @@
+{
+  "axe": 7,
+  "table": "A7_Finance",
+  "nom": "Clôture financière",
+  "cible": "paiement_depuis_lot_j",
+  "libelle": "Paiement",
+  "unite": "j",
+  "traits": [
+    "mainlevee_predite_j",
+    "via_dar_es_salaam",
+    "virement"
+  ],
+  "definition": "Date estimée du règlement. L’écart avec la date A6 peut être négatif.",
+  "famille": "Régression ridge sur entrées standardisées",
+  "coefficients": [
+    -0.12339736953519137,
+    2.228570084212103,
+    1.9345932085676885
+  ],
+  "interception": 14.320055946316277,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

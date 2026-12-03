@@ -1,0 +1,21 @@
+{
+  "axe": 1,
+  "table": "A1_Lots",
+  "nom": "Production et lot",
+  "cible": "metal_contenu_t",
+  "libelle": "Métal contenu",
+  "unite": "t",
+  "traits": [
+    "masse_cathodes_t",
+    "masse_hydroxyde_t"
+  ],
+  "definition": "Métal contenu dans le lot, avant réception du résultat d’analyse.",
+  "famille": "Régression linéaire par produit, sans constante",
+  "coefficients": [
+    0.9999573488457499,
+    0.22178293688217016
+  ],
+  "interception": 0.0,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

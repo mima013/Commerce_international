@@ -1,0 +1,19 @@
+{
+  "axe": 5,
+  "table": "A5_Maritime",
+  "nom": "Fret maritime",
+  "cible": "abidjan_depuis_lot_j",
+  "libelle": "Arrivée à Abidjan",
+  "unite": "j",
+  "traits": [
+    "via_dar_es_salaam"
+  ],
+  "definition": "Date A4 augmentée de l’attente au port et de la traversée estimées.",
+  "famille": "Régression ridge sur entrées standardisées",
+  "coefficients": [
+    7.769768374047242
+  ],
+  "interception": 22.87335601110395,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

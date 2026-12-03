@@ -1,0 +1,19 @@
+{
+  "axe": 6,
+  "table": "A6_Douane_CI",
+  "nom": "Douane ivoirienne",
+  "cible": "mainlevee_depuis_lot_j",
+  "libelle": "Mainlevée",
+  "unite": "j",
+  "traits": [
+    "cobalt"
+  ],
+  "definition": "Date A5 augmentée du temps estimé entre l’arrivée du navire et la mainlevée.",
+  "famille": "Régression ridge sur entrées standardisées",
+  "coefficients": [
+    1.0885327697287184
+  ],
+  "interception": 3.1631256820463296,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

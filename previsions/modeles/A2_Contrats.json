@@ -1,0 +1,21 @@
+{
+  "axe": 2,
+  "table": "A2_Contrats",
+  "nom": "Contrat et prix",
+  "cible": "valeur_facture_usd",
+  "libelle": "Valeur facturée",
+  "unite": "USD",
+  "traits": [
+    "valeur_indicative_cu_usd",
+    "valeur_indicative_co_usd"
+  ],
+  "definition": "Métal estimé par A1 × payabilité × (prix de référence + prime), puis calibration par produit.",
+  "famille": "Régression linéaire par produit, sans constante",
+  "coefficients": [
+    1.000000061508904,
+    0.9987258306948164
+  ],
+  "interception": 0.0,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

@@ -1,0 +1,21 @@
+{
+  "axe": 3,
+  "table": "A3_Formalites",
+  "nom": "Formalités RDC",
+  "cible": "sortie_depuis_lot_j",
+  "libelle": "Sortie autorisée",
+  "unite": "j",
+  "traits": [
+    "facture_predite_usd",
+    "cobalt"
+  ],
+  "definition": "Date de sortie autorisée, estimée à partir de la valeur A2 et du produit.",
+  "famille": "Régression ridge sur entrées standardisées",
+  "coefficients": [
+    4.364370054760093e-06,
+    0.1714238491148872
+  ],
+  "interception": 3.6662676681076007,
+  "n_entrainement": 48,
+  "serie": "b57b5b958a447b03"
+}

@@ -1,0 +1,12 @@
+{
+  "serie": "b57b5b958a447b03",
+  "fichiers": [
+    "A1_Lots.json",
+    "A2_Contrats.json",
+    "A3_Formalites.json",
+    "A4_Terrestre.json",
+    "A5_Maritime.json",
+    "A6_Douane_CI.json",
+    "A7_Finance.json"
+  ]
+}
