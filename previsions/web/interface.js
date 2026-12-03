@@ -66,7 +66,7 @@ function commandes() {
   const jouer = {pret: "Lancer le parcours", lecture: "Pause", pause: "Reprendre", termine: "Rejouer le parcours"};
   const statut = {pret: "Prêt", lecture: "En cours", pause: "En pause", termine: "Terminé"};
   parId("texte-lecture").textContent = jouer[etat];
-  parId("icone-lecture").textContent = etat === "lecture" ? "Ⅱ" : "▶";
+  parId("icone-lecture").textContent = etat === "lecture" ? "Ⅱ" : "▶︎";
   parId("etat-lecture").textContent = statut[etat];
   parId("depart").disabled = etat === "pret";
   parId("suivante").disabled = etat === "lecture" || etat === "termine";
@@ -113,6 +113,8 @@ function reinitialiser() {
   parId("libelle-sortie").textContent = "Masse du lot";
   parId("valeur-sortie").textContent = masse;
   parId("precision-sortie").textContent = "";
+  parId("valeur-entree").textContent = "";
+  parId("libelle-entree").textContent = "";
   parId("bloc-entree").hidden = true;
   parId("description-etape").textContent = "Lance le parcours pour suivre les sept modèles en continu. « Étape suivante » permet de les déclencher un par un.";
   parId("transmission").textContent = "Premier modèle · A1 Production et lot";
