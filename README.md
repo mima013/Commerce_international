@@ -19,8 +19,17 @@ ouvrir `index.html` dans un navigateur suffit.
 
 ## Lecture en ligne
 
-Une fois GitHub Pages activé sur la branche `main` (dossier racine), le site est lisible à
-l'adresse `https://<compte>.github.io/<dépôt>/`.
+Site publié avec GitHub Pages à l'adresse :
+
+**https://mima013.github.io/Commerce_international/**
+
+Accès direct à chaque page :
+
+- Version éditoriale : https://mima013.github.io/Commerce_international/index.html
+- Explorateur interactif : https://mima013.github.io/Commerce_international/index-v2.html
+- Carte animée : https://mima013.github.io/Commerce_international/carte.html
+
+Le code source est sur https://github.com/mima013/Commerce_international.
 
 ## Cadre et limites
 
