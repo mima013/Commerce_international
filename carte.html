@@ -215,6 +215,7 @@ footer{margin-top:46px;border-top:1px solid var(--line-2);padding:26px 0 40px;ba
   .smoke,.wake,.sea-dash,.lm.active .halo{animation:none}
   .smoke{opacity:.3}
 }
+#simText,#simRoute,#simMode{transition:opacity .3s ease}
 </style>
 </head>
 <body>
@@ -749,6 +750,9 @@ function centerMapOn(i){
 }
 
 function updatePanel(i){
+  simText.style.opacity=0;
+  simRoute.style.opacity=0;
+  simMode.style.opacity=0;
   var s = STEPS[i];
   simNum.textContent = s.n;
   simMode.textContent = s.modeLabel;
@@ -771,6 +775,7 @@ function updatePanel(i){
   prevBtn.disabled = i === 0;
   nextBtn.disabled = i === STEPS.length - 1;
   centerMapOn(i);
+  setTimeout(function(){simText.style.opacity=1;simRoute.style.opacity=1;simMode.style.opacity=1;},120);
 }
 
 function updatePlay(){
