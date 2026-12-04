@@ -72,8 +72,48 @@
     </div>
     <p class="alerte" id="erreur" role="alert"></p>
     <div class="scene">
-      <figure><div class="dessin"><!--CARTE--></div>
-        <figcaption><span>Schéma du corridor · hors échelle</span><span class="legende"><i class="ligne"></i>Parcouru <i class="pointille"></i>À parcourir</span></figcaption>
+      <figure class="atlas" aria-label="Carte des corridors de Lubumbashi à Abidjan">
+        <div class="atlas-entete">
+          <div class="atlas-choix" role="group" aria-labelledby="atlas-choix-titre">
+            <span class="atlas-label" id="atlas-choix-titre">Corridor du lot</span>
+            <div class="atlas-corridors">
+              <button type="button" data-port-carte="Durban" aria-pressed="true"><i class="atlas-trait sud" aria-hidden="true"></i>Sud · Durban</button>
+              <button type="button" data-port-carte="Dar es Salaam" aria-pressed="false"><i class="atlas-trait est" aria-hidden="true"></i>Est · Dar es Salaam</button>
+            </div>
+          </div>
+          <label class="atlas-autres"><input type="checkbox" id="atlas-documentation" aria-controls="corridors-documentaires atlas-documentation-detail"><span>Afficher Lobito et Beira<small>Corridors sans prévision</small></span></label>
+        </div>
+        <div class="atlas-commandes">
+          <label><span class="sr">Cadrer la carte sur un lieu</span><select id="atlas-cadrage">
+            <option value="" disabled selected>Cadrer sur…</option><option value="ensemble">Vue d’ensemble</option>
+            <option value="point-lubumbashi">Départ · Lubumbashi</option><option value="point-kasumbalesa">Frontière · Kasumbalesa</option>
+            <option value="point-durban">Port · Durban</option><option value="point-dar">Port · Dar es Salaam</option><option value="point-abidjan">Arrivée · Abidjan</option>
+            <option value="point-lobito" data-port-documentaire hidden disabled>Port · Lobito</option><option value="point-beira" data-port-documentaire hidden disabled>Port · Beira</option>
+          </select></label>
+          <div class="atlas-zoom" role="group" aria-label="Zoom de la carte"><button type="button" id="atlas-moins" aria-label="Réduire le zoom" disabled>−</button><output id="atlas-echelle" aria-label="Niveau de zoom">100 %</output><button type="button" id="atlas-plus" aria-label="Augmenter le zoom">+</button></div>
+        </div>
+        <div class="atlas-lecture-pays">
+          <label><span class="sr">Identifier un pays</span><select id="atlas-pays"><option value="">Identifier un pays…</option></select></label>
+          <p id="atlas-identification" role="status">Tu peux aussi toucher un pays sur la carte.</p>
+        </div>
+        <div class="dessin" id="atlas-fenetre" tabindex="0" role="region" aria-label="Carte de l’Afrique de l’Ouest, centrale, orientale et australe" aria-describedby="atlas-aide"><!--CARTE--></div>
+        <span class="sr" id="atlas-aide">Après un zoom, utilise les flèches du clavier ou fais glisser la carte sur écran tactile pour explorer les pays.</span>
+        <figcaption>
+          <div class="atlas-itineraire">
+            <div><span class="atlas-label">Départ</span><strong>Lubumbashi</strong><small>RDC</small></div>
+            <div><span class="atlas-label">Embarquement</span><strong id="atlas-port">Durban</strong><small id="atlas-pays-port">Afrique du Sud</small></div>
+            <div><span class="atlas-label">Arrivée maritime</span><strong>Abidjan</strong><small>Côte d’Ivoire</small></div>
+          </div>
+          <p class="atlas-lecture">Les deux corridors se séparent à Kapiri Mposhi, en Zambie. Les tirets indiquent le trajet prévu et le trait plein coloré le trajet parcouru.</p>
+          <details class="atlas-details"><summary>Pays traversés et points de passage</summary>
+            <dl>
+              <dt>Par voie terrestre</dt><dd id="atlas-villes-terre"></dd>
+              <dt>Par voie maritime</dt><dd id="atlas-passage-mer"></dd>
+            </dl>
+          </details>
+          <p class="atlas-notes" id="atlas-documentation-detail" hidden><i class="atlas-trait documentaire" aria-hidden="true"></i><strong>Autres trajets terrestres.</strong> Lobito (Angola) via Kolwezi et Dilolo. Beira (Mozambique) via Harare et Mutare.</p>
+          <p class="atlas-source">S · Sud via Durban. E · Est via Dar es Salaam. Trajets indicatifs. <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener">Frontières · Natural Earth</a></p>
+        </figcaption>
       </figure>
       <aside class="fiche" aria-labelledby="titre-etape">
         <div class="rubrique"><span id="numero-etape">Avant le départ</span><span id="etat-lecture">Prêt</span></div>

@@ -63,7 +63,7 @@ h1, h2, p, figure, ol {margin: 0}
 .espace-parcours {margin-block: clamp(14px, 2vw, 26px) 32px}
 .panel {border: 1px solid var(--bord); background: var(--carte); border-radius: 21px}
 .parcours {overflow: hidden; box-shadow: 0 12px 36px #173e310c}
-.barre, .commandes, .rubrique, figcaption, .legende {display: flex; align-items: center}
+.barre, .commandes, .rubrique {display: flex; align-items: center}
 .barre {justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--bord); padding: 15px clamp(14px, 1.8vw, 26px)}
 .barre h2 {font: 800 clamp(1.02rem, 1.55vw, 1.38rem)/1.36 var(--ci-title); letter-spacing: -.04em}
 .barre h2 b {font-weight: inherit}
@@ -90,36 +90,65 @@ button.principal:hover:not(:disabled) {background: var(--vert); color: white}
 figure {min-width: 0; align-self: start; padding: clamp(8px, 1.25vw, 17px)}
 .dessin {overflow: hidden; border-radius: 13px; background: #dcebed; border: 1px solid #d1dfda}
 .carte {display: block; width: 100%; height: auto}
-figcaption {justify-content: space-between; gap: 7px; flex-wrap: wrap; margin: 7px 2px 0; color: var(--secondaire); font-size: .75rem}
-.legende {gap: 5px; white-space: nowrap}
-.legende i {width: 21px; border-top: 3px solid #39736b}
-.legende .pointille {border-top: 2px dashed #76867e; margin-left: 6px}
-.land {fill: #e7e8d5; stroke: #bec8ae; stroke-width: 2}
-.border {fill: none; stroke: #b6aa92; stroke-width: 1.3; stroke-dasharray: 7 5}
-.country {font: 650 13px var(--sans); fill: #505d50; letter-spacing: .14em; paint-order: stroke; stroke: #e7e8d5; stroke-width: 3.2px}
-.ocean {font: italic 19px var(--serif); fill: #54767e; letter-spacing: .07em}
-.nord {font: 600 13px var(--sans); fill: #526b69}
-.routes {fill: none; stroke-linecap: round; stroke-linejoin: round}
-.attendu {stroke: #94856d; stroke-width: 3.4; stroke-dasharray: 4 8}
-.mer .attendu {stroke: #648c9b}
-.liaison {stroke: #9a806b; stroke-width: 2; stroke-dasharray: 1 7}
-.effectue {visibility: hidden; stroke: #97512d; stroke-width: 6}
-.mer .effectue {stroke: #246881}
-#trace-douane-ci {stroke: #28715d}
-.bld {fill: #fffcf2; stroke: #313e39; stroke-width: 1.8; stroke-linejoin: round}
-.carte .detail {stroke: #a55f37; stroke-width: 1.7; fill: none; stroke-linecap: round}
-.door, .quay, .arm {fill: #e7d9ba; stroke: #323e38; stroke-width: 1.3}
-.ctn, .coin {fill: #d3925c; stroke: #865335; stroke-width: 1.2}
-.coin-t {font: 700 14px var(--sans); fill: #3e3029}
-.signal {fill: #19704f}
-.shadow {fill: #243a2b22}
-.lieu .halo {fill: transparent; stroke: transparent; stroke-width: 2.7}
-.lieu.actuel .halo, .lieu:hover .halo, .lieu:focus-visible .halo {fill: #d8f06a55; stroke: #0d5c4f}
-.lieu.secondaire {opacity: .47}
-.libelle {font: 650 17px var(--sans); fill: #293d36; stroke: #e7e8d5; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke}
-.lieu.actuel .libelle {fill: #104f42}
 .veh {display: none; filter: drop-shadow(0 2px 1px #24342d40)}
 
+.atlas {--sud: #a04722; --est: #155d88; --documentation: #75477e}
+.atlas-entete, .atlas-commandes, .atlas-corridors, .atlas-zoom {display: flex; align-items: center}
+.atlas-entete {flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; padding: 1px 2px 13px}
+.atlas-label {display: block; font: 750 .72rem/1.2 var(--sans); color: var(--secondaire); letter-spacing: .055em; text-transform: uppercase}
+.atlas-corridors {flex-wrap: wrap; gap: 5px; margin-top: 6px}
+.atlas-corridors button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 39px; border: 1px solid #bac8bf;
+  border-radius: 9px; padding: 6px 10px; background: white; color: #31463d; font: 650 .865rem/1.25 var(--sans);
+}
+.atlas-corridors button:hover {background: #edf4ee}
+.atlas-corridors button[aria-pressed="true"] {color: #102e25; background: #ecf2e3; border-color: #335446; box-shadow: inset 0 0 0 1px #335446}
+.atlas-corridors button[aria-pressed="true"]::after {content: "✓"; color: #254d3b; font-size: .94rem}
+.atlas-trait {display: inline-block; width: 25px; border-top: 3px dashed var(--sud); vertical-align: middle}
+.atlas-trait.est {border-top: 3px dotted var(--est)}
+.atlas-trait.documentaire {border-top: 3px dotted var(--documentation); margin-right: 5px}
+.atlas-autres {display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #3c4e43; font: 650 .825rem/1.25 var(--sans); cursor: pointer}
+.atlas-autres small {display: block; color: var(--secondaire); font-size: .76rem; font-weight: 500}
+.atlas-autres input {width: 17px; height: 17px; margin: 0; accent-color: var(--documentation)}
+.atlas-commandes {justify-content: space-between; gap: 8px; padding: 6px 8px; border: 1px solid #c6d4ce; border-bottom: 0; background: #f1f5ee; border-radius: 12px 12px 0 0}
+.atlas-commandes select, .atlas-zoom {border: 1px solid #b5c4ba; border-radius: 7px; background: #fff}
+.atlas-commandes select {max-width: 100%; width: 158px; min-height: 34px; padding: 4px 6px; font: 650 .8125rem/1.25 var(--sans)}
+.atlas-zoom {display: inline-flex; align-self: stretch}
+.atlas-zoom button {border: 0; background: transparent; padding: 2px 8px; min-width: 34px; min-height: 32px; font: 600 1.25rem/1 var(--sans)}
+.atlas-zoom button:enabled:hover {background: #edf5ed}
+.atlas-zoom output {min-width: 45px; text-align: center; color: var(--secondaire); font: 650 .75rem/1 var(--sans); font-variant-numeric: tabular-nums}
+.atlas .dessin {
+  position: relative; width: 100%; aspect-ratio: 900 / 560; overflow: auto; overscroll-behavior: contain;
+  border-radius: 0 0 12px 12px; border-color: #c6d4ce; background: #e3eff1;
+}
+.atlas .dessin:focus-visible {outline-offset: -3px}
+.atlas .dessin svg.carte {display: block; position: absolute; inset: 0 auto auto 0; max-width: none; width: var(--largeur-atlas, 100%); height: auto}
+.atlas figcaption {display: block; margin: 0; color: var(--encre); font-size: .85rem}
+.atlas-itineraire {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 13px 2px 8px; gap: 9px}
+.atlas-itineraire > div + div {border-left: 1px solid var(--bord); padding-left: 12px}
+.atlas-itineraire .atlas-label {font-size: .65rem; letter-spacing: .04em}
+.atlas-itineraire strong, .atlas-itineraire small {display: block}
+.atlas-itineraire strong {margin-top: 3px; font: 750 1rem/1.2 var(--ci-title)}
+.atlas-itineraire small {color: var(--secondaire); font-size: .79rem}
+.atlas-lecture {margin: 0 2px 8px; color: var(--secondaire); font-size: .81rem; line-height: 1.45}
+.atlas-details {border-block: 1px solid var(--bord); color: #263c30}
+.atlas-details summary {width: fit-content; min-height: 36px; padding: 7px 2px; color: var(--vert); font-weight: 700}
+.atlas-details dl {margin: 0 2px 12px}
+.atlas-details dt {font-weight: 700}
+.atlas-details dd {margin: 1px 0 8px; line-height: 1.5; color: var(--secondaire)}
+.atlas-notes {margin: 8px 2px; color: var(--documentation); line-height: 1.45}
+.atlas-source {margin: 6px 2px 0; color: var(--secondaire); font-size: .74rem}
+.atlas-source a {color: inherit}
+@media (max-width: 600px) {
+  .atlas-autres {min-height: 36px}
+  .atlas-entete {gap: 4px 12px; padding-bottom: 6px}
+  .atlas-commandes {padding: 5px 6px}
+  .atlas-commandes select, .atlas-zoom button {min-height: 38px}
+  .atlas-itineraire {gap: 4px}
+  .atlas-itineraire > div + div {padding-left: 7px}
+  .atlas-itineraire strong {font-size: .92rem}
+  .atlas-itineraire .atlas-label {font-size: .61rem; letter-spacing: .02em}
+}
 
 .fiche {
   min-width: 0;
@@ -200,8 +229,6 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   .commandes {gap: 5px}
   .commandes button {padding-inline: 10px}
   #depart {width: 38px}
-  .libelle {font-size: 23px; stroke-width: 5.5px}
-  .country {font-size: 16px}
   .volet {padding: 0 12px}
   .etapes li {font-size: .765625rem}
   th, td {padding: 7px 3px; font-size: .8125rem}
@@ -231,6 +258,9 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
 #trajet #lot-outil {display: none}
 .ci-carte .barre .contexte-expedition {color: var(--vert); font-weight: 650}
 #restaurer-initial {font-size: .83rem}
+.atlas-lecture-pays {display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin: 0; padding: 5px 8px; border-inline: 1px solid #c6d4ce; background: #f7f9f4}
+.atlas-lecture-pays select {min-height: 36px; max-width: 100%; border: 1px solid var(--line, #c6d4ce); border-radius: .5rem; background: white; color: var(--ci-ink); padding: .25rem .45rem; font: 650 .84rem var(--sans)}
+.atlas-lecture-pays p {margin: 0; color: #384e45; font-size: .83rem; line-height: 1.35}
 @media (max-width: 710px) {
   .outils-navigation {width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px}
   .outils-navigation a {padding: 6px; min-height: 38px; font-size: .825rem}

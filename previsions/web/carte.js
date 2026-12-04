@@ -1,10 +1,17 @@
-// Les positions reprennent le schéma du dossier. Les durées de lecture sont en millisecondes.
-const origineCarte = {x: 860, y: 392};
-const douaneAbidjan = {x: 258, y: 386};
-const batiments = [...document.querySelectorAll(".lieu")];
-const vehicules = [...document.querySelectorAll("[data-veh]")];
+// Les routes utilisent le même repère géographique que les frontières du SVG.
+const carte = document.getElementById("carte");
+const lieuxCarte = [...carte.querySelectorAll(".lieu")];
+const vehicules = [...carte.querySelectorAll("[data-veh]")];
 const cargo = document.getElementById("cargo");
 const courrier = document.getElementById("courrier");
+
+function pointCarte(id) {
+  const point = document.getElementById(id);
+  return {x: Number(point.getAttribute("cx")), y: Number(point.getAttribute("cy"))};
+}
+
+const origineCarte = pointCarte("point-lubumbashi");
+const arriveeCarte = pointCarte("point-abidjan");
 
 function geometrie(id) {
   const chemin = document.getElementById(id);
@@ -13,39 +20,55 @@ function geometrie(id) {
 
 function tracerCorridor(port) {
   const corridor = port === "Durban" ? "durban" : "dar";
-  for (const g of document.querySelectorAll("[data-corridor]")) {
-    g.style.display = g.dataset.corridor === corridor ? "" : "none";
+  for (const groupe of carte.querySelectorAll(".atlas-routes [data-corridor]")) {
+    const actif = groupe.dataset.corridor === corridor;
+    groupe.classList.toggle("selectionne", actif);
+    // La section commune en Zambie prend le style de l’itinéraire sélectionné.
+    if (actif) groupe.parentNode.append(groupe);
   }
-  for (const trait of document.querySelectorAll(".effectue")) trait.style.visibility = "hidden";
-  for (const lieu of batiments) {
-    const portInactif = ["durban", "dar"].includes(lieu.dataset.lieu) && lieu.dataset.lieu !== corridor;
-    lieu.classList.toggle("secondaire", portInactif);
-  }
+  for (const trait of carte.querySelectorAll(".effectue")) trait.style.visibility = "hidden";
   document.getElementById("desc-carte").textContent =
-    "Corridor sélectionné de Lubumbashi à Abidjan via " + port + ". Les bâtiments ouvrent le dossier de leur axe.";
+    "Départ à Lubumbashi en RDC et arrivée commune à Abidjan en Côte d’Ivoire. " +
+    "Le corridor Sud traverse la Zambie, le Zimbabwe et l’Afrique du Sud jusqu’à Durban. " +
+    "Le corridor Est traverse la Zambie et la Tanzanie jusqu’à Dar es Salaam. " +
+    "Corridor sélectionné via " + port + ". Les lieux ouvrent le dossier de leur étape.";
   const etapes = [
     {lieu: "Usine de Lubumbashi · RDC", reperes: ["usine"], vehicule: "crate", duree: 3400},
-    {lieu: "Lubumbashi · Exportateur et banque", reperes: ["usine", "banque"], vehicule: "crate",
+    {lieu: "Lubumbashi · Contrat de l’exportateur", reperes: ["usine"], vehicule: "crate",
       document: geometrie("contrat-doc"), duree: 3600},
-    {lieu: "Lubumbashi → Kasumbalesa", reperes: ["kasumbalesa"], vehicule: "truck",
+    {lieu: "Lubumbashi → Kasumbalesa · Frontière RDC–Zambie", reperes: ["kasumbalesa"], vehicule: "truck",
       piste: geometrie("sortie-rdc"), duree: 3800},
-    {lieu: "Kasumbalesa → " + port, reperes: ["gare", corridor], vehicule: "train",
+    {lieu: "Kasumbalesa → " + port, reperes: [corridor], vehicule: "truck",
       piste: geometrie("terre-" + corridor), duree: 4700},
     {lieu: port + " → Port d’Abidjan", reperes: [corridor, "abidjan"], vehicule: "ship",
       piste: geometrie("mer-" + corridor), duree: 6000},
-    {lieu: "Abidjan · Port et douane ivoirienne", reperes: ["douane"], vehicule: "truck",
-      piste: geometrie("douane-ci"), duree: 3600},
-    {lieu: "Abidjan · Règlement de l’acheteur", reperes: ["acheteur"], vehicule: "crate", position: douaneAbidjan,
-      document: geometrie("paiement-doc"), duree: 3600}
+    {lieu: "Port d’Abidjan · Douane ivoirienne", reperes: ["abidjan"], vehicule: "crate",
+      position: arriveeCarte, duree: 3600},
+    {lieu: "Abidjan · Règlement de l’acheteur", reperes: ["abidjan"], vehicule: "crate",
+      position: arriveeCarte, document: geometrie("paiement-doc"), duree: 3600}
   ];
-  for (const {piste} of etapes) {
-    if (piste) piste.trace.style.strokeDasharray = String(piste.longueur);
+  for (const [i, etape] of etapes.entries()) {
+    etape.axe = i + 1;
+    if (etape.piste) etape.piste.trace.style.strokeDasharray = String(etape.piste.longueur);
   }
   return etapes;
 }
 
+const dossiersCarte = {
+  usine: {axe: 1, nom: "Lubumbashi, départ en RDC"}, kasumbalesa: {axe: 3, nom: "Kasumbalesa, frontière RDC–Zambie"},
+  dar: {axe: 4, nom: "Port de Dar es Salaam"}, durban: {axe: 4, nom: "Port de Durban"},
+  abidjan: {axe: 5, nom: "Abidjan, arrivée en Côte d’Ivoire"}
+};
+
 function choisirEtapeCarte(etape) {
-  for (const lieu of batiments) lieu.classList.toggle("actuel", etape.reperes.includes(lieu.dataset.lieu));
+  for (const lieu of lieuxCarte) {
+    const actuel = etape.reperes.includes(lieu.dataset.lieu);
+    lieu.classList.toggle("actuel", actuel);
+    const dossier = dossiersCarte[lieu.dataset.lieu];
+    const axe = actuel ? etape.axe : dossier.axe;
+    lieu.setAttribute("href", "index.html#axe-" + axe);
+    lieu.setAttribute("aria-label", dossier.nom + ". Ouvrir le dossier de l’axe " + axe + " dans un nouvel onglet.");
+  }
   for (const v of vehicules) v.style.display = v.dataset.veh === etape.vehicule ? "inline" : "none";
   courrier.setAttribute("visibility", etape.document ? "visible" : "hidden");
 }
@@ -61,9 +84,7 @@ function avancerSurCarte(etape, fraction) {
     const point = piste.chemin.getPointAtLength(position);
     const avant = piste.chemin.getPointAtLength(Math.max(0, position - 1));
     const apres = piste.chemin.getPointAtLength(Math.min(piste.longueur, position + 1));
-    const versLaDroite = apres.x >= avant.x;
-    const sens = versLaDroite === (etape.vehicule !== "train") ? 1 : -1;
-    placer(cargo, point, sens);
+    placer(cargo, point, apres.x >= avant.x ? 1 : -1);
     piste.trace.style.strokeDashoffset = String(piste.longueur - position);
     piste.trace.style.visibility = fraction > 0 ? "visible" : "hidden";
   } else {
