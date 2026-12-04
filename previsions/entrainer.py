@@ -148,9 +148,15 @@ def exporter(sortie, modeles, rapport, details, registre):
         fragment = (web / f"{outil}.html").read_text(encoding="utf-8")
         page = page.replace(f"<!--{outil.upper()}-->", fragment)
     styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
-    scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in [*outils, "navigation"])
+    scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in [*outils, "navigation", "choix-carte", "pays-carte"])
     page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
-    page = page.replace("<!--CARTE-->", (web / "corridor.svg").read_text(encoding="utf-8"))
+    carte = (web / "corridor.svg").read_text(encoding="utf-8")
+    for fichier in ["geographie", "corridors-documentaires"]:
+        marqueur = "<!--" + fichier.upper().replace("-", "_") + "-->"
+        if marqueur not in carte:
+            raise ValueError(f"Couche manquante dans corridor.svg : {marqueur}")
+        carte = carte.replace(marqueur, (web / f"{fichier}.svg").read_text(encoding="utf-8"))
+    page = page.replace("<!--CARTE-->", carte)
     page = page.replace("<!--DONNEES-->", texte_json(integration).replace("<", "\\u003c"))
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
     interface = "\n".join((web / nom).read_text(encoding="utf-8") for nom in ["carte.js", "interface.js"])

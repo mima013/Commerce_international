@@ -4,9 +4,24 @@ La carte animée du dossier suit un conteneur et sept modèles supervisés. Chaq
 
 ## Essayer depuis le site
 
-Choisir **Prévisions en chaîne** dans l’explorateur ou ouvrir directement la [carte](../carte.html). La page embarque les sept modèles et fonctionne aussi sur disque. Charger l’exemple **Cuivre** (via Durban) ou **Cobalt** (via Dar es Salaam), ou choisir le port dans **Modifier le lot**. Cliquer sur **Lancer le parcours** pour la lecture automatique ou sur **Étape suivante** pour calculer un seul axe. La pause conserve la position du conteneur et le résultat du modèle en cours. Modifier le lot ramène la chaîne au départ.
+Ouvrir la [carte prédictive](../carte.html#trajet) depuis l’explorateur. La page embarque les sept modèles et fonctionne aussi sur disque. Au départ de Lubumbashi, choisir **Durban** ou **Dar es Salaam** sur la carte pour conserver le même lot et changer son port de chargement. Cliquer sur **Lancer le parcours** pour la lecture automatique ou sur **Étape suivante** pour calculer un seul axe. La pause conserve la position du conteneur et le résultat du modèle en cours. Modifier le lot ramène la chaîne au départ.
 
 La fiche indique l’entrée reçue, la prévision et le prochain modèle. Le **Journal des prévisions** conserve les résultats du lot en cours. Le déplacement du conteneur illustre le corridor à vitesse de lecture. L’enveloppe représente les échanges du contrat et du paiement. Avec l’option de mouvement réduit du navigateur, la carte présente les positions d’étape sans déplacement continu. Le volet **Évaluation des modèles** donne les erreurs sur les lots de test.
+
+### Lire les itinéraires
+
+Le départ commun est **Lubumbashi, en République démocratique du Congo**. Sur les deux corridors prédictifs, le lot sort de RDC à Kasumbalesa et entre en Zambie. La couleur et le nom du port permettent de suivre chaque itinéraire jusqu’au chargement du navire. Les deux parcours maritimes rejoignent Abidjan, en Côte d’Ivoire, en contournant le sud du continent. Toucher un pays ou le choisir dans **Identifier un pays** surligne ses frontières. Le menu **Cadrer sur…** permet d’agrandir le départ, la frontière ou un port.
+
+| Port de chargement | Pays du trajet terrestre illustré | Utilisation dans le projet |
+|---|---|---|
+| Durban | RDC → Zambie → Zimbabwe → Afrique du Sud | Prévisions sur les sept axes |
+| Dar es Salaam | RDC → Zambie → Tanzanie | Prévisions sur les sept axes |
+| Lobito | RDC → Angola | Corridor documentaire, affichage facultatif jusqu’au port |
+| Beira | RDC → Zambie → Zimbabwe → Mozambique | Corridor documentaire, affichage facultatif jusqu’au port |
+
+Les frontières proviennent de Natural Earth. Les villes et les ports servent de repères géographiques. Les lignes relient les principaux jalons à titre indicatif. Les données simulées décrivent le port de chargement et les dates aux étapes. Elles ne contiennent ni positions GPS, ni escales maritimes confirmées.
+
+Fond et documentation des corridors : [Natural Earth](https://www.naturalearthdata.com/), [corridor Nord–Sud, SADC](https://www.sadc.int/latest-news/sadc-ministers-infrastructure-reaffirm-strategic-transportation-infrastructure), [corridor de Dar es Salaam, SSATP, p. 195](https://ppp.worldbank.org/sites/default/files/2024-08/Africa_SSATP-Legal%20Review._ENpdf.pdf#page=211), [corridor de Lobito, Lobito Atlantic Railway](https://www.lobitoatlantic.com/), [corridor de Beira, SSATP](https://documents1.worldbank.org/curated/en/099062624065590055/pdf/P1747631502efe01918fc51d71b34b63f01.pdf#page=19).
 
 ## Outils de décision et de suivi
 
