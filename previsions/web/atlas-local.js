@@ -11,8 +11,10 @@
   const couleurs = {COD:"#d6e5ba", ZMB:"#f1dfb6", ZWE:"#ecd4c9", TZA:"#dedcec", ZAF:"#cde0d3", CIV:"#f0d4a9"};
   const mer = "#d5e9e8";
   let donnees, fondGeo, parcours, section, index = 0, pointActif, zoomPoint = false, projection;
+  let depart = departSelectionne();
   let port = formulaire.elements.port_transit.value, actif = false, axeCourant = 1, fractionCourante = 0;
   let position = null, dernierLieuAnnonce, documentaire = null;
+  let etatDoc = "pret", tempsDoc = 0, profilDoc = null, imageDoc = null, dernierInstantDoc = null;
   const lireJSON = nom => JSON.parse(id(nom).textContent);
   const svg = (parent, nom, attrs, libelle) => {
     const n = document.createElementNS("http://www.w3.org/2000/svg", nom);
@@ -21,12 +23,10 @@
     parent.append(n);
     return n;
   };
-  // La lecture générale mesure les longueurs dans son repère SVG (13 unités/° E, 10 unités/° N).
-  const distanceLecture = (a,b) => Math.hypot(13*(b[0]-a[0]),10*(b[1]-a[1]));
   const xy = p => [p.lon,p.lat];
   function charger() {
     if (donnees) return;
-    donnees = lireJSON("routes-detail");
+    donnees = donneesRoutesCarte;
     fondGeo = lireJSON("fond-detail");
     const sources = new Map();
     for (const s of [...(donnees.sources || []),...(fondGeo.sources || [])]) {
@@ -40,24 +40,9 @@
   }
   function preparer() {
     charger();
-    parcours = donnees.corridors[documentaire || port].map(s => {
-      const coords = s.geometrie?.length ? s.geometrie : s.points.map(k => xy(donnees.points[k]));
-      const cumul = [0];
-      for(let i=1;i<coords.length;i++) cumul.push(cumul[i-1]+distanceLecture(coords[i-1],coords[i]));
-      let precedent=0;
-      const indicesPassage=s.points.map((cle,i)=>{
-        if(i===0) return 0;
-        if(i===s.points.length-1) return coords.length-1;
-        const lieu=xy(donnees.points[cle]);
-        let distanceMin=Infinity, proche=precedent;
-        for(let j=precedent;j<coords.length;j++) {
-          const ecart=distanceLecture(lieu,coords[j]);
-          if(ecart<distanceMin) {distanceMin=ecart; proche=j;}
-        }
-        precedent=proche;
-        return proche;
-      });
-      const passages=indicesPassage.map(i=>cumul[i]);
+    parcours = tronconsDepuisDepart(donnees, documentaire || port, depart).map(s => {
+      const mesures = mesurerTroncon(s, donnees.points);
+      const {coords, indicesPassage} = mesures;
       let distancesReperes;
       if(Number.isFinite(s.distance_km)) {
         const distances=[0];
@@ -67,7 +52,7 @@
         }
         distancesReperes=indicesPassage.map(i=>Math.round(distances[i]/(distances.at(-1)||1)*s.distance_km));
       }
-      return {...s,coords,cumul,passages,distancesReperes,longueur:cumul[cumul.length-1]};
+      return {...s,...mesures,distancesReperes};
     });
     menu.replaceChildren();
     parcours.forEach((s,i) => menu.add(new Option((i+1)+" · "+s.nom,s.id)));
@@ -259,7 +244,11 @@
     description.replaceChildren();
     const nom=document.createElement("strong");
     nom.textContent=[p.nom,p.pays].filter(Boolean).join(" · ");
-    description.append(nom, document.createTextNode([types[p.type]||"Repère",p.detail].filter(Boolean).join(" · ")));
+    let detail = p.detail;
+    if (cle === depart) detail = "Ville de départ du parcours sélectionné.";
+    else if (cle === "lubumbashi") detail = "Passage par Lubumbashi avant de rejoindre la RN1 vers Kasumbalesa.";
+    else if (cle === "kolwezi" && !documentaire) detail = "Point routier de référence à Kolwezi.";
+    description.append(nom, document.createTextNode([types[p.type]||"Repère",detail].filter(Boolean).join(" · ")));
     const deg=v=>Math.abs(v).toLocaleString("fr-FR",{maximumFractionDigits:4})+"°";
     const coordonnees=deg(p.lat)+(p.lat<0?" S":" N")+" · "+deg(p.lon)+(p.lon<0?" O":" E");
     const meta=document.createElement("small");
@@ -278,6 +267,14 @@
   }
   function changerSection(i) {
     index=i; section=parcours[i]; pointActif=section.points[0]; zoomPoint=false;
+    if (documentaire) {
+      suspendreLectureDoc();
+      profilDoc = chronologieTroncons([section], donnees.points);
+      tempsDoc = 0;
+      etatDoc = "pret";
+      position = pointDuTroncon(section, 0);
+      commandesDoc();
+    }
     menu.value=section.id;
     id("atlas-local-precedent").disabled=i===0;
     id("atlas-local-suivant").disabled=i===parcours.length-1;
@@ -303,11 +300,12 @@
   }
   function choisirPoint(cle) {
     if(!section?.points.includes(cle)) return;
+    if (documentaire) suspendreLectureDoc();
     suivi.checked=false; pointActif=cle; zoomPoint=true;
     mettreFiche(); dessiner();
   }
   function dessinerCargo() {
-    if (documentaire || !actif || !position || !projection || position.index!==index) {
+    if (!actif || !position || !projection || position.index!==index) {
       repereCargo.style.display="none";
       return;
     }
@@ -332,6 +330,9 @@
       if(reste<=s.longueur || s===actuel) {actuel=s; break;}
       reste-=s.longueur;
     }
+    return pointDuTroncon(actuel, reste);
+  }
+  function pointDuTroncon(actuel, reste) {
     const valeurs=actuel.cumul, coords=actuel.coords;
     let debut=0,fin=valeurs.length-1;
     while(fin-debut>1) {
@@ -343,6 +344,74 @@
     for(let k=1;k<actuel.passages.length && reste+.001>=actuel.passages[k];k++) rang=k;
     return {index:parcours.indexOf(actuel),repere:actuel.points[rang],coords:[coords[debut][0]+t*(coords[fin][0]-coords[debut][0]),coords[debut][1]+t*(coords[fin][1]-coords[debut][1])]};
   }
+  function commandesDoc() {
+    const libelles = {pret:"Lire le trajet", lecture:"Pause", pause:"Reprendre", termine:"Rejouer le trajet"};
+    const etats = {pret:"Prêt", lecture:"En cours", pause:"En pause", termine:"Arrivée à " + documentaire};
+    id("atlas-doc-lecture").textContent = libelles[etatDoc];
+    id("atlas-doc-etat").textContent = etats[etatDoc];
+    id("atlas-doc-depart").disabled = index === 0 && etatDoc === "pret";
+  }
+  function suspendreLectureDoc() {
+    if (imageDoc !== null) cancelAnimationFrame(imageDoc);
+    imageDoc = null;
+    dernierInstantDoc = null;
+    if (etatDoc === "lecture") {
+      etatDoc = "pause";
+      commandesDoc();
+    }
+  }
+  window.suspendreLectureDocumentaire = suspendreLectureDoc;
+  function avancerDoc() {
+    const fraction = fractionParcourue(profilDoc, tempsDoc);
+    position = pointDuTroncon(section, section.longueur * fraction);
+    if (mouvementReduit.matches) position.coords = xy(donnees.points[position.repere]);
+    if (pointActif !== position.repere) {
+      pointActif = position.repere;
+      mettreFiche();
+    }
+    dessinerCargo();
+  }
+  function animerDoc(instant) {
+    imageDoc = null;
+    if (!documentaire || !actif || etatDoc !== "lecture") return;
+    if (dernierInstantDoc !== null) {
+      const vitesse = Number(id("atlas-vitesse").value);
+      const delta = Math.min(250, Math.max(0, instant - dernierInstantDoc));
+      tempsDoc = Math.min(profilDoc.duree, tempsDoc + delta * vitesse);
+    }
+    dernierInstantDoc = instant;
+    avancerDoc();
+    if (tempsDoc >= profilDoc.duree) {
+      if (index === parcours.length - 1) {
+        etatDoc = "termine";
+        commandesDoc();
+        return;
+      }
+      changerSection(index + 1);
+      etatDoc = "lecture";
+      commandesDoc();
+    }
+    imageDoc = requestAnimationFrame(animerDoc);
+  }
+  id("atlas-doc-lecture").addEventListener("click", () => {
+    if (!documentaire || !actif) return;
+    if (etatDoc === "lecture") {
+      suspendreLectureDoc();
+      return;
+    }
+    if (etatDoc === "termine") changerSection(0);
+    if (zoomPoint) {zoomPoint = false; dessiner();}
+    etatDoc = "lecture";
+    dernierInstantDoc = null;
+    commandesDoc();
+    imageDoc = requestAnimationFrame(animerDoc);
+  });
+  id("atlas-doc-depart").addEventListener("click", () => {
+    if (documentaire) changerSection(0);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) suspendreLectureDoc();
+  });
   window.positionAtlasDetail=(axe,fraction) => {
     axeCourant=Number(axe)||1; fractionCourante=fraction||0;
     if (!actif || documentaire) return;
@@ -355,13 +424,14 @@
   };
   function mode(detail,cle,routeDocumentaire=null) {
     actif=detail;
+    if (!detail || documentaire !== routeDocumentaire) suspendreLectureDoc();
     if(documentaire!==routeDocumentaire) {
-      documentaire=routeDocumentaire; parcours=null; section=null;
+      documentaire=routeDocumentaire; parcours=null; section=null; position=null;
       suivi.checked=!documentaire;
     }
     suivi.disabled=Boolean(documentaire);
     suivi.closest("label").hidden=Boolean(documentaire);
-    id("atlas-local-legende-cargo").hidden=Boolean(documentaire);
+    id("atlas-doc-commandes").hidden=!documentaire;
     const statut=id("atlas-local-statut");
     statut.hidden=!documentaire;
     statut.textContent=documentaire ? "Corridor documentaire · "+documentaire+" · sans prévision" : "";
@@ -408,17 +478,20 @@
     if(g) choisirPoint(g.dataset.repere);
   });
   document.addEventListener("lot-modifie",e=>{
-    const prochain=e.detail.scenario.port_transit;
-    position=null; axeCourant=1; fractionCourante=0;
-    if(documentaire && prochain!==port) {
-      port=prochain; mode(true); return;
+    const prochain = e.detail.scenario.port_transit;
+    const departChange = depart !== departSelectionne();
+    depart = departSelectionne();
+    if (documentaire && prochain !== port) {
+      port = prochain; mode(true); return;
     }
-    if(documentaire) return;
-    if(prochain!==port) {
-      port=prochain; parcours=null; section=null;
-      if(actif) preparer();
-    } else if(suivi.checked && actif) changerSection(0);
-    if(actif) window.positionAtlasDetail(1,0);
+    if (documentaire && !departChange) return;
+    position = null; axeCourant = 1; fractionCourante = 0;
+    if (departChange || prochain !== port) {
+      port = prochain; parcours = null; section = null;
+      if (!documentaire) suivi.checked = true;
+      if (actif) preparer();
+    } else if (suivi.checked && actif) changerSection(0);
+    if (actif && !documentaire) window.positionAtlasDetail(1,0);
   });
   new ResizeObserver(()=>{if(actif) dessiner();}).observe(carte);
   if(location.hash==="#details-trajet") {

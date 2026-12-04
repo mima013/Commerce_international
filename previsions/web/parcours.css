@@ -270,9 +270,44 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
 .atlas-liaisons-documentaires span {font-size: .8rem; font-weight: 650; color: #5d4264}
 .atlas-liaisons-documentaires button {border: 1px solid #bcabc0; border-radius: 7px; background: white; padding: .35rem .6rem; color: #53345d; font: 650 .82rem var(--sans)}
 .atlas-liaisons-documentaires button[aria-pressed="true"] {background: #60426a; color: white}
-#atlas-vitesse-label[hidden] {display: none}
-#atlas-vitesse {color: #234737; background: white; border: 1px solid #b7c8b9; border-radius: 5px; padding: .15rem .3rem; font: inherit}
+#atlas-vitesse-label {display: inline-grid; gap: .15rem; color: var(--secondaire); font: 700 .84rem/1.2 var(--sans)}
+#atlas-vitesse {color: #234737; background: white; border: 1px solid #b7c8b9; border-radius: .5rem; min-height: 36px; padding: .25rem .4rem; font: 650 .88rem/1.3 var(--sans)}
 @media (max-width: 710px) {
   .outils-navigation {width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px}
   .outils-navigation a {padding: 6px; min-height: 38px; font-size: .825rem}
 }
+
+.barre {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;gap:.75rem 1rem
+}
+.barre > :first-child {grid-column:1 / -1}
+.configuration-trajet {display:flex;flex-wrap:wrap;align-items:end;gap:.5rem 1rem;min-width:0}
+.configuration-trajet label {display:grid;gap:.25rem;min-width:0;color:#254738;font:700 .87rem/1.3 var(--sans)}
+.configuration-trajet select {
+  width:100%;min-height:40px;max-width:100%;padding:.35rem .6rem;
+  border:1px solid #9cb2a4;border-radius:8px;background:#fff;color:#163e32;
+  font:650 .94rem/1.4 var(--sans)
+}
+.note-depart {
+  margin:0;padding:.55rem clamp(14px,1.8vw,26px);border-bottom:1px solid var(--bord);
+  background:#f3f7ef;color:#375548;font-size:.875rem;line-height:1.45
+}
+@media(max-width:980px) {
+  .barre {grid-template-columns:minmax(0,1fr);align-items:start}
+  .barre .commandes {justify-content:flex-start;flex-wrap:wrap}
+}
+@media(max-width:480px) {
+  .configuration-trajet {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+
+.parcours.en-documentaire :is(#lecture,#suivante,#depart,#modifier,#restaurer-initial,#contexte-expedition,#etapes,#atlas-note-depart,#erreur,.atlas-modes),
+.parcours.en-documentaire ~ :is(#journal,#parametres),
+.atlas.mode-detail .atlas-entete {display:none}
+.fiche-doc {gap:.55rem}
+.fiche-doc h3 {margin:1rem 0 0;font-size:1rem}
+#doc-troncons {margin:0;padding-left:1.4rem}
+#doc-troncons li {margin:.22rem 0;color:var(--secondaire)}
+#doc-troncons button {text-align:left;background:transparent;border:0;border-radius:.3rem;padding:.35rem .45rem;color:var(--vert);font:inherit;line-height:1.35}
+#doc-troncons button[aria-current="step"] {font-weight:700;background:#e0eee1}
+#doc-troncons button:hover {text-decoration:underline}

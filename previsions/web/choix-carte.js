@@ -1,7 +1,11 @@
 // Les deux corridors de prévision sont pilotés par le même champ que le formulaire du lot.
 (() => {
   const portLot = formulaire.elements.port_transit;
-  const boutonsPort = document.querySelectorAll("[data-port-carte]");
+  const selectTrajet = parId("atlas-trajet");
+  const panneauParcours = document.querySelector(".panel.parcours");
+  let reference = null;
+  let listeAffichee = "";
+  window.corridorDocumentaireActif = () => reference;
   const corridors = {
     Durban: {
       pays: "Afrique du Sud",
@@ -16,41 +20,83 @@
   };
   function actualiserCorridor(port) {
     const corridor = corridors[port];
-    for (const bouton of boutonsPort) {
-      bouton.setAttribute("aria-pressed", String(bouton.dataset.portCarte === port));
-    }
     parId("atlas-port").textContent = port;
     parId("atlas-pays-port").textContent = corridor.pays;
-    parId("atlas-villes-terre").textContent = corridor.terre;
+    const origine = departSelectionne();
+    const prefixe = origine === "kolwezi" ? "Depuis Kolwezi, le lot rejoint Lubumbashi via Likasi. " :
+      origine === "likasi" ? "Depuis Likasi, le lot rejoint Lubumbashi. " : "";
+    parId("atlas-villes-terre").textContent = prefixe + corridor.terre;
     parId("atlas-passage-mer").textContent = corridor.mer;
   }
-  for (const bouton of boutonsPort) {
-    bouton.addEventListener("click", () => {
-      if (portLot.value === bouton.dataset.portCarte) return;
-      portLot.value = bouton.dataset.portCarte;
-      portLot.dispatchEvent(new Event("change", {bubbles: true}));
-    });
+  function presenterTrajet() {
+    const documentaire = Boolean(reference);
+    selectTrajet.value = reference || portLot.value;
+    panneauParcours.classList.toggle("en-documentaire", documentaire);
+    parId("fin-titre").hidden = documentaire;
+    parId("port-titre").textContent = selectTrajet.value;
+    parId("fiche-documentaire").hidden = !documentaire;
+    parId("fiche-previsions").hidden = documentaire;
+    if (documentaire) {
+      parId("doc-port").textContent = "Port de " + reference;
+      parId("doc-pays").textContent = reference === "Lobito" ? "Angola · Côte atlantique" : "Mozambique · Océan Indien";
+    }
   }
 
-  const documentation = parId("atlas-documentation");
-  const liaisons = parId("atlas-liaisons-documentaires");
-  const retourLot = parId("atlas-revenir-lot");
-  const boutonsReference = [...liaisons.querySelectorAll("[data-detail-documentaire]")];
-  for (const bouton of boutonsReference) {
-    bouton.addEventListener("click", () => window.ouvrirAtlasDocumentaire(bouton.dataset.detailDocumentaire));
+  function actualiserTronconsDocumentaires() {
+    if (!reference) return;
+    const menu = parId("atlas-local-section");
+    const liste = parId("doc-troncons");
+    const cle = reference + "/" + departSelectionne() + "/" + menu.length;
+    if (cle !== listeAffichee) {
+      listeAffichee = cle;
+      liste.replaceChildren(...Array.from(menu.options, option => {
+        const li = document.createElement("li");
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.dataset.troncon = option.value;
+        bouton.textContent = option.textContent.replace(/^\d+ · /, "");
+        li.append(bouton);
+        return li;
+      }));
+    }
+    for (const bouton of liste.querySelectorAll("button")) {
+      if (bouton.dataset.troncon === menu.value) bouton.setAttribute("aria-current", "step");
+      else bouton.removeAttribute("aria-current");
+    }
   }
-  retourLot.addEventListener("click", () => window.ouvrirAtlasDetail());
-  document.addEventListener("atlas-mode-local", e => {
-    const reference = e.detail.documentaire;
-    parId("atlas-vitesse-label").hidden = Boolean(reference);
-    for (const bouton of boutonsReference) bouton.setAttribute("aria-pressed", String(reference === bouton.dataset.detailDocumentaire));
-    retourLot.hidden = !reference;
+  parId("doc-troncons").addEventListener("click", event => {
+    const bouton = event.target.closest("button[data-troncon]");
+    if (!bouton) return;
+    const menu = parId("atlas-local-section");
+    menu.value = bouton.dataset.troncon;
+    menu.dispatchEvent(new Event("change"));
   });
+  document.addEventListener("atlas-repere", actualiserTronconsDocumentaires);
+  document.addEventListener("atlas-mode-local", e => {
+    reference = e.detail.documentaire;
+    presenterTrajet();
+  });
+  window.revenirAuTrajetPrevu = () => {
+    if (reference) window.ouvrirAtlasDetail();
+  };
+  selectTrajet.addEventListener("change", () => {
+    const prochain = selectTrajet.value;
+    if (Object.hasOwn(corridors, prochain)) {
+      window.revenirAuTrajetPrevu();
+      if (portLot.value !== prochain) {
+        portLot.value = prochain;
+        portLot.dispatchEvent(new Event("change", {bubbles: true}));
+      } else reinitialiser();
+    } else {
+      if (etat === "lecture") mettreEnPause();
+      window.ouvrirAtlasDocumentaire(prochain);
+    }
+  });
+
+  const documentation = parId("atlas-documentation");
   function afficherDocumentation() {
     parId("corridors-documentaires").style.display = documentation.checked ? "inline" : "none";
     parId("atlas-documentation-detail").hidden = !documentation.checked;
-    liaisons.hidden = !documentation.checked;
-    if (!documentation.checked && !retourLot.hidden) window.ouvrirAtlasDetail();
     for (const option of document.querySelectorAll("[data-port-documentaire]")) {
       option.hidden = !documentation.checked;
       option.disabled = !documentation.checked;
@@ -64,25 +110,24 @@
   const cadrage = parId("atlas-cadrage");
   const echelles = [1, 1.5, 2, 3, 4];
   let niveau = 0;
-  const routes = JSON.parse(parId("routes-detail").textContent);
+  const routes = donneesRoutesCarte;
   const espaceSVG = "http://www.w3.org/2000/svg";
   const reperes = document.createElementNS(espaceSVG, "g");
   reperes.setAttribute("class", "villes-corridor");
   reperes.setAttribute("aria-label", "Points de passage du corridor sélectionné");
   carte.insertBefore(reperes, carte.querySelector(".atlas-lieux"));
-  const lieuxExistants = new Set(["lubumbashi", "kasumbalesa", "dar", "durban", "abidjan"]);
+  const lieuxExistants = new Set(["kasumbalesa", "dar", "durban", "abidjan"]);
   const grandesVilles = new Set(["kapiri", "lusaka", "harare", "johannesburg", "mpika", "mbeya", "morogoro"]);
 
   function dessinerReperes(port) {
     const zoom = echelles[niveau];
-    const points = new Set(routes.corridors[port].filter(t => t.mode === "route").flatMap(t => t.points));
+    const points = new Set(tronconsDepuisDepart(routes, port, departSelectionne()).filter(t => t.mode === "route").flatMap(t => t.points));
     reperes.replaceChildren();
     const etiquettes = [];
     for (const id of points) {
-      if (lieuxExistants.has(id) || (niveau === 0 && !grandesVilles.has(id))) continue;
+      if (id === departSelectionne() || lieuxExistants.has(id) || (niveau === 0 && !grandesVilles.has(id))) continue;
       const p = routes.points[id];
-      const x = 199 + 13 * p.lon;
-      const y = 164 - 10 * p.lat;
+      const {x, y} = projectionCarte(p.lon, p.lat);
       const lien = document.createElementNS(espaceSVG, "a");
       lien.setAttribute("href", "#details-trajet");
       lien.setAttribute("aria-label", p.nom + " · voir le tronçon");
@@ -119,6 +164,7 @@
   });
   function mettreAJour(port) {
     actualiserCorridor(port);
+    presenterTrajet();
     dessinerReperes(port);
   }
   document.addEventListener("lot-modifie", e => mettreAJour(e.detail.scenario.port_transit));

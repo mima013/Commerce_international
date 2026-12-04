@@ -68,12 +68,14 @@
   <g class="atlas-lieux">
     <a class="lieu" data-lieu="usine" href="index.html#axe-1" target="_blank" rel="noopener" aria-label="Lubumbashi, départ en RDC. Ouvrir le dossier de l’axe 1 dans un nouvel onglet.">
       <title>Départ du lot à Lubumbashi, RDC</title>
+      <g class="etiquette-depart">
       <path class="trait" d="M556.2 280.6 L538 244 H525"/>
       <rect class="cartouche" x="382" y="211" width="145" height="49" rx="7" fill="#113f34" stroke="#fff" stroke-width="1.7"/>
       <text class="role" fill="#e2f78b" x="393" y="228">DÉPART · RDC</text>
       <text class="ville" fill="#fff" x="393" y="249">Lubumbashi</text>
+      </g>
       <circle class="halo" cx="556.2" cy="280.6" r="12"/>
-      <circle id="point-lubumbashi" cx="__X_LUBUMBASHI__" cy="__Y_LUBUMBASHI__" r="7.3" fill="#ddf26c" stroke="#163f31" stroke-width="2.7"/>
+      <circle id="point-depart" cx="__X_LUBUMBASHI__" cy="__Y_LUBUMBASHI__" r="7.3" fill="#ddf26c" stroke="#163f31" stroke-width="2.7"/>
     </a>
     <a class="lieu" data-lieu="kasumbalesa" href="index.html#axe-3" target="_blank" rel="noopener" aria-label="Kasumbalesa, frontière entre la RDC et la Zambie. Ouvrir l’axe 3 dans un nouvel onglet.">
       <title>Kasumbalesa · Formalités de sortie</title>

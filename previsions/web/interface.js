@@ -105,6 +105,11 @@ function reinitialiser() {
   choisirEtapeCarte(trajet[0]);
   avancerSurCarte(trajet[0], 0);
   const masse = Number.isFinite(s.masse_nette_t) ? valeurLisible(s.masse_nette_t, "t") : "–";
+  const depart = departSelectionne();
+  const villeDepart = donneesRoutesCarte.points[depart].nom;
+  parId("depart-titre").textContent = villeDepart;
+  parId("atlas-ville-depart").textContent = villeDepart;
+  parId("atlas-note-depart").hidden = depart === "lubumbashi";
   parId("port-titre").textContent = s.port_transit;
   parId("lot-resume").textContent = [formulaire.elements.produit.selectedOptions[0].textContent, masse,
     /^\d{4}-\d{2}-\d{2}$/.test(s.date_lot) ? dateLisible(s.date_lot) : ""].filter(Boolean).join(" · ");
@@ -125,8 +130,8 @@ function reinitialiser() {
     b.setAttribute("aria-pressed", String(identique));
   }
   parId("numero-etape").textContent = "Avant le départ";
-  parId("titre-etape").textContent = "Lot prêt à Lubumbashi";
-  parId("lieu-etape").textContent = "Usine de Lubumbashi · RDC";
+  parId("titre-etape").textContent = "Lot prêt à " + villeDepart;
+  parId("lieu-etape").textContent = villeDepart + " · RDC";
   parId("libelle-sortie").textContent = "Masse du lot";
   parId("valeur-sortie").textContent = masse;
   parId("precision-sortie").textContent = "";
@@ -157,12 +162,14 @@ function remplirParametres(s) {
 }
 
 function chargerExemple(nom) {
+  window.revenirAuTrajetPrevu?.();
   contexteLot = {};
   remplirParametres(paquet.exemples[nom]);
   reinitialiser();
 }
 
 function chargerLotCarte(s, choix = {}) {
+  window.revenirAuTrajetPrevu?.();
   const nouveau = {...s, port_transit: choix.port ?? s.port_transit};
   preparerScenario(nouveau);
   const actuel = lireFormulaire();
@@ -266,9 +273,11 @@ function animer(instant) {
     const i = resultats.length - 1;
     const etape = trajet[i];
     if (dernierInstant !== null) {
-      const detailEnMouvement = etape.piste && !parId("atlas-local").hidden && !parId("atlas-vitesse-label").hidden;
-      const vitesse = detailEnMouvement ? Number(parId("atlas-vitesse").value) : 1;
-      temps = Math.min(etape.duree, temps + (instant - dernierInstant) * vitesse);
+      const vitesse = Number(parId("atlas-vitesse").value);
+      // En mouvement réduit, la carte montre déjà l’arrivée du jalon ; laisser le temps de lire sa fiche.
+      const dureeLecture = mouvementReduit.matches ? Math.min(4000, etape.duree) : etape.duree;
+      const delta = Math.min(250, Math.max(0, instant - dernierInstant));
+      temps = Math.min(etape.duree, temps + delta * vitesse * etape.duree / dureeLecture);
     }
     dernierInstant = instant;
     const fraction = temps / etape.duree;
@@ -338,6 +347,7 @@ function afficherEvaluation() {
 for (const bouton of document.querySelectorAll("[data-exemple]")) {
   bouton.addEventListener("click", () => chargerExemple(bouton.dataset.exemple));
 }
+selecteurDepart.addEventListener("change", reinitialiser);
 parId("lecture").addEventListener("click", () => etat === "lecture" ? mettreEnPause() : jouer(true));
 parId("suivante").addEventListener("click", () => jouer(false));
 parId("depart").addEventListener("click", () => {
@@ -365,6 +375,7 @@ mouvementReduit.addEventListener("change", () => {
   rail[i].style.setProperty("--avance", String(fraction));
 });
 function lotEdite() {
+  window.revenirAuTrajetPrevu?.();
   contexteLot = {};
   reinitialiser();
 }

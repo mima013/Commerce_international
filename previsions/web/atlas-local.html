@@ -4,6 +4,11 @@
 </div>
 <section id="atlas-local" class="atlas-local" aria-label="Carnet de route détaillé" hidden>
   <p id="atlas-local-statut" hidden></p>
+  <div id="atlas-doc-commandes" class="atlas-doc-lecture commandes" role="group" aria-label="Lecture du corridor documentaire" hidden>
+    <button id="atlas-doc-lecture" class="principal" type="button">Lire le trajet</button>
+    <button id="atlas-doc-depart" type="button">Revenir au départ</button>
+    <span id="atlas-doc-etat" role="status"></span>
+  </div>
   <div class="atlas-local-barre">
     <label class="atlas-local-select"><span class="atlas-label">Tronçon du trajet</span><select id="atlas-local-section"></select></label>
     <div class="atlas-local-direction" role="group" aria-label="Parcourir les tronçons">
@@ -14,9 +19,6 @@
   <div class="atlas-local-options">
     <span id="atlas-local-route"></span>
     <label><input type="checkbox" id="atlas-local-suivre" checked> Suivre le conteneur</label>
-    <label id="atlas-vitesse-label">Vitesse du déplacement
-      <select id="atlas-vitesse"><option value=".25">¼ ×</option><option value=".5" selected>½ ×</option><option value="1">1 ×</option><option value="2">2 ×</option></select>
-    </label>
   </div>
   <div class="atlas-local-plan">
     <svg id="atlas-local-carte" role="img" aria-labelledby="atlas-local-titre-svg atlas-local-desc-svg" xmlns="http://www.w3.org/2000/svg">

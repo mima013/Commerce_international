@@ -10,7 +10,10 @@
 
   function afficher(id, defiler) {
     const vue = vues.includes(id) ? id : (destination[id] || "trajet");
-    if (active === "trajet" && vue !== active && etat === "lecture") mettreEnPause();
+    if (active === "trajet" && vue !== active) {
+      if (etat === "lecture") mettreEnPause();
+      window.suspendreLectureDocumentaire?.();
+    }
     for (const cle of vues) {
       const volet = parId(cle);
       volet.hidden = cle !== vue;
@@ -27,7 +30,7 @@
     editeur.hidden = !edition;
     formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
     if (id === "parametres" || id === "journal") parId(id).open = true;
-    if (id === "details-trajet") window.ouvrirAtlasDetail();
+    if (id === "details-trajet" && !window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
     for (const lien of liens) {
       if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
       else lien.removeAttribute("aria-current");

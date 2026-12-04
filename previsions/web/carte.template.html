@@ -57,43 +57,54 @@
   </nav>
   <div id="parametres-outil" hidden></div>
   <div id="trajet">
-  <section class="panel parcours" aria-label="Parcours prédictif du conteneur">
+  <section class="panel parcours" aria-label="Parcours du conteneur">
     <div class="barre" id="details-trajet">
-      <div><h2>Lubumbashi <span>→</span> <b id="port-titre"></b> <span>→</span> Abidjan</h2>
+      <div><h2><b id="depart-titre">Lubumbashi</b> <span>→</span> <b id="port-titre"></b> <b id="fin-titre"><span>→</span> Abidjan</b></h2>
         <p><span id="lot-resume"></span> <button type="button" class="lien" id="modifier">Modifier le lot</button></p>
         <p class="contexte-expedition" id="contexte-expedition" hidden></p>
         <button type="button" class="lien" id="restaurer-initial" hidden>Revenir à la prévision initiale</button>
       </div>
+      <div class="configuration-trajet">
+        <label for="atlas-depart">Point de départ<select id="atlas-depart">
+          <option value="lubumbashi">Lubumbashi</option><option value="likasi">Likasi</option><option value="kolwezi">Kolwezi</option>
+        </select></label>
+        <label for="atlas-trajet">Trajet<select id="atlas-trajet">
+          <optgroup label="Vers Abidjan · 7 modèles">
+            <option value="Durban">Via Durban → Abidjan</option>
+            <option value="Dar es Salaam">Via Dar es Salaam → Abidjan</option>
+          </optgroup>
+          <optgroup label="Jusqu’au port · parcours documentaire">
+            <option value="Lobito">Vers Lobito · Angola</option>
+            <option value="Beira">Vers Beira · Mozambique</option>
+          </optgroup>
+        </select></label>
+      </div>
       <div class="commandes" role="group" aria-label="Lecture du parcours">
+        <label id="atlas-vitesse-label">Vitesse de lecture
+          <select id="atlas-vitesse">
+            <option value=".25">Très lente · ¼ ×</option>
+            <option value=".5">Lente · ½ ×</option>
+            <option value="1" selected>Normale · 1 ×</option>
+            <option value="2">Rapide · 2 ×</option>
+          </select>
+        </label>
         <button class="principal" id="lecture" type="button"><span aria-hidden="true" id="icone-lecture">▶</span><span id="texte-lecture">Lancer le parcours</span></button>
         <button id="suivante" type="button">Étape suivante</button>
         <button id="depart" type="button" aria-label="Revenir au départ" title="Revenir au départ"><span aria-hidden="true">↺</span></button>
       </div>
     </div>
+    <p id="atlas-note-depart" class="note-depart" hidden>Le départ modifie le tracé en RDC. Les sept modèles utilisent le port et les paramètres du lot. Le temps d’approche propre à cette ville n’entre pas dans leurs prévisions.</p>
     <p class="alerte" id="erreur" role="alert"></p>
     <div class="scene">
       <figure class="atlas" aria-label="Carte des corridors de Lubumbashi à Abidjan">
         <div class="atlas-entete">
-          <div class="atlas-choix" role="group" aria-labelledby="atlas-choix-titre">
-            <span class="atlas-label" id="atlas-choix-titre">Corridor du lot</span>
-            <div class="atlas-corridors">
-              <button type="button" data-port-carte="Durban" aria-pressed="true"><i class="atlas-trait sud" aria-hidden="true"></i>Sud · Durban</button>
-              <button type="button" data-port-carte="Dar es Salaam" aria-pressed="false"><i class="atlas-trait est" aria-hidden="true"></i>Est · Dar es Salaam</button>
-            </div>
-          </div>
-          <label class="atlas-autres"><input type="checkbox" id="atlas-documentation" aria-controls="corridors-documentaires atlas-documentation-detail atlas-liaisons-documentaires"><span>Afficher Lobito et Beira<small>Corridors sans prévision</small></span></label>
-        </div>
-        <div id="atlas-liaisons-documentaires" class="atlas-liaisons-documentaires" role="group" aria-label="Explorer les corridors documentaires" hidden>
-          <span>Parcours sans prévision</span>
-          <button type="button" data-detail-documentaire="Lobito" aria-pressed="false">Vers Lobito</button>
-          <button type="button" data-detail-documentaire="Beira" aria-pressed="false">Vers Beira</button>
-          <button type="button" id="atlas-revenir-lot" hidden>Revenir au trajet du lot</button>
+          <label class="atlas-autres"><input type="checkbox" id="atlas-documentation" aria-controls="corridors-documentaires atlas-documentation-detail"><span>Afficher les tracés de Lobito et Beira sur la vue d’ensemble</span></label>
         </div>
         <!--ATLAS-LOCAL-->
         <div class="atlas-commandes">
           <label><span class="sr">Cadrer la carte sur un lieu</span><select id="atlas-cadrage">
             <option value="" disabled selected>Cadrer sur…</option><option value="ensemble">Vue d’ensemble</option>
-            <option value="point-lubumbashi">Départ · Lubumbashi</option><option value="point-kasumbalesa">Frontière · Kasumbalesa</option>
+            <option value="point-depart">Départ · Lubumbashi</option><option value="point-kasumbalesa">Frontière · Kasumbalesa</option>
             <option value="point-durban">Port · Durban</option><option value="point-dar">Port · Dar es Salaam</option><option value="point-abidjan">Arrivée · Abidjan</option>
             <option value="point-lobito" data-port-documentaire hidden disabled>Port · Lobito</option><option value="point-beira" data-port-documentaire hidden disabled>Port · Beira</option>
           </select></label>
@@ -107,7 +118,7 @@
         <span class="sr" id="atlas-aide">Après un zoom, utilise les flèches du clavier ou fais glisser la carte sur écran tactile pour explorer les pays.</span>
         <figcaption>
           <div class="atlas-itineraire">
-            <div><span class="atlas-label">Départ</span><strong>Lubumbashi</strong><small>RDC</small></div>
+            <div><span class="atlas-label">Départ</span><strong id="atlas-ville-depart">Lubumbashi</strong><small>RDC</small></div>
             <div><span class="atlas-label">Embarquement</span><strong id="atlas-port">Durban</strong><small id="atlas-pays-port">Afrique du Sud</small></div>
             <div><span class="atlas-label">Arrivée maritime</span><strong>Abidjan</strong><small>Côte d’Ivoire</small></div>
           </div>
@@ -122,7 +133,7 @@
           <p class="atlas-source">S · Sud via Durban. E · Est via Dar es Salaam. Routes calculées avec OSRM. Parcours maritimes indicatifs. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a> · <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener">Frontières · Natural Earth</a></p>
         </figcaption>
       </figure>
-      <aside class="fiche" aria-labelledby="titre-etape">
+      <aside class="fiche" id="fiche-previsions" aria-labelledby="titre-etape">
         <div class="rubrique"><span id="numero-etape">Avant le départ</span><span id="etat-lecture">Prêt</span></div>
         <h2 id="titre-etape">Lot prêt à Lubumbashi</h2><p class="localite" id="lieu-etape"></p>
         <div class="mesure"><span id="libelle-sortie">Masse du lot</span><strong id="valeur-sortie">–</strong><span id="precision-sortie"></span></div>
@@ -130,6 +141,13 @@
         <p class="detail" id="description-etape"></p>
         <div class="transmission" id="transmission"></div>
         <a class="dossier" id="lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier</a>
+      </aside>
+      <aside class="fiche fiche-doc" id="fiche-documentaire" aria-labelledby="doc-port" hidden>
+        <p class="rubrique">Corridor documentaire</p>
+        <h2 id="doc-port"></h2>
+        <p class="localite" id="doc-pays"></p>
+        <p class="detail">Ce parcours suit les points de passage jusqu’au port. Les 48 expéditions du jeu d’entraînement passent par Durban ou Dar es Salaam.</p>
+        <h3>Tronçons du trajet</h3><ol id="doc-troncons"></ol>
       </aside>
     </div>
     <ol id="etapes" class="etapes" aria-label="Progression des sept modèles"></ol>
@@ -170,10 +188,10 @@
 <script>
 /*MOTEUR*/
 </script>
+<script type="application/json" id="routes-detail"><!--ROUTES_DETAIL--></script>
 <script>
 /*INTERFACE*/
 </script>
-<script type="application/json" id="routes-detail"><!--ROUTES_DETAIL--></script>
 <script type="application/json" id="fond-detail"><!--FOND_DETAIL--></script>
 <script>
 /*OUTILS*/
