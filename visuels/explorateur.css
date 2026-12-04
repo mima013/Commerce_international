@@ -1,0 +1,226 @@
+/* Accueil et navigation des axes */
+.ci-accueil {
+  background: #fbfcf8;
+  font-family: var(--ci-sans, "DM Sans", Arial, sans-serif);
+}
+.ci-accueil .shell {
+  width: min(1230px, calc(100% - clamp(40px, 12vw, 172px)));
+}
+.ci-accueil :is(h1,h2,h3,.step b,.rail-item b,.route-head strong,.stat b) {
+  font-family: var(--ci-title, Manrope, Arial, sans-serif);
+}
+.ci-accueil h2 em,
+.accueil-hero h1 em {
+  color: var(--ci-green, #0d5c4f);
+  font: italic 400 1em/.98 var(--ci-serif, Georgia, serif);
+  letter-spacing: -.055em;
+}
+.accueil-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(45px, 7vh, 80px);
+  min-height: clamp(690px, 90svh, 890px);
+  padding: clamp(136px, 17vh, 190px) 0 31px;
+  color: #fff;
+  background: #102b27;
+  overflow: hidden;
+}
+.accueil-hero__photo, .accueil-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.accueil-hero__photo { z-index: -2; object-fit: cover; object-position: 67% 55%; }
+.accueil-hero::before {
+  content: "";
+  background:
+    linear-gradient(0deg, #061d19db 0%, transparent 36%, transparent 82%, #061d195c 100%),
+    linear-gradient(90deg, #061d19f2 0%, #09241fd6 29%, #09241f93 50%, #09241f27 76%, #09241f19 100%);
+}
+.accueil-hero__contenu { margin-top: auto; }
+.accueil-legende, .ci-accueil .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.accueil-legende { margin: 0; color: #e1ebe3; }
+.accueil-legende::before, .ci-accueil .tag::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  background: var(--ci-lime, #d8f06a);
+}
+.accueil-hero h1 {
+  margin: 23px 0 21px;
+  font-size: clamp(64px, 7.5vw, 114px);
+  font-weight: 800;
+  line-height: .94;
+  letter-spacing: -.067em;
+}
+.accueil-hero h1 em, .itineraire-legende h2 em { color: var(--ci-lime, #d8f06a); }
+.accueil-hero__intro {
+  max-width: 55ch;
+  color: #e2ece6;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.ci-accueil .hero-actions { gap: 12px; margin-top: 27px; }
+.ci-accueil .btn {
+  min-height: 47px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  justify-content: center;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.ci-accueil .btn-solid { background: var(--ci-lime, #d8f06a); color: #102b27; box-shadow: none; }
+.ci-accueil .btn-solid:hover { background: #e6fa83; }
+.accueil-hero .btn-line { color: #fff; background: #ffffff0c; border-color: #ffffff8a; }
+.accueil-hero .btn-line:hover { color: #102b27; background: #fff; border-color: #fff; }
+.ci-accueil .accueil-chiffres {
+  display: flex;
+  gap: 0;
+  margin-block: 0;
+  padding-top: 19px;
+  border-top: 1px solid #ffffff52;
+}
+.accueil-chiffres > div { display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; padding-inline: clamp(20px, 2.7vw, 44px); border-left: 1px solid #ffffff42; }
+.accueil-chiffres > div:first-child { padding-left: 0; border: 0; }
+.accueil-chiffres dt { margin-top: 4px; color: #d6e5dd; font-size: 10px; font-weight: 600; line-height: 1.45; letter-spacing: .105em; text-transform: uppercase; }
+.accueil-chiffres dd { margin: 0; font: 750 clamp(25px, 2.4vw, 34px)/1 var(--ci-title, Manrope, sans-serif); letter-spacing: -.055em; }
+.axes-entete {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: #fafbf5f5;
+  border-bottom: 1px solid var(--ci-line, #d9dfda);
+}
+.rail-nav { padding-block: 5px; gap: 3px; }
+.rail-item { border-radius: 999px; padding: 7px 12px; }
+.rail-item[aria-current="true"] { background: var(--ci-green, #0d5c4f); color: white; box-shadow: none; }
+.rail-item[aria-current="true"] span { color: var(--ci-lime, #d8f06a); }
+.rail-track { height: 2px; background: transparent; }
+.rail-track i { background: var(--ci-green, #0d5c4f); }
+.ci-accueil section { scroll-margin-top: 49px; }
+
+/* Contenu pédagogique */
+.ci-accueil .section { padding: clamp(64px, 7vw, 112px) 0; }
+.ci-accueil .section-head { max-width: 910px; }
+.ci-accueil .tag {
+  margin-bottom: 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ci-green, #0d5c4f);
+}
+.ci-accueil .tag::before { background: #719448; }
+.ci-accueil .section h2 {
+  font-size: clamp(38px, 4.5vw, 68px);
+  font-weight: 750;
+  line-height: .99;
+  letter-spacing: -.06em;
+}
+.ci-accueil .lead { margin-top: 18px; font-size: clamp(16px, 1.17vw, 18px); line-height: 1.64; }
+.ci-accueil .stepper, .ci-accueil .tabs { background: #edf2e9; box-shadow: none; }
+.ci-accueil .stepper { padding: 5px; border-color: #dce4d9; border-radius: 17px; }
+.ci-accueil .step { border-radius: 12px; color: #425c52; }
+.ci-accueil .step[aria-selected="true"] { background: var(--ci-green, #0d5c4f); color: #fff; box-shadow: none; }
+.ci-accueil .step[aria-selected="true"] span { color: var(--ci-lime, #d8f06a); }
+.ci-accueil .step b, .ci-accueil .tab, .ci-accueil .pnav { font-size: 13px; }
+.ci-accueil .step b { font-weight: 650; }
+.ci-accueil .panel { border-color: #d4ded6; box-shadow: 0 13px 55px -41px #113d32a3; }
+.ci-accueil .panel::before { background: linear-gradient(90deg, var(--accent) 0%, #d8f06a99 60%, transparent 90%); height: 3px; }
+.ci-accueil .panel-inner { padding: clamp(19px, 3.2vw, 43px); }
+.ci-accueil .panel h3 { font-weight: 750; }
+.ci-accueil .panel .axis-lead { font-size: 15px; }
+.ci-accueil .panel-num { font-style: italic; }
+.ci-accueil .timeline li b, .ci-accueil .flow p, .ci-accueil .docs li, .ci-accueil .data-list b { font-size: 14px; }
+.ci-accueil .timeline li p { font-size: 14px; }
+.ci-accueil .note { background: #edf4e9; border-color: #cee0d3; border-left-color: var(--ci-green, #0d5c4f); }
+.ci-accueil .note strong, .ci-accueil .kpi span { color: var(--ci-green, #0d5c4f); }
+.ci-accueil .pnav { border-radius: 999px; }
+.ci-accueil .itineraire { padding-top: 0; }
+.itineraire-grille { display: grid; grid-template-columns: 1.18fr .82fr; gap: 18px; align-items: stretch; }
+.itineraire-image, .terrain-photo { margin: 0; border-radius: 22px; overflow: hidden; position: relative; }
+.itineraire-image { display: grid; align-items: end; isolation: isolate; min-height: 345px; background: #102b27; color: white; }
+.itineraire-image img, .itineraire-image::after { position: absolute; inset: 0; height: 100%; width: 100%; }
+.itineraire-image img { z-index: -2; object-fit: cover; object-position: center; }
+.itineraire-image::after { content: ""; background: linear-gradient(0deg, #071d19f2, #071d1955 65%, transparent); z-index: -1; }
+.itineraire-legende { padding: clamp(22px, 3.3vw, 52px); }
+.itineraire-legende h2 { margin: 15px 0 13px; }
+.itineraire-legende p { max-width: 36ch; color: #e4eee9; }
+.ci-accueil .itineraire-legende h2 em { color: var(--ci-lime, #d8f06a); }
+.ci-accueil .route-card { border-color: #dce2dd; background: #eff3e9; padding: clamp(20px, 2.2vw, 31px); box-shadow: none; }
+.ci-accueil .route-head { display: grid; gap: 5px; }
+.ci-accueil .route-head strong { font-size: clamp(21px, 2.3vw, 30px); font-weight: 750; letter-spacing: -.045em; }
+.ci-accueil .route li b { font-size: 14px; }
+.ci-accueil .route li em { font-size: 12px; }
+.ci-accueil .route-foot { line-height: 1.6; }
+.ci-accueil #terrain { background: #f1f1e9; }
+.terrain-intro { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(25px, 5vw, 80px); align-items: center; }
+.terrain-photo { height: 100%; min-height: 250px; max-height: 360px; background: #dfdaca; }
+.terrain-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+.ci-accueil .obs, .ci-accueil .kpi { border-radius: 16px; box-shadow: none; }
+.ci-accueil .obs .k { color: var(--ci-green, #0d5c4f); background: #e7f1e5; padding: 4px 8px; border-radius: 999px; }
+.ci-accueil .obs b { font-size: 15px; }
+.ci-accueil .obs p, .ci-accueil .kpi p, .ci-accueil .note p { font-size: 13px; }
+.ci-accueil .stat { border: 0; border-radius: 16px; background: var(--ci-ink, #102b27); padding: 20px; }
+.ci-accueil .stat::after { display: none; }
+.ci-accueil .stat b { color: var(--ci-lime, #d8f06a); font-weight: 700; }
+.ci-accueil .stat span { color: #d7e5dd; font-size: 12px; }
+.ci-accueil thead th { background: #e8eee5; color: #39544c; }
+.ci-accueil td:first-child .n { color: var(--ci-green, #0d5c4f); }
+.ci-accueil table { font-size: 14px; }
+.ci-accueil .subhead { margin-block: 34px 9px; color: var(--ci-green, #0d5c4f); font-size: 11px; }
+.ci-accueil footer { padding: 44px 0 27px; margin: 0; color: #edf4ef; background: var(--ci-ink, #102b27); }
+.pied-liens { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-bottom: 25px; }
+.pied-liens a { color: #fff; font-size: 14px; font-weight: 650; }
+.pied-liens a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ci-accueil .foot-grid h5 { color: var(--ci-lime, #d8f06a); }
+.ci-accueil .foot-grid p, .ci-accueil .foot-bottom { color: #c0d2c8; }
+.ci-accueil .foot-bottom { border-color: #ffffff32; }
+@media (max-width: 820px) {
+  .ci-accueil .shell { width: calc(100% - 36px); }
+  .accueil-hero { min-height: clamp(650px, 85svh, 790px); }
+  .accueil-hero__photo { object-position: 68% center; }
+  .itineraire-grille, .terrain-intro { grid-template-columns: 1fr; }
+  .terrain-photo { height: clamp(190px, 40vw, 300px); min-height: 0; }
+  .ci-accueil .rail-item { padding-inline: 9px; }
+}
+@media (max-width: 560px) {
+  .ci-accueil .shell { width: calc(100% - 32px); }
+  .accueil-hero { min-height: clamp(605px, 85svh, 710px); gap: 35px; padding: 124px 0 24px; }
+  .accueil-hero__photo { object-position: 63% center; }
+  .accueil-hero::before { background: linear-gradient(0deg, #061d19df 0%, #061d1960 65%, #061d1933), linear-gradient(90deg, #081f1bcb, #081f1b6b 64%, #081f1b3b); }
+  .accueil-hero h1 { font-size: clamp(45px, 11vw, 65px); margin: 17px 0; }
+  .accueil-hero__intro { font-size: 16px; }
+  .accueil-legende, .ci-accueil .tag { font-size: 10px; gap: 8px; letter-spacing: .11em; }
+  .accueil-legende::before, .ci-accueil .tag::before { width: 24px; }
+  .ci-accueil .hero-actions { gap: 8px; margin-top: 21px; }
+  .ci-accueil .btn { padding: 9px 14px; min-height: 44px; font-size: 13px; gap: 7px; }
+  .ci-accueil .accueil-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 15px; }
+  .accueil-chiffres > div { padding-inline: 11px; }
+  .accueil-chiffres > div:last-child { padding-right: 0; }
+  .accueil-chiffres dt { font-size: 9px; letter-spacing: .04em; }
+  .axes-entete .rail-nav { width: calc(100% - 16px); }
+  .ci-accueil .section { padding-block: 53px; }
+  .ci-accueil .itineraire { padding-top: 0; }
+  .ci-accueil .step { min-width: 46px; padding-inline: 5px; }
+  .ci-accueil .stepper { gap: 0; }
+  .ci-accueil .tab { font-size: 12px; }
+  .itineraire-image { min-height: 260px; }
+}

@@ -1,0 +1,144 @@
+/* Palette, typographie et navigation adaptées du template SEVE. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("./dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("./manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ci-ink: #102b27;
+  --ci-green: #0d5c4f;
+  --ci-mint: #cce8dc;
+  --ci-lime: #d8f06a;
+  --ci-cream: #f4f1e8;
+  --ci-paper: #fbfcf8;
+  --ci-muted: #546861;
+  --ci-line: #d9dfda;
+  --ci-sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --ci-title: "Manrope", "DM Sans", "Segoe UI", Arial, sans-serif;
+  --ci-serif: Georgia, "Times New Roman", serif;
+}
+.ci-site {
+  margin: 0;
+  font-family: var(--ci-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ci-site .ci-nav {
+  position: absolute;
+  z-index: 65;
+  inset: 20px 0 auto;
+  width: min(1440px, calc(100% - clamp(40px, 6vw, 104px)));
+  min-height: 66px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 8px 12px 8px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #ffffff38;
+  border-radius: 999px;
+  color: white;
+  background: #0a211df0;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-family: var(--ci-sans);
+  line-height: 1.2;
+  text-align: left;
+}
+.ci-nav a {color: inherit; text-decoration: none}
+.ci-nav :focus-visible {outline: 3px solid var(--ci-lime); outline-offset: 4px}
+.ci-nav .ci-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  white-space: nowrap;
+}
+.ci-nav__mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ci-lime);
+  color: var(--ci-ink);
+  font: italic 700 29px/1 var(--ci-serif);
+}
+.ci-nav__name {font: 800 19px/1.12 var(--ci-title); letter-spacing: -.045em}
+.ci-nav__name small {
+  display: block;
+  margin-top: 4px;
+  color: #c5d7d1;
+  font: 650 9px/1.2 var(--ci-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ci-nav__wide {display: flex; align-items: center; gap: 6px}
+.ci-nav__wide > a, .ci-nav__menu summary, .ci-nav__menu nav a {
+  padding: 11px 17px;
+  border-radius: 999px;
+  font: 650 14px/1.3 var(--ci-sans);
+}
+.ci-nav__wide > a[aria-current="page"], .ci-nav__wide > a:hover {color: var(--ci-lime)}
+.ci-nav .ci-nav__cta {
+  margin-left: 6px;
+  padding-inline: 20px;
+  color: var(--ci-ink);
+  background: var(--ci-lime);
+}
+.ci-nav .ci-nav__cta:hover, .ci-nav .ci-nav__cta[aria-current="page"] {color: var(--ci-ink); background: #e5f78e}
+.ci-nav .ci-nav__cta[aria-current="page"] {box-shadow: inset 0 0 0 2px #778b3b}
+.ci-nav__menu {display: none}
+.ci-nav__menu summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  cursor: pointer;
+  border: 1px solid #ffffff45;
+  list-style: none;
+}
+.ci-nav__menu summary::marker {content: ""}
+.ci-nav__menu summary::-webkit-details-marker {display: none}
+.ci-nav__bars {
+  width: 15px;
+  height: 8px;
+  border-block: 1.5px solid currentColor;
+}
+.ci-nav__menu[open] summary {background: #1a423a; color: var(--ci-lime)}
+.ci-nav__menu nav {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  display: grid;
+  min-width: min(220px, 100%);
+  padding: 7px;
+  border: 1px solid #ffffff3b;
+  border-radius: 19px;
+  background: #102f29;
+  box-shadow: 0 10px 36px #061d1950;
+}
+.ci-nav__menu nav a {border-radius: 13px; color: white}
+.ci-nav__menu nav a:hover, .ci-nav__menu nav a[aria-current="page"] {color: var(--ci-lime); background: #1a423a}
+@media (max-width: 700px) {
+  .ci-site .ci-nav {top: 12px; width: calc(100% - 24px); min-height: 56px; padding: 6px 9px; gap: 8px}
+  .ci-nav__mark {width: 35px; height: 35px; font-size: 26px}
+  .ci-nav__name {font-size: 17px}
+  .ci-nav__name small {font-size: 8px}
+  .ci-nav__wide {display: none}
+  .ci-nav__menu {display: block}
+  .ci-nav__menu summary {padding: 8px 12px}
+}
+@media print {
+  .ci-site .ci-nav {display: none}
+}

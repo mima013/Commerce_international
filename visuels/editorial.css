@@ -1,0 +1,188 @@
+/* Page intérieure, dossier du commerce international */
+.ci-editorial .ed-hero {
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(590px, 46vw, 770px);
+  padding: clamp(136px, 12vw, 182px) 0 clamp(44px, 5vw, 78px);
+  background: #08281f;
+  color: #fff;
+}
+.ed-hero__image {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.ed-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #08281f 0%, #08281f 33%, #09291ff0 42%, #0a281fac 52%, #0a251f2e 67%, transparent 82%);
+}
+.ed-hero__copy {max-width: min(63%, 730px)}
+.ed-hero .eyebrow, .ed-sommaire__titre {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  font: 700 .69rem/1.5 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.ed-hero .eyebrow {color: #d8e9de}
+.ed-hero .eyebrow::before {content: ""; flex: 0 0 31px; height: 2px; background: var(--ci-lime)}
+.ed-hero h1 {
+  margin: 21px 0;
+  font: 800 clamp(3.05rem, 5.45vw, 6.15rem)/.99 var(--ci-title);
+  letter-spacing: -.064em;
+}
+.ed-hero h1 em {
+  color: var(--ci-lime);
+  font: italic 400 1.04em/.98 var(--ci-serif);
+  letter-spacing: -.065em;
+}
+.ed-hero .hero-lead {font-size: clamp(1rem, 1.23vw, 1.22rem); max-width: 54ch; line-height: 1.58; color: #e0ebe4}
+.ed-hero .hero-lead strong {color: #fff}
+.hero-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 30px}
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 21px;
+  border: 1px solid #d6e4d79c;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 700;
+}
+.hero-actions .btn-primary {color: var(--ci-ink); background: var(--ci-lime); border-color: var(--ci-lime)}
+.hero-actions .btn-primary:hover {background: #e7fa90}
+.hero-actions .btn-ghost:hover {background: #ffffff15}
+
+.topbar {position: sticky; top: 0; z-index: 15; background: #fbfcf8f5; border-bottom: 1px solid var(--line); backdrop-filter: blur(14px)}
+.ed-sommaire {display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 57px}
+.ed-sommaire__titre {color: var(--ci-green)}
+.jump {display: flex; align-items: center; flex-wrap: nowrap; gap: 5px}
+.jump a {display: grid; place-items: center; flex: none; min-height: 33px; min-width: 34px; padding: 2px 8px; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; border-radius: 99px}
+.jump a.synth {padding-inline: 13px}
+.jump a:hover {background: #e4edda}
+.jump a.active {color: #fff; background: var(--ci-green)}
+.progress {height: 2px; overflow: hidden}
+.progress span {display: block; width: 100%; height: 100%; background: var(--ci-green); transform: scaleX(0); transform-origin: left}
+.ci-editorial :where(a, summary):focus-visible {outline: 2px solid #287950; outline-offset: 3px}
+.ed-hero a:focus-visible, .ci-editorial footer a:focus-visible {outline-color: var(--ci-lime)}
+.ci-editorial :is(section, article)[id] {scroll-margin-top: 75px}
+
+.chain-block {padding-block: clamp(30px, 4vw, 68px) 0}
+.chain {display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 9px}
+.chev {min-height: 114px; padding: 13px; background: #fff; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 9px}
+.chev:hover {background: #e9f3e7; border-color: var(--line-strong)}
+.chev .n {display: grid; place-items: center; align-self: flex-start; width: 25px; height: 25px; border-radius: 50%; background: #e1f0d7; color: var(--ci-green); font-size: .76rem; font-weight: 750}
+.chev .t {font: 700 .82rem/1.33 var(--ci-title)}
+.ribbons {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 15px}
+.ribbon {background: #eff4ef; border-left: 3px solid #659a85; padding: 12px 15px}
+.ribbon.phys {background: #eef3f2; border-color: #55858e}
+.ribbon.fin {background: #f6f0e4; border-color: #a2764d}
+.ribbon b {display: block; font-size: .76rem; color: var(--text)}
+.ribbon span {color: var(--soft); font-size: .82rem}
+
+.ci-editorial main {min-width: 0}
+.section {padding-top: clamp(62px, 7.5vw, 112px)}
+.section-head {max-width: 81ch}
+.axis {padding-block: clamp(45px, 5.5vw, 88px) 0}
+.axis-head {grid-template-columns: 82px minmax(0,1fr); gap: 24px; border-top: 2px solid #c4d7cb; padding-top: 33px}
+.axis-body {grid-template-columns: 82px minmax(0,1fr); gap: 24px}
+.axis-num {font-style: italic; color: var(--ci-green); opacity: 1}
+.axis .lead, .section-head .lead {font-size: clamp(1.03rem, 1.23vw, 1.17rem)}
+.kicker, .block h4, .subhead, .fiche-head, .axis-tag, .flow h3 {font-size: .7rem}
+.axis-tag, .kicker {font-weight: 700}
+ul.docs li, ul.watch li, ul.data-list li, .flow p, .steps p {font-size: .93rem}
+.steps b {font-size: 1rem}
+.flow, .table-wrap, .fiche, .kpi, .obs-step {border-radius: 14px}
+.table-wrap {background: #fff}
+th {padding-block: 14px; font-size: .66rem; color: #38564c}
+td, table.corridors {font-size: .9rem}
+.stat b {font-family: var(--ci-title); font-weight: 750; letter-spacing: -.04em}
+.note {border-radius: 0 10px 10px 0; font-size: .9rem}
+.chips {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 19px}
+.chip {font-size: .77rem; color: var(--ci-ink); padding: 5px 11px; border: 1px solid var(--line); border-radius: 99px; background: #eef3e9}
+.chip i {display: none}
+.cadre-grille {grid-template-areas: "prose fiche" "route fiche"; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 22px clamp(20px,3.5vw,60px)}
+.cadre-grille .prose {grid-area: prose}
+.cadre-grille .fiche {grid-area: fiche}
+.fiche-head {background: #e8f1e9; font-weight: 700; color: #355447}
+.fiche dd {font-size: .91rem}
+.fiche dt {font-size: .67rem}
+.route-card {grid-area: route; padding: 19px 22px; background: #fff; border: 1px solid var(--line); border-radius: 14px}
+.route-head {display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line)}
+.route-head .kicker {margin: 0}
+.route-head strong {font: 750 1.14rem var(--ci-title)}
+.route {padding-top: 6px}
+.route li {position: relative; padding: 9px 44px 9px 18px; line-height: 1.32}
+.route li::before {content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; top: 15px; left: 0; background: #5d8d73}
+.route li:not(:last-child)::after {content: ""; position: absolute; top: 23px; left: 3px; bottom: -10px; border-left: 1px solid #aac2b4}
+.route li.mer::before {background: #457b87}
+.route b, .route em {display: block}
+.route b {font-size: .91rem}
+.route em, .route-note {font: .8rem/1.45 var(--sans); color: var(--muted)}
+.route .mode {position: absolute; right: 0; top: 8px; padding: 2px 6px; background: #eff4ed; border-radius: 5px; font-size: .64rem}
+.route-note {border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px}
+#terrain {margin-top: clamp(50px,6vw,94px); padding-block: clamp(48px,6vw,92px); background: #eaf1e9}
+#synthese {padding-bottom: clamp(48px,6vw,92px)}
+section .table-wrap th {font-weight: 700}
+.ci-editorial footer {margin: 0; border: 0; background: var(--ci-ink); color: #fff}
+.foot-grid h5 {color: #deeea2; font-size: .71rem}
+.foot-grid p, .foot-bottom {color: #d3e1da}
+.foot-grid p {font-size: .84rem}
+.foot-bottom {border-color: #ffffff31}
+.foot-link {color: var(--ci-lime); text-underline-offset: .2em}
+.foot-link:hover {text-decoration: underline}
+
+@media (max-width: 1000px) {
+  .ed-hero__copy {max-width: 67%}
+  .chain {grid-template-columns: repeat(4,minmax(0,1fr))}
+  .chev {min-height: 84px}
+}
+@media (max-width: 900px) {
+  .cadre-grille {grid-template-columns: minmax(0,1fr); grid-template-areas: "prose" "fiche" "route"}
+}
+@media (max-width: 760px) {
+  .ci-editorial .ed-hero {min-height: 635px; padding: 132px 0 40px}
+  .ed-hero__copy {max-width: 88%}
+  .ed-hero__image {width: 90%; object-position: 57% center}
+  .ed-hero::before {background: linear-gradient(90deg, #08281ff5 4%, #08281fd9 41%, #08281f6b 76%, #08281f38), linear-gradient(0deg,#08281ffc 0%,#08281fd9 30%,#09291f3d 76%)}
+  .ed-hero h1 {font-size: clamp(3.1rem,8.4vw,4.2rem)}
+  .jump {gap: 2px}
+  .axis-head, .axis-body {grid-template-columns: minmax(0,1fr); gap: 15px}
+  .ribbons {grid-template-columns: 1fr; gap: 6px}
+  .ribbon b {display: inline; margin-right: 8px}
+}
+@media (max-width: 540px) {
+  .ci-editorial .ed-hero {min-height: 625px; padding-top: 135px}
+  .ed-hero__copy {max-width: none}
+  .ed-hero__image {width: 100%; height: 70%; object-position: 58% 45%}
+  .ed-hero::before {background: linear-gradient(0deg,#08281f 0%,#08281f 30%,#08281fd9 55%,#08281f88 76%,#08281f25 100%)}
+  .ed-hero .eyebrow {font-size: .64rem; letter-spacing: .1em}
+  .ed-hero .eyebrow::before {flex-basis: 17px}
+  .ed-hero h1 {font-size: clamp(2.7rem,11.5vw,3.45rem); margin: 17px 0}
+  .hero-actions {margin-top: 21px}
+  .hero-actions a {padding: 10px 14px; font-size: .82rem}
+  .ed-sommaire {min-height: 48px; justify-content: center}
+  .ed-sommaire__titre {display: none}
+  .jump {width: 100%; justify-content: space-between; gap: 0}
+  .jump a {min-width: 24px; padding-inline: 4px}
+  .jump a.synth {padding-inline: 6px}
+  .chain {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px}
+  .chev {min-height: 54px; flex-direction: row; align-items: center; padding: 8px; gap: 7px}
+  .chev .n {align-self: center; flex: 0 0 22px; width: 22px; height: 22px}
+  .chev .t {font-size: .75rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-editorial :is(.reveal, .btn, .flow, .jump a, tbody tr) {transition: none}
+}
