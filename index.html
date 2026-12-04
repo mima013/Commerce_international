@@ -4,31 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les 7 axes — explorateur interactif | Chaîne d'exportation cuivre &amp; cobalt</title>
+<meta name="theme-color" content="#102b27">
 <meta name="description" content="Interface interactive pour parcourir les sept axes de la chaîne d'exportation du cuivre et du cobalt, de la mine du Haut-Katanga à l'usine d'Abidjan : flux physiques, informations, documents et flux financiers.">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* ================= Tokens ================= */
 :root{
-  --paper:#f4efe5;
-  --paper-2:#ece4d5;
-  --card:#fffdf8;
-  --ink:#141b25;
-  --soft:#3e4a5b;
-  --muted:#75808f;
-  --line:#e4dccc;
-  --line-2:#d2c7b2;
-  --copper:#ac6739;
-  --copper-ink:#8a5028;
-  --copper-2:#e7c3a2;
-  --copper-soft:#f5e7d8;
-  --cobalt:#2258b8;
-  --cobalt-soft:#e6ecf9;
-  --jade:#0f7c67;
-  --jade-soft:#e1f0eb;
-  --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
-  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
-  --shadow:0 24px 50px -34px rgba(28,36,48,.45);
-  --shadow-sm:0 10px 24px -18px rgba(28,36,48,.4);
+  --paper:var(--ci-cream,#f4f1e8);
+  --paper-2:#eaf1e8;
+  --card:#fff;
+  --ink:var(--ci-ink,#102b27);
+  --soft:#405851;
+  --muted:var(--ci-muted,#61716c);
+  --line:var(--ci-line,#d9dfda);
+  --line-2:#c2d1c8;
+  --copper:#985932;
+  --copper-ink:#774225;
+  --copper-2:#e1efa8;
+  --copper-soft:#f7eee2;
+  --cobalt:#26597c;
+  --cobalt-soft:#e2edf2;
+  --jade:var(--ci-green,#0d5c4f);
+  --jade-soft:#e1efe6;
+  --display:var(--ci-serif,Georgia,serif);
+  --sans:var(--ci-sans,"DM Sans",Arial,sans-serif);
+  --shadow:0 18px 50px -34px #173f3060;
+  --shadow-sm:0 10px 22px -18px #173d3260;
   --r:18px;
 }
 *{box-sizing:border-box}
@@ -38,14 +39,7 @@ body{
   font-family:var(--sans);font-size:16px;line-height:1.62;
   -webkit-font-smoothing:antialiased;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(900px 620px at 82% -6%, rgba(34,88,184,.09), transparent 62%),
-    radial-gradient(760px 540px at 6% 4%, rgba(172,103,57,.11), transparent 60%),
-    radial-gradient(900px 700px at 60% 104%, rgba(15,124,103,.07), transparent 60%);
-}
-::selection{background:rgba(172,103,57,.25)}
+::selection{background:#d8f06a;color:#102b27}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4,p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
@@ -55,41 +49,6 @@ button{font:inherit;color:inherit}
 
 .shell{width:min(100% - 56px, 1000px);margin-inline:auto}
 /* ================= Barre du haut ================= */
-.topnav{
-  position:sticky;top:0;z-index:60;
-  background:rgba(244,239,229,.92);
-  backdrop-filter:blur(14px) saturate(130%);
-  -webkit-backdrop-filter:blur(14px) saturate(130%);
-  border-bottom:1px solid var(--line);
-}
-.tn-top{display:flex;align-items:center;gap:16px;padding:10px 0 8px}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{
-  position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:9px;
-  background:var(--ink);overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
-}
-.brand-mark::before{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(118deg,rgba(255,255,255,.2) 0 2px,transparent 2px 6px);
-}
-.brand-mark::after{
-  content:"7";position:absolute;inset:0;display:grid;place-items:center;
-  font:600 14px/1 var(--sans);color:var(--copper-2);
-}
-.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.brand-txt b{font-size:.84rem;font-weight:600;letter-spacing:-.005em}
-.brand-txt em{
-  font-style:normal;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.tn-links{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-left:auto}
-.tn-links a{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.74rem;color:var(--soft);padding:6px 9px;border-radius:7px;transition:.2s;
-}
-.tn-links a::after{content:"↗";color:var(--muted);font-size:.68rem}
-.tn-links a:hover{background:rgba(20,27,37,.055);color:var(--ink)}
 .rail-nav{
   display:flex;gap:1px;overflow-x:auto;padding:0 0 7px;
   scrollbar-width:thin;-webkit-overflow-scrolling:touch;
@@ -114,42 +73,6 @@ button{font:inherit;color:inherit}
   background:linear-gradient(90deg,var(--cobalt),var(--copper));transition:transform .12s linear;
 }
 .page{margin-left:0}
-@media (max-width:820px){
-  .tn-links a[href="#terrain"],.tn-links a[href="#synthese"]{display:none}
-  .brand-txt em{display:none}
-  .rail-item{padding:7px 10px}
-  .rail-item b{font-size:.74rem}
-}
-@media (max-width:520px){
-  .tn-links a{font-size:.68rem;padding:5px 7px}
-  .tn-links a::after{display:none}
-}
-
-/* ================= Hero ================= */
-.hero{padding:58px 0 0}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:.6rem;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);
-}
-.eyebrow i{
-  width:7px;height:7px;border-radius:50%;background:var(--copper);
-  box-shadow:0 0 0 4px rgba(172,103,57,.14);
-}
-.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center;margin-top:20px}
-h1{
-  margin-top:14px;font-size:clamp(2.5rem,4.7vw,4rem);line-height:1.02;
-  letter-spacing:-.04em;font-weight:650;
-}
-h1 em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--copper);letter-spacing:-.02em}
-.hero-lead{margin-top:20px;max-width:47ch;color:var(--soft);font-size:1rem}
-.hero-lead strong{color:var(--ink);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.7rem;color:var(--soft);padding:6px 11px;
-  border:1px solid var(--line-2);border-radius:999px;background:rgba(255,253,248,.6);
-}
-.chip i{width:5px;height:5px;border-radius:50%;background:var(--copper);font-style:normal}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .btn{
   display:inline-flex;align-items:center;gap:9px;
@@ -162,20 +85,11 @@ h1 em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--c
 .btn-solid:hover{background:#1e2937;transform:translateY(-1px)}
 .btn-line{border-color:var(--line-2);color:var(--ink);background:rgba(255,253,248,.55)}
 .btn-line:hover{border-color:var(--copper);color:var(--copper-ink);background:var(--card)}
-.hero-note{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;font-size:.66rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.hero-note span{display:inline-flex;align-items:center;gap:7px}
-.hero-note b{color:var(--ink);font-size:.8rem;font-weight:600;letter-spacing:-.01em}
-
 /* Track card */
 .route-card{
   position:relative;border:1px solid var(--line-2);border-radius:22px;
   background:linear-gradient(165deg,#fffdf8,#faf4e9);
   padding:22px 22px 16px;box-shadow:var(--shadow);overflow:hidden;
-}
-.route-card::after{
-  content:"";position:absolute;right:-42px;top:-42px;width:150px;height:150px;border-radius:50%;
-  background:radial-gradient(circle,rgba(172,103,57,.16),transparent 68%);
-  pointer-events:none;
 }
 .route-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mini-kicker{display:block;font-size:.56rem;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
@@ -190,24 +104,6 @@ h1 em{font-family:var(--display);font-style:italic;font-weight:400;color:var(--c
   content:"";position:absolute;left:6px;top:22px;bottom:22px;width:2px;border-radius:2px;
   background:linear-gradient(180deg,var(--copper),var(--copper) 42%,var(--cobalt) 60%,var(--jade));
   opacity:.5;
-}
-.crate{
-  position:absolute;left:0;top:6px;z-index:2;
-  width:14px;height:11px;border-radius:2px;
-  background:var(--copper);
-  box-shadow:0 0 0 3px rgba(172,103,57,.18);
-  animation:travel 18s linear infinite;
-}
-.crate::before{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
-  border-radius:2px;
-}
-@keyframes travel{
-  0%{top:6px;opacity:0}
-  6%{opacity:1}
-  94%{opacity:1}
-  100%{top:calc(100% - 20px);opacity:0}
 }
 .route li{
   position:relative;display:flex;align-items:flex-start;gap:12px;
@@ -536,9 +432,6 @@ html.js .reveal.in{
 }
 
 @media (max-width:900px){
-  .hero{padding-top:40px}
-  .hero-grid{grid-template-columns:1fr;gap:30px}
-  .route-card{max-width:520px}
   .panel-head{grid-template-columns:1fr;gap:8px}
   .panel-num{font-size:2.4rem}
   .panel{min-height:0}
@@ -558,32 +451,57 @@ html.js .reveal.in{
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   html.js .reveal{opacity:1;transform:none}
-  .crate{display:none}
   .pane:not([hidden]),.panel.swap .panel-head,.panel.swap .tabs,.panel.swap .panes,.pane .timeline li{animation:none}
   .flow:hover,.obs:hover,.kpi:hover,.btn-solid:hover{transform:none}
   .btn:hover .arw{transform:none}
 }
 </style>
+<link rel="stylesheet" href="visuels/identite.css">
+<link rel="stylesheet" href="visuels/explorateur.css">
 </head>
-<body id="top">
+<body id="top" class="ci-site ci-accueil">
 
-<header class="topnav">
-  <div class="shell tn-top">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-txt">
-        <b>Cuivre &amp; cobalt</b>
-        <em>RDC → Côte d'Ivoire</em>
-      </span>
-    </a>
-    <div class="tn-links">
-      <a href="#terrain">La chaîne observée</a>
-      <a href="#synthese">Synthèse &amp; données</a>
-      <a href="carte.html">Prévisions en chaîne</a>
-      <a href="editorial.html">Version éditoriale</a>
+<header class="ci-nav">
+  <a class="ci-nav__brand" href="index.html" aria-label="Cuivre et cobalt, accueil">
+    <span class="ci-nav__mark" aria-hidden="true">C</span>
+    <span class="ci-nav__name">Cuivre &amp; cobalt<small>Commerce international</small></span>
+  </a>
+  <nav class="ci-nav__wide" aria-label="Navigation principale">
+    <a href="index.html" aria-current="page">Explorateur</a>
+    <a href="editorial.html">Dossier éditorial</a>
+    <a class="ci-nav__cta" href="carte.html">Carte prédictive</a>
+  </nav>
+  <details class="ci-nav__menu">
+    <summary>Menu <span class="ci-nav__bars" aria-hidden="true"></span></summary>
+    <nav aria-label="Navigation mobile">
+      <a href="index.html" aria-current="page">Explorateur</a>
+      <a href="editorial.html">Dossier éditorial</a>
+      <a href="carte.html">Carte prédictive</a>
+    </nav>
+  </details>
+</header>
+
+<div class="page">
+<main>
+<section class="accueil-hero" aria-labelledby="titre-accueil">
+  <img class="accueil-hero__photo" src="visuels/corridor-port.webp" alt="" fetchpriority="high" decoding="async">
+  <div class="shell accueil-hero__contenu">
+    <p class="accueil-legende">Commerce extérieur · RDC → Côte d’Ivoire</p>
+    <h1 id="titre-accueil">Sept axes.<br><em>Un seul conteneur.</em></h1>
+    <p class="accueil-hero__intro">Du Haut-Katanga à Abidjan, suivez un lot de cuivre ou de cobalt de l’usine au paiement. À chaque étape, la carte relie le mouvement du conteneur à la prévision du modèle.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="carte.html">Suivre le conteneur <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="#explorer">Explorer les sept axes <span aria-hidden="true">↓</span></a>
     </div>
   </div>
+  <dl class="shell accueil-chiffres" aria-label="Le projet en chiffres">
+    <div><dt>Axes d’exportation</dt><dd>7</dd></div>
+    <div><dt>Ports de transit modélisés</dt><dd>2</dd></div>
+    <div><dt>Expéditions simulées</dt><dd>48</dd></div>
+  </dl>
+</section>
 
+<div class="axes-entete">
   <nav class="shell rail-nav" aria-label="Les sept axes">
     <button class="rail-item" data-axis="0"><span>01</span><b>Production &amp; lot</b></button>
     <button class="rail-item" data-axis="1"><span>02</span><b>Contrat &amp; conformité</b></button>
@@ -595,71 +513,16 @@ html.js .reveal.in{
   </nav>
 
   <div class="rail-track" aria-hidden="true"><i id="railBar"></i></div>
-</header>
-
-<div class="page">
-<main>
-
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="shell">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow"><i></i>Projet final · Commerce extérieur · M2 Data Science</span>
-        <h1>Sept axes.<br><em>Un seul conteneur.</em></h1>
-        <p class="hero-lead">
-          Du minerai du Haut-Katanga à l'usine d'Abidjan, un conteneur de cathodes de cuivre
-          et d'hydroxyde de cobalt traverse <strong>sept maillons</strong>, deux États de l'OHADA
-          et trois familles de flux qui circulent en parallèle.
-        </p>
-        <div class="chips">
-          <span class="chip"><i></i>CIF Abidjan · Incoterms 2020</span>
-          <span class="chip"><i></i>Crédit documentaire · UCP 600</span>
-          <span class="chip"><i></i>Corridor Sud via Durban</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#explorer">Ouvrir l'explorateur <span class="arw">↗</span></a>
-          <a class="btn btn-line" href="#terrain">Voir la chaîne observée</a>
-        </div>
-        <div class="hero-note">
-          <span><b>4</b> pays traversés</span>
-          <span><b>2</b> ports</span>
-          <span><b>3</b> familles de flux</span>
-        </div>
-      </div>
-
-      <aside class="route-card" aria-label="Itinéraire de référence">
-        <div class="route-head">
-          <div>
-            <span class="mini-kicker">Itinéraire de référence</span>
-            <strong>Corridor Sud</strong>
-          </div>
-          <span class="route-flag">CIF · 2020</span>
-        </div>
-        <ol class="route">
-          <span class="crate" aria-hidden="true"></span>
-          <li><span class="pt"></span><div><b>Lubumbashi</b><em>Lot pesé, analysé, conteneur scellé</em></div><span class="mode">route</span></li>
-          <li><span class="pt"></span><div><b>Kasumbalesa</b><em>Sortie de la RDC, contrôle des scellés</em></div><span class="mode">route</span></li>
-          <li><span class="pt"></span><div><b>Zambie · Zimbabwe</b><em>Transit, garanties et passages de frontières</em></div><span class="mode">route</span></li>
-          <li><span class="pt"></span><div><b>Durban</b><em>Terminal portuaire et mise à quai</em></div><span class="mode">port</span></li>
-          <li class="sea"><span class="pt"></span><div><b>Durban → Abidjan</b><em>Fret maritime, connaissement et assurance</em></div><span class="mode">mer</span></li>
-          <li><span class="pt"></span><div><b>Abidjan</b><em>Dédouanement, mainlevée, livraison</em></div><span class="mode">port</span></li>
-        </ol>
-        <p class="route-foot">Alternatives étudiées : Dar es Salaam · Beira · Lobito</p>
-      </aside>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- ================= EXPLORATEUR ================= -->
 <section class="section explorer" id="explorer">
   <div class="shell">
     <header class="section-head reveal">
       <span class="tag">Explorateur</span>
-      <h2>Parcourir les sept axes</h2>
+      <h2>Parcourir <em>les sept axes.</em></h2>
       <p class="lead">
-        Un axe à la fois, sans perdre le fil : choisissez un maillon, puis ouvrez son déroulé,
-        ses flux, ses acteurs, ses documents et les données qu'il produit.
+        Choisissez un maillon pour consulter son déroulé, ses flux, ses acteurs, ses documents et les données qu’il produit.
       </p>
     </header>
 
@@ -698,12 +561,41 @@ html.js .reveal.in{
   </div>
 </section>
 
+<section class="section itineraire" aria-labelledby="titre-itineraire">
+  <div class="shell itineraire-grille">
+    <div class="itineraire-image">
+      <img src="visuels/transit-terrestre.webp" alt="" loading="lazy" decoding="async">
+      <div class="itineraire-legende">
+        <span class="accueil-legende">Itinéraire de référence</span>
+        <h2 id="titre-itineraire">Le corridor <em>Sud.</em></h2>
+        <p>De Lubumbashi à Durban par voie terrestre, puis jusqu’au port d’Abidjan par la mer.</p>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-head">
+        <strong>Lubumbashi → Abidjan</strong>
+        <span class="mini-kicker">CIF Abidjan · Incoterms 2020<br>Crédit documentaire · UCP 600</span>
+      </div>
+        <ol class="route">
+          <li><span class="pt"></span><div><b>Lubumbashi</b><em>Lot pesé, analysé, conteneur scellé</em></div><span class="mode">route</span></li>
+          <li><span class="pt"></span><div><b>Kasumbalesa</b><em>Sortie de la RDC, contrôle des scellés</em></div><span class="mode">route</span></li>
+          <li><span class="pt"></span><div><b>Zambie · Zimbabwe</b><em>Transit, garanties et passages de frontières</em></div><span class="mode">route</span></li>
+          <li><span class="pt"></span><div><b>Durban</b><em>Terminal portuaire et mise à quai</em></div><span class="mode">port</span></li>
+          <li class="sea"><span class="pt"></span><div><b>Durban → Abidjan</b><em>Fret maritime, connaissement et assurance</em></div><span class="mode">mer</span></li>
+          <li><span class="pt"></span><div><b>Abidjan</b><em>Dédouanement, mainlevée, livraison</em></div><span class="mode">port</span></li>
+        </ol>
+        <p class="route-foot">Autres corridors étudiés · Dar es Salaam, Beira et Lobito</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CHAÎNE OBSERVÉE ================= -->
 <section class="section" id="terrain">
   <div class="shell">
-    <div class="section-head reveal">
+    <div class="terrain-intro">
+      <div class="section-head reveal">
       <span class="tag">Du terrain au modèle</span>
-      <h2>La chaîne observée, confrontée au modèle</h2>
+      <h2>La chaîne observée, <em>confrontée au modèle.</em></h2>
       <p class="lead">
         Le communiqué du 18 février 2026 décrit la chaîne réelle de Kamoa-Kakula (Ivahnoe Mines).
         Le modèle retenu pour le projet — cathodes de cuivre et hydroxyde de cobalt vers un acheteur
@@ -711,6 +603,11 @@ html.js .reveal.in{
         Les maillons non couverts (axes 6 et 7) restent au modèle ; les paramètres observés
         calibrent les axes 1 à 5.
       </p>
+    </div>
+
+      <figure class="terrain-photo">
+        <img src="visuels/cuivre-matiere.webp" alt="Cuivre destiné à la préparation d’un lot d’exportation, illustration." loading="lazy" decoding="async">
+      </figure>
     </div>
 
     <div class="obs-chain reveal" style="--d:.05s">
@@ -773,7 +670,7 @@ html.js .reveal.in{
   <div class="shell">
     <div class="section-head reveal">
       <span class="tag">Synthèse</span>
-      <h2>Du maillon à la donnée</h2>
+      <h2>Du maillon <em>à la donnée.</em></h2>
       <p class="lead">
         Chaque maillon produit des données exploitables. Ce tableau relie l'étape, les données
         générées et les analyses envisageables : il peut servir de schéma conceptuel pour
@@ -823,6 +720,9 @@ html.js .reveal.in{
 
 <footer>
   <div class="shell">
+    <nav class="pied-liens" aria-label="Sections du dossier">
+      <a href="#explorer">Les sept axes</a><a href="#terrain">La chaîne observée</a><a href="#synthese">Synthèse et données</a><a href="#top">Retour en haut ↑</a>
+    </nav>
     <div class="foot-grid">
       <div>
         <h5>Nature du document</h5>
@@ -1069,9 +969,9 @@ html.js .reveal.in{
   ];
 
   var TONES = {
-    copper:{accent:"#ac6739"},
-    cobalt:{accent:"#2258b8"},
-    jade:{accent:"#0f7c67"}
+    copper:{accent:"#91542e"},
+    cobalt:{accent:"#275b78"},
+    jade:{accent:"#0d5c4f"}
   };
 
   var panel = document.getElementById("panel");
@@ -1190,8 +1090,12 @@ html.js .reveal.in{
       else btn.removeAttribute("aria-current");
     });
     var current = railItems[axisIndex];
-    if (current && current.scrollIntoView){
-      current.scrollIntoView({block:"nearest", inline:"center"});
+    if (current) {
+      var rail = current.parentElement;
+      var limites = rail.getBoundingClientRect();
+      var choix = current.getBoundingClientRect();
+      if (choix.left < limites.left) rail.scrollLeft += choix.left - limites.left;
+      if (choix.right > limites.right) rail.scrollLeft += choix.right - limites.right;
     }
     pcount.innerHTML = "<b>" + a.n + "</b> / 07";
     prevBtn.disabled = axisIndex === 0;
@@ -1233,7 +1137,7 @@ html.js .reveal.in{
     }
     if (scroll){
       var target = document.getElementById("explorer");
-      if (target) target.scrollIntoView({behavior: "smooth", block: "start"});
+      if (target) target.scrollIntoView({block: "start"});
     }
   }
 
@@ -1263,6 +1167,7 @@ html.js .reveal.in{
   /* Deep link */
   var m = /^#axe-([1-7])$/.exec(location.hash || "");
   render(m ? parseInt(m[1], 10) - 1 : 0);
+  if (m) document.getElementById("explorer").scrollIntoView({block:"start"});
 
   /* Scroll progress */
   var railBar = document.getElementById("railBar");

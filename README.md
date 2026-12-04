@@ -18,6 +18,8 @@ livraison et clôture financière.
 Les pages sont reliées entre elles par des liens relatifs et fonctionnent sans serveur :
 ouvrir `index.html` dans un navigateur suffit.
 
+Les trois pages adaptent le template visuel SEVE au dossier de commerce international. Le terminal portuaire, les cathodes de cuivre et le camion sont des illustrations générées pour ce projet. Les images WebP et les polices [DM Sans](visuels/dm-sans-OFL.txt) et [Manrope](visuels/manrope-OFL.txt) sont hébergées avec le site dans `visuels/`.
+
 ## Lecture en ligne
 
 Site publié avec GitHub Pages à l'adresse :

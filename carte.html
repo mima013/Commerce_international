@@ -3,198 +3,405 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f4eb">
+<meta name="theme-color" content="#102b27">
 <meta name="description" content="Suivez le conteneur sur la carte et les prévisions des sept modèles, de la RDC jusqu’au paiement à Abidjan.">
 <title>Le trajet du conteneur | Cuivre &amp; cobalt</title>
 <style>
+/* Palette, typographie et navigation adaptées du template SEVE. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("visuels/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("visuels/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
 :root {
+  --ci-ink: #102b27;
+  --ci-green: #0d5c4f;
+  --ci-mint: #cce8dc;
+  --ci-lime: #d8f06a;
+  --ci-cream: #f4f1e8;
+  --ci-paper: #fbfcf8;
+  --ci-muted: #546861;
+  --ci-line: #d9dfda;
+  --ci-sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --ci-title: "Manrope", "DM Sans", "Segoe UI", Arial, sans-serif;
+  --ci-serif: Georgia, "Times New Roman", serif;
+}
+.ci-site {
+  margin: 0;
+  font-family: var(--ci-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ci-site .ci-nav {
+  position: absolute;
+  z-index: 65;
+  inset: 20px 0 auto;
+  width: min(1440px, calc(100% - clamp(40px, 6vw, 104px)));
+  min-height: 66px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 8px 12px 8px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #ffffff38;
+  border-radius: 999px;
+  color: white;
+  background: #0a211df0;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-family: var(--ci-sans);
+  line-height: 1.2;
+  text-align: left;
+}
+.ci-nav a {color: inherit; text-decoration: none}
+.ci-nav :focus-visible {outline: 3px solid var(--ci-lime); outline-offset: 4px}
+.ci-nav .ci-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  white-space: nowrap;
+}
+.ci-nav__mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ci-lime);
+  color: var(--ci-ink);
+  font: italic 700 29px/1 var(--ci-serif);
+}
+.ci-nav__name {font: 800 19px/1.12 var(--ci-title); letter-spacing: -.045em}
+.ci-nav__name small {
+  display: block;
+  margin-top: 4px;
+  color: #c5d7d1;
+  font: 650 9px/1.2 var(--ci-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ci-nav__wide {display: flex; align-items: center; gap: 6px}
+.ci-nav__wide > a, .ci-nav__menu summary, .ci-nav__menu nav a {
+  padding: 11px 17px;
+  border-radius: 999px;
+  font: 650 14px/1.3 var(--ci-sans);
+}
+.ci-nav__wide > a[aria-current="page"], .ci-nav__wide > a:hover {color: var(--ci-lime)}
+.ci-nav .ci-nav__cta {
+  margin-left: 6px;
+  padding-inline: 20px;
+  color: var(--ci-ink);
+  background: var(--ci-lime);
+}
+.ci-nav .ci-nav__cta:hover, .ci-nav .ci-nav__cta[aria-current="page"] {color: var(--ci-ink); background: #e5f78e}
+.ci-nav .ci-nav__cta[aria-current="page"] {box-shadow: inset 0 0 0 2px #778b3b}
+.ci-nav__menu {display: none}
+.ci-nav__menu summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  cursor: pointer;
+  border: 1px solid #ffffff45;
+  list-style: none;
+}
+.ci-nav__menu summary::marker {content: ""}
+.ci-nav__menu summary::-webkit-details-marker {display: none}
+.ci-nav__bars {
+  width: 15px;
+  height: 8px;
+  border-block: 1.5px solid currentColor;
+}
+.ci-nav__menu[open] summary {background: #1a423a; color: var(--ci-lime)}
+.ci-nav__menu nav {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  display: grid;
+  min-width: min(220px, 100%);
+  padding: 7px;
+  border: 1px solid #ffffff3b;
+  border-radius: 19px;
+  background: #102f29;
+  box-shadow: 0 10px 36px #061d1950;
+}
+.ci-nav__menu nav a {border-radius: 13px; color: white}
+.ci-nav__menu nav a:hover, .ci-nav__menu nav a[aria-current="page"] {color: var(--ci-lime); background: #1a423a}
+@media (max-width: 700px) {
+  .ci-site .ci-nav {top: 12px; width: calc(100% - 24px); min-height: 56px; padding: 6px 9px; gap: 8px}
+  .ci-nav__mark {width: 35px; height: 35px; font-size: 26px}
+  .ci-nav__name {font-size: 17px}
+  .ci-nav__name small {font-size: 8px}
+  .ci-nav__wide {display: none}
+  .ci-nav__menu {display: block}
+  .ci-nav__menu summary {padding: 8px 12px}
+}
+@media print {
+  .ci-site .ci-nav {display: none}
+}
+
+/* Écran de travail de la carte. Les couleurs et les polices du site viennent d’identite.css. */
+.ci-carte {
   color-scheme: light;
-  --papier: #f7f4eb;
-  --carte: #fffdf7;
-  --encre: #1c302a;
-  --secondaire: #52615a;
-  --vert: #125748;
-  --cuivre: #934e2d;
-  --bord: #d7d5c7;
-  --serif: Georgia, "Iowan Old Style", serif;
-  --sans: "Segoe UI", Arial, sans-serif;
+  --papier: #fbfcf8;
+  --carte: #fff;
+  --encre: var(--ci-ink);
+  --vert: var(--ci-green);
+  --secondaire: #4c6059;
+  --bord: var(--ci-line);
+  --serif: var(--ci-serif);
+  --sans: var(--ci-sans);
 }
 * {box-sizing: border-box}
 [hidden] {display: none !important}
-body {margin: 0; background: var(--papier); color: var(--encre); font: 15px/1.5 var(--sans)}
-a {color: var(--vert); text-underline-offset: 3px}
+body {margin: 0; background: var(--papier); color: var(--encre); font: 1rem/1.55 var(--sans)}
+main a {color: var(--vert); text-underline-offset: 3px}
 button, input, select {font: inherit; color: inherit}
 button, summary, select {cursor: pointer}
 button {touch-action: manipulation}
-button:disabled {opacity: .48; cursor: default}
-:focus-visible {outline: 3px solid #225aa6; outline-offset: 3px}
-.wrap {width: min(1230px, calc(100% - 64px)); margin: auto}
+button:disabled {opacity: .5; cursor: default}
+main :focus-visible {outline: 3px solid #1268a0; outline-offset: 3px}
+.wrap {width: min(1250px, calc(100% - clamp(32px, 10vw, 148px))); margin-inline: auto}
 .sr {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
-
-.entete, footer {border-color: var(--bord); background: #faf8f0}
-.entete {border-bottom: 1px solid var(--bord)}
-.top, .brand, .top nav, .commandes, .exemples > div, .barre, .intro, .rubrique, figcaption, .legende {display: flex; align-items: center}
-.top {min-height: 62px; justify-content: space-between; gap: 16px}
-.brand {gap: 11px; font-weight: 700; color: var(--encre); text-decoration: none}
-.mark {width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: repeating-linear-gradient(112deg, transparent 0 5px, #ffffff1c 6px 7px), #224538}
-.mark::after {content: ""; width: 8px; height: 8px; background: #e2a16b; border-radius: 50%}
-.top nav {gap: 17px}
-.top nav a {font-size: 13px; color: var(--secondaire); text-decoration: none}
-.top nav a:hover {text-decoration: underline}
-.top nav a[aria-current] {border-radius: 20px; background: var(--vert); color: white; padding: 6px 13px}
-.intro {justify-content: space-between; align-items: flex-end; gap: 18px; padding: 28px 0 21px}
-.surtitre, .rubrique, .exemples > span {margin: 0; color: var(--cuivre); font-size: 11px; letter-spacing: .10em; text-transform: uppercase; font-weight: 700}
 h1, h2, p, figure, ol {margin: 0}
-h1 {font: normal clamp(35px, 4.4vw, 57px)/1.08 var(--serif); letter-spacing: -.045em; margin: 3px 0 8px}
-.intro p:last-child {max-width: 75ch; color: var(--secondaire)}
-.exemples {flex: none; padding-bottom: 3px}
-.exemples > span {display: block; margin-bottom: 5px; color: var(--secondaire); text-align: right; font-size: 10px}
-.exemples > div {border: 1px solid #c9c7b9; border-radius: 8px; padding: 3px; background: #faf8f1; gap: 2px}
-.exemples button {font-size: 13px; padding: 5px 14px; border: 0; border-radius: 5px; background: transparent}
-.exemples button[aria-pressed="true"] {color: #fff; background: var(--vert)}
-.panel {border: 1px solid var(--bord); background: var(--carte); border-radius: 13px}
-.parcours {overflow: hidden}
-.barre {padding: 14px 20px; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--bord)}
-.barre h2 {font: 650 17px/1.4 var(--sans)}
-.barre h2 b {font-weight: inherit}
-.barre h2 span {color: #667e73; font-weight: 400; padding: 0 1px}
-.barre p {font-size: 13px; color: var(--secondaire)}
-.lien {border: 0; background: none; padding: 3px; color: var(--vert); text-decoration: underline; text-underline-offset: 2px}
-.commandes {flex-wrap: wrap; gap: 6px}
-.commandes button, .principal {border-radius: 7px; border: 1px solid #c8ccbf; background: #fffdf7; font-size: 13px; font-weight: 600; min-height: 39px; padding: 7px 13px}
-.commandes button:not(:disabled):hover, .exemples button[aria-pressed="false"]:hover {background: #e7ede2}
-button.principal {background: var(--vert); color: white; border-color: var(--vert)}
-button.principal:hover:not(:disabled) {background: #0b4035}
-#icone-lecture {font-size: 12px; margin-right: 7px}
-#depart {font: 22px/1 var(--sans); padding: 5px 10px}
-.alerte {padding: 8px 20px; background: #fff0dd; color: #763a1d; font-size: 13px}
-.alerte:empty {display: none}
 
-.scene {display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(258px, 1fr)}
-figure {min-width: 0; align-self: start; padding: 14px}
-.dessin {overflow: hidden; border-radius: 9px; background: #dcebed; border: 1px solid #d3e1de}
+.entete-parcours {
+  color: white;
+  background: radial-gradient(ellipse at 85% 0, #d8f06a20, transparent 32%),
+    radial-gradient(ellipse at 58% 105%, #21827148, transparent 48%),
+    linear-gradient(130deg, #071d19 10%, #0c4e43);
+}
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  padding-block: 109px 26px;
+}
+.intro-texte {min-width: 0}
+.surtitre, .rubrique, .exemples > span {
+  font-weight: 700;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.surtitre {color: #d9e7e2; line-height: 1.4}
+.surtitre::before {content: ""; display: inline-block; vertical-align: middle; width: 27px; height: 2px; margin-right: 10px; background: var(--ci-lime)}
+.intro h1 {
+  color: #fff;
+  font: 800 clamp(2.6rem, 4.8vw, 4.4rem)/1.02 var(--ci-title);
+  letter-spacing: -.065em;
+  margin: 7px 0 8px;
+}
+.intro h1 em {color: var(--ci-lime); font-family: var(--serif); font-weight: 400; letter-spacing: -.05em}
+.intro-texte > p:last-child {max-width: 69ch; color: #d4e4dc; font-size: 1rem; line-height: 1.48}
+.exemples {flex: none; margin-bottom: 3px}
+.exemples > span {display: block; color: #d9e7e2; text-align: right; margin-bottom: 5px}
+.exemples > div {display: flex; align-items: center; gap: 2px; border: 1px solid #ffffff5b; border-radius: 999px; padding: 3px; background: #0a211d55}
+.exemples button {font-size: .875rem; font-weight: 700; min-height: 36px; padding: 4px 16px; border: 0; border-radius: 999px; background: transparent; color: white}
+.exemples button[aria-pressed="true"] {background: var(--ci-lime); color: var(--encre)}
+.exemples button[aria-pressed="false"]:hover {background: #ffffff24}
+.exemples button:focus-visible {outline-color: white; outline-offset: 0}
+.espace-parcours {margin-block: clamp(14px, 2vw, 26px) 32px}
+.panel {border: 1px solid var(--bord); background: var(--carte); border-radius: 21px}
+.parcours {overflow: hidden; box-shadow: 0 12px 36px #173e310c}
+.barre, .commandes, .rubrique, figcaption, .legende {display: flex; align-items: center}
+.barre {justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--bord); padding: 15px clamp(14px, 1.8vw, 26px)}
+.barre h2 {font: 800 clamp(1.02rem, 1.55vw, 1.38rem)/1.36 var(--ci-title); letter-spacing: -.04em}
+.barre h2 b {font-weight: inherit}
+.barre h2 span {color: #678377; font-weight: 400}
+.barre p {font-size: .875rem; color: var(--secondaire)}
+.lien {border: 0; background: none; padding: 2px 5px; color: var(--vert); text-decoration: underline; text-underline-offset: 3px}
+.commandes {flex-wrap: wrap; gap: 7px}
+.commandes button, .principal {
+  border-radius: 999px;
+  border: 1px solid #bccfc6;
+  background: #fff;
+  font: 700 .875rem/1.25 var(--sans);
+  min-height: 42px;
+  padding: 9px 15px;
+}
+.commandes button:not(:disabled):hover {background: #edf5ed}
+button.principal {background: var(--encre); color: white; border-color: var(--encre)}
+button.principal:hover:not(:disabled) {background: var(--vert); color: white}
+#icone-lecture {color: var(--ci-lime); font-size: 12px; margin-right: 6px}
+#depart {width: 42px; padding: 0; font: 22px/1 var(--sans)}
+.alerte {padding: 8px 20px; background: #fff0dd; color: #763a1d; font-size: .875rem}
+.alerte:empty {display: none}
+.scene {display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(264px, 1fr)}
+figure {min-width: 0; align-self: start; padding: clamp(8px, 1.25vw, 17px)}
+.dessin {overflow: hidden; border-radius: 13px; background: #dcebed; border: 1px solid #d1dfda}
 .carte {display: block; width: 100%; height: auto}
-figcaption {justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 7px 2px 0; color: var(--secondaire); font-size: 11px}
+figcaption {justify-content: space-between; gap: 7px; flex-wrap: wrap; margin: 7px 2px 0; color: var(--secondaire); font-size: .75rem}
 .legende {gap: 5px; white-space: nowrap}
 .legende i {width: 21px; border-top: 3px solid #39736b}
-.legende .pointille {border-top: 2px dashed #7b897f; margin-left: 6px}
-.land {fill: #eee6cf; stroke: #c6bca3; stroke-width: 2}
+.legende .pointille {border-top: 2px dashed #76867e; margin-left: 6px}
+.land {fill: #e7e8d5; stroke: #bec8ae; stroke-width: 2}
 .border {fill: none; stroke: #b6aa92; stroke-width: 1.3; stroke-dasharray: 7 5}
-.country {font: 650 13px var(--sans); fill: #706957; letter-spacing: .14em; paint-order: stroke; stroke: #eee6cf; stroke-width: 3.2px}
+.country {font: 650 13px var(--sans); fill: #505d50; letter-spacing: .14em; paint-order: stroke; stroke: #e7e8d5; stroke-width: 3.2px}
 .ocean {font: italic 19px var(--serif); fill: #54767e; letter-spacing: .07em}
 .nord {font: 600 13px var(--sans); fill: #526b69}
 .routes {fill: none; stroke-linecap: round; stroke-linejoin: round}
 .attendu {stroke: #94856d; stroke-width: 3.4; stroke-dasharray: 4 8}
 .mer .attendu {stroke: #648c9b}
 .liaison {stroke: #9a806b; stroke-width: 2; stroke-dasharray: 1 7}
-.effectue {visibility: hidden; stroke: #a76539; stroke-width: 6}
+.effectue {visibility: hidden; stroke: #97512d; stroke-width: 6}
 .mer .effectue {stroke: #246881}
 #trace-douane-ci {stroke: #28715d}
 .bld {fill: #fffcf2; stroke: #313e39; stroke-width: 1.8; stroke-linejoin: round}
-.detail {stroke: #a55f37; stroke-width: 1.7; fill: none; stroke-linecap: round}
+.carte .detail {stroke: #a55f37; stroke-width: 1.7; fill: none; stroke-linecap: round}
 .door, .quay, .arm {fill: #e7d9ba; stroke: #323e38; stroke-width: 1.3}
 .ctn, .coin {fill: #d3925c; stroke: #865335; stroke-width: 1.2}
 .coin-t {font: 700 14px var(--sans); fill: #3e3029}
 .signal {fill: #19704f}
 .shadow {fill: #243a2b22}
 .lieu .halo {fill: transparent; stroke: transparent; stroke-width: 2.7}
-.lieu.actuel .halo, .lieu:hover .halo, .lieu:focus-visible .halo {fill: #f9fcf15c; stroke: #447a67}
+.lieu.actuel .halo, .lieu:hover .halo, .lieu:focus-visible .halo {fill: #d8f06a55; stroke: #0d5c4f}
 .lieu.secondaire {opacity: .47}
-.libelle {font: 650 17px var(--sans); fill: #293d36; stroke: #f1ecdD; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke}
+.libelle {font: 650 17px var(--sans); fill: #293d36; stroke: #e7e8d5; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke}
 .lieu.actuel .libelle {fill: #104f42}
 .veh {display: none; filter: drop-shadow(0 2px 1px #24342d40)}
 
-.fiche {min-width: 0; display: flex; flex-direction: column; align-items: stretch; padding: clamp(16px, 2.2vw, 29px); border-left: 1px solid var(--bord); background: #f5f6ed}
-.rubrique {justify-content: space-between; gap: 8px; color: var(--secondaire)}
-#etat-lecture {padding: 3px 8px; border: 1px solid #c9d7cc; border-radius: 20px; color: var(--vert); font-size: 10px; letter-spacing: .04em; background: #f8fbf4}
-.fiche h2 {font: normal clamp(25px, 2.4vw, 34px)/1.1 var(--serif); letter-spacing: -.025em; margin: 17px 0 5px}
-.localite {color: var(--secondaire); font-size: 13px}
-.mesure {margin: 21px 0 0; border-left: 3px solid #ad6a3f; padding: 2px 0 3px 13px}
-.mesure span {display: block; color: var(--secondaire); font-size: 12px}
-.mesure strong {display: block; color: var(--vert); font: 600 clamp(22px, 2.3vw, 31px)/1.3 var(--sans); letter-spacing: -.035em; font-variant-numeric: tabular-nums}
+
+.fiche {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2vw, 29px);
+  border-left: 1px solid var(--bord);
+  background: linear-gradient(135deg, #edf6ed, #f9fbf4 80%);
+}
+.rubrique {justify-content: space-between; flex-wrap: wrap; gap: 6px; color: var(--vert)}
+#etat-lecture {padding: 3px 9px; border: 1px solid #a8c6b5; border-radius: 999px; background: #fff; color: var(--vert); font-size: .75rem; letter-spacing: .025em}
+.fiche h2 {font: 800 clamp(1.6rem, 2.55vw, 2.35rem)/1.07 var(--ci-title); letter-spacing: -.055em; margin: 17px 0 5px}
+.localite {color: var(--secondaire); font-size: .875rem}
+.mesure {margin: 18px 0 0; padding: 13px 17px; border-radius: 14px; background: var(--encre); color: white}
+.mesure span {display: block; color: #d4e1da; font-size: .875rem; line-height: 1.4}
+.mesure strong {display: block; margin: 2px 0; color: var(--ci-lime); font: 800 clamp(1.7rem, 2.6vw, 2.25rem)/1.18 var(--ci-title); letter-spacing: -.055em; font-variant-numeric: tabular-nums}
 .mesure span:empty {display: none}
-.entree {margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 10px 0; border-block: 1px solid var(--bord); font-size: 13px; color: var(--secondaire)}
+.entree {margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid #c8d7ca; font-size: .875rem; color: var(--secondaire)}
 .entree b {color: var(--encre); font-variant-numeric: tabular-nums}
-.detail {margin: 12px 0; color: var(--secondaire); font-size: 14px}
-.transmission {color: var(--vert); font-size: 13px; font-weight: 600}
-.dossier {align-self: flex-start; margin-top: auto; padding-top: 14px; font-size: 13px}
-.etapes {list-style: none; padding: 10px 14px 12px; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 9px; border-top: 1px solid var(--bord)}
-.etapes li {position: relative; border-top: 3px solid #dbdcd0; padding: 6px 1px 2px; color: var(--secondaire); font-size: 12px; font-weight: 600}
-.etapes li > span {display: block; font-size: 10px; font-weight: 550; letter-spacing: .06em}
-.etapes .fait {border-color: #508675}
-.etapes .actif {color: var(--cuivre); border-color: #c69373}
-.etapes .actif::before {content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: var(--cuivre); transform: scaleX(var(--avance,0)); transform-origin: left}
-.volet {margin-top: 10px; padding: 0 18px; scroll-margin-top: 12px}
-.volet summary {color: var(--vert); padding: 13px 0; font-weight: 650}
-.volet summary span {margin-left: 5px; font-size: 12px; color: var(--secondaire); font-weight: 500}
-.volet p {max-width: 90ch; margin: 0 0 12px; font-size: 14px}
-.volet .fine {color: var(--secondaire); font-size: 12px}
-.champs {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 14px}
-.champs label {display: grid; align-content: end; gap: 4px; font-size: 12px; font-weight: 600; color: var(--secondaire)}
-.champs input, .champs select {min-width: 0; width: 100%; padding: 7px; height: 39px; border: 1px solid #bcbeae; border-radius: 6px; background: #fffefa; font-size: 14px; color: var(--encre)}
-form .principal {margin: 14px 0}
+.fiche .detail {margin: 10px 0; color: var(--secondaire); font-size: .9375rem}
+.transmission {color: var(--vert); font-size: .875rem; font-weight: 700}
+.dossier {align-self: flex-start; margin-top: auto; padding-top: 12px; font-size: .875rem; font-weight: 700}
+.etapes {list-style: none; padding: 12px 16px; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; border-top: 1px solid var(--bord)}
+.etapes li {position: relative; border-top: 3px solid #d4dfd6; padding: 6px 1px 1px; color: var(--secondaire); font-size: .875rem; font-weight: 700; line-height: 1.3}
+.etapes li > span {display: block; margin-bottom: 1px; font-size: .75rem; font-weight: 600; letter-spacing: .06em}
+.etapes .fait {color: var(--vert); border-color: #57846c}
+.etapes .actif {color: var(--encre); border-color: #abc2ad}
+.etapes .actif::before {content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: var(--vert); transform: scaleX(var(--avance,0)); transform-origin: left}
+.volet {margin-top: 11px; padding: 0 clamp(16px, 1.8vw, 24px); scroll-margin-top: 12px}
+.volet summary {display: flex; align-items: center; gap: 9px; min-height: 55px; padding: 10px 0; color: var(--encre); list-style: none; font: 750 1.02rem/1.3 var(--ci-title); letter-spacing: -.025em}
+.volet summary::-webkit-details-marker {display: none}
+.volet summary::after {content: "+"; display: grid; place-items: center; width: 25px; height: 25px; flex: none; margin-left: auto; border: 1px solid var(--bord); border-radius: 50%; color: var(--vert); font: 1.1rem/1 var(--sans)}
+.volet[open] summary::after {content: "−"; background: #ecf5e9}
+.volet summary span {color: var(--secondaire); font: 500 .8125rem var(--sans); letter-spacing: 0}
+.volet p {max-width: 90ch; margin: 0 0 12px; font-size: .9375rem}
+.volet .fine {color: var(--secondaire); font-size: .8125rem}
+.champs {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px 16px}
+.champs label {display: grid; align-content: end; gap: 4px; color: var(--secondaire); font: 650 .875rem/1.4 var(--sans)}
+.champs input, .champs select {min-width: 0; width: 100%; padding: 8px 10px; min-height: 42px; border: 1px solid #a4baae; border-radius: 8px; background-color: #fff; font: 400 .9375rem var(--sans); color: var(--encre)}
+form .principal {margin: 16px 0 20px}
 .table-wrap {overflow-x: auto; padding-bottom: 9px}
 table {width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums}
-th, td {padding: 8px 6px; border-bottom: 1px solid var(--bord); text-align: left}
-th {color: var(--secondaire); font-size: 12px}
-td {font-size: 14px}
-td small {display: block; color: var(--secondaire); font-size: 12px}
+th, td {padding: 9px 6px; border-bottom: 1px solid var(--bord); text-align: left}
+th {color: var(--secondaire); font-size: .8125rem}
+td {font-size: .9375rem}
+td small {display: block; color: var(--secondaire); font-size: .8125rem}
 td strong {color: var(--vert)}
-footer {margin-top: 28px; border-top: 1px solid var(--bord); padding: 15px 0; color: var(--secondaire); font-size: 12px}
-@media (max-width: 950px) {
-  .wrap {width: calc(100% - 32px)}
-  .scene {grid-template-columns: minmax(0,1.9fr) minmax(246px,1fr)}
+footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8125rem}
+
+@media (max-width: 980px) {
+  .wrap {width: calc(100% - 40px)}
+  .scene {grid-template-columns: minmax(0,1.85fr) minmax(245px,1fr)}
   .fiche {padding: 16px}
-  .etapes {gap: 5px}
+  .etapes {gap: 6px}
 }
-@media (max-width: 735px) {
+@media (max-width: 760px) {
   .wrap {width: calc(100% - 24px)}
-  .top {min-height: 54px; flex-wrap: wrap; gap: 6px; padding-block: 8px}
-  .top nav {gap: 9px}
-  .top nav a {font-size: 12px}
-  .intro {align-items: flex-start; padding: 18px 0 13px; flex-wrap: wrap; gap: 10px}
-  .exemples {display: flex; align-items: center; gap: 8px; padding: 0}
+  .intro {align-items: flex-start; flex-wrap: wrap; padding: 96px 0 18px; gap: 12px}
+  .exemples {display: flex; align-items: center; gap: 8px; margin: 0}
   .exemples > span {margin: 0}
   .barre {align-items: flex-start; flex-wrap: wrap; padding: 12px; gap: 8px}
   .scene {grid-template-columns: 1fr}
   figure {padding: 8px}
   .fiche {border: 0; border-top: 1px solid var(--bord)}
   .fiche h2 {margin: 9px 0 3px}
-  .mesure {margin-top: 12px}
-  .entree {margin-top: 10px}
-  .etapes {grid-template-columns: repeat(4,minmax(0,1fr)); padding: 9px; gap: 5px}
+  .mesure {margin-top: 10px}
+  .etapes {grid-template-columns: repeat(4,minmax(0,1fr)); padding: 10px; gap: 7px}
   .champs {grid-template-columns: repeat(2,minmax(0,1fr))}
 }
-@media (max-width: 460px) {
-  .top {gap: 8px}
-  .top nav {width: 100%; justify-content: space-between}
-  .intro p:last-child {font-size: 14px}
-  .barre h2 {font-size: 15px}
+@media (max-width: 480px) {
+  .intro {padding-top: 85px}
+  .intro h1 {font-size: clamp(2.4rem, 9vw, 2.8rem)}
+  .surtitre {font-size: .72rem}
+  .surtitre::before {width: 19px; margin-right: 6px}
+  .intro-texte > p:last-child {font-size: .9375rem}
+  .exemples button {min-height: 32px}
+  .panel {border-radius: 16px}
+  .commandes {gap: 5px}
   .commandes button {padding-inline: 10px}
+  #depart {width: 38px}
   .libelle {font-size: 23px; stroke-width: 5.5px}
   .country {font-size: 16px}
-  .volet {padding: 0 11px}
-  th, td {padding: 7px 3px; font-size: 12px}
-  td small {font-size: 10px}
+  .volet {padding: 0 12px}
+  .etapes li {font-size: .765625rem}
+  th, td {padding: 7px 3px; font-size: .8125rem}
+  td small {font-size: .75rem}
+}
+@media (max-width: 360px) {
+  .surtitre {letter-spacing: .04em}
+  .champs {grid-template-columns: 1fr}
 }
 
 </style>
 </head>
-<body>
-<header class="entete"><div class="wrap top">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Cuivre &amp; cobalt</a>
-  <nav aria-label="Pages du dossier"><a href="index.html">Explorateur</a><a href="#previsions" aria-current="page">Prévisions en chaîne</a><a href="editorial.html">Version éditoriale</a></nav>
-</div></header>
-<main class="wrap" id="previsions">
-  <div class="intro">
-    <div><p class="surtitre">RDC → Côte d’Ivoire · <span id="serie-visible"></span></p>
-      <h1>Le trajet du conteneur</h1>
-      <p>Du lot au paiement, suis le conteneur sur la carte et la prévision que chaque modèle transmet au suivant.</p>
+<body class="ci-site ci-carte">
+<header class="ci-nav">
+  <a class="ci-nav__brand" href="index.html" aria-label="Cuivre et cobalt, accueil">
+    <span class="ci-nav__mark" aria-hidden="true">C</span>
+    <span class="ci-nav__name">Cuivre &amp; cobalt<small>Commerce international</small></span>
+  </a>
+  <nav class="ci-nav__wide" aria-label="Navigation principale">
+    <a href="index.html">Explorateur</a>
+    <a href="editorial.html">Dossier éditorial</a>
+    <a class="ci-nav__cta" href="carte.html" aria-current="page">Carte prédictive</a>
+  </nav>
+  <details class="ci-nav__menu">
+    <summary>Menu <span class="ci-nav__bars" aria-hidden="true"></span></summary>
+    <nav aria-label="Navigation mobile">
+      <a href="index.html">Explorateur</a>
+      <a href="editorial.html">Dossier éditorial</a>
+      <a href="carte.html" aria-current="page">Carte prédictive</a>
+    </nav>
+  </details>
+</header>
+<main id="previsions">
+  <section class="entete-parcours" aria-labelledby="titre-parcours">
+    <div class="wrap intro">
+      <div class="intro-texte">
+        <p class="surtitre">RDC → Côte d’Ivoire <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
+        <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
+        <p>Du lot au paiement, suis le conteneur sur la carte et la prévision que chaque modèle transmet au suivant.</p>
+      </div>
+      <div class="exemples" role="group" aria-label="Charger un exemple de lot">
+        <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
+      </div>
     </div>
-    <div class="exemples" role="group" aria-label="Charger un exemple de lot">
-      <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
-    </div>
-  </div>
+  </section>
+  <div class="wrap espace-parcours">
   <noscript><p>Active JavaScript pour suivre le trajet et calculer les sept prévisions.</p></noscript>
   <section class="panel parcours" aria-label="Parcours prédictif du conteneur">
     <div class="barre">
@@ -409,7 +616,7 @@ footer {margin-top: 28px; border-top: 1px solid var(--bord); padding: 15px 0; co
         <div class="entree" id="bloc-entree" hidden><span id="libelle-entree"></span><b id="valeur-entree"></b></div>
         <p class="detail" id="description-etape"></p>
         <div class="transmission" id="transmission"></div>
-        <a class="dossier" id="lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier <span aria-hidden="true">↗</span></a>
+        <a class="dossier" id="lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier</a>
       </aside>
     </div>
     <ol id="etapes" class="etapes" aria-label="Progression des sept modèles"></ol>
@@ -439,6 +646,7 @@ footer {margin-top: 28px; border-top: 1px solid var(--bord); padding: 15px 0; co
     <p id="protocole"></p><div class="table-wrap"><table><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
     <p class="fine">La référence utilise la médiane historique par produit pour A1–A3, par port pour A4–A6 et par port et mode de paiement pour A7. Les jalons en jours partent de la date du lot.</p>
   </details>
+  </div>
 </main>
 <footer><div class="wrap">Cuivre &amp; cobalt · Commerce extérieur · Corridors vers Abidjan</div></footer>
 <script id="parametres-appris" type="application/json">{

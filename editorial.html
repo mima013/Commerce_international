@@ -7,237 +7,24 @@
 <meta name="description" content="Les sept axes de la chaîne logistique d'exportation du cuivre et du cobalt, de la mine congolaise à l'usine ivoirienne : flux physiques, informations et documents, flux financiers.">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* ---------- Tokens ---------- */
-:root{
-  --bg:#070b12;
-  --panel:#0d1522;
-  --panel-hi:#121d2d;
-  --line:rgba(152,176,210,.15);
-  --line-strong:rgba(152,176,210,.3);
-  --text:#e8eef7;
-  --soft:#c6d2e2;
-  --muted:#93a3b8;
-  --copper:#c98a5e;
-  --copper-2:#e7b48c;
-  --cobalt:#4e8bf0;
-  --jade:#4fb79a;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
-  --max:1180px;
-}
-
+/* Socle de lecture du dossier */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  font-family:var(--sans);
-  color:var(--text);
-  background:
-    radial-gradient(1100px 720px at 10% -10%, rgba(78,139,240,.15), transparent 62%),
-    radial-gradient(900px 620px at 94% 4%, rgba(201,138,94,.11), transparent 60%),
-    radial-gradient(1200px 820px at 50% 112%, rgba(79,183,154,.07), transparent 62%),
-    var(--bg);
-  font-size:16px;
-  line-height:1.62;
+body{margin:0}
+body.ci-editorial{
+  --line:var(--ci-line,#d9dfda);--line-strong:#adc2b8;--text:var(--ci-ink,#102b27);
+  --soft:#344e47;--muted:#51675e;--copper:var(--ci-green,#0d5c4f);--copper-2:#135545;
+  --cobalt:#28677b;--jade:#168062;--serif:var(--ci-serif,Georgia,serif);
+  --sans:var(--ci-sans,"DM Sans",Arial,sans-serif);
+  color:var(--text);background:#fbfcf8;font:1rem/1.62 var(--sans);
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(201,138,94,.32);color:#fff}
+::selection{background:#d8f06a;color:#102b27}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4,p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 img{max-width:100%}
-
-.wrap{width:min(100% - 48px, var(--max));margin-inline:auto}
-@media (max-width:640px){.wrap{width:calc(100% - 32px)}}
-
-/* ---------- Header ---------- */
-.topbar{
-  position:fixed;inset:0 0 auto 0;z-index:60;
-  background:rgba(7,11,18,.62);
-  backdrop-filter:blur(16px) saturate(140%);
-  -webkit-backdrop-filter:blur(16px) saturate(140%);
-  border-bottom:1px solid transparent;
-  transition:background .3s ease, border-color .3s ease;
-}
-.topbar.scrolled{background:rgba(7,11,18,.9);border-bottom-color:var(--line)}
-.bar-inner{
-  width:min(100% - 48px, var(--max));margin-inline:auto;
-  min-height:66px;display:flex;align-items:center;gap:24px;justify-content:space-between;
-}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-mark{
-  width:30px;height:30px;flex:0 0 auto;border-radius:8px;
-  border:1px solid rgba(201,138,94,.45);
-  background:
-    repeating-linear-gradient(118deg, rgba(201,138,94,.85) 0 2px, transparent 2px 5px),
-    #101a29;
-}
-.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.brand-txt b{font-size:.82rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
-.brand-txt em{
-  font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.jump{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
-.jump a{
-  font-size:.7rem;letter-spacing:.09em;font-variant-numeric:tabular-nums;
-  color:var(--muted);padding:7px 9px;border-radius:7px;
-  border:1px solid transparent;transition:.25s ease;
-}
-.jump a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.jump a.active{color:#0b0f18;background:var(--copper-2);border-color:var(--copper-2);font-weight:600}
-.jump a.synth{padding-inline:12px;font-size:.66rem;text-transform:uppercase;letter-spacing:.13em}
-.progress{height:2px;background:transparent;overflow:hidden}
-.progress span{
-  display:block;height:100%;width:100%;
-  transform:scaleX(0);transform-origin:0 50%;
-  background:linear-gradient(90deg, var(--cobalt), var(--copper));
-  transition:transform .12s linear;
-}
-@media (max-width:760px){
-  .bar-inner{gap:10px;min-height:60px}
-  .brand-txt em{display:none}
-  .jump a{padding:6px 5px;font-size:.66rem}
-  .jump a.synth{display:none}
-}
-@media (max-width:400px){
-  .brand-txt b{font-size:.72rem}
-  .jump a{padding:6px 4px;font-size:.62rem}
-}
-
-/* ---------- Hero ---------- */
-.hero{padding:132px 0 0}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:12px;
-  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
-}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--copper)}
-.hero-grid{
-  display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:start;
-  margin-top:26px;
-}
-h1{
-  font-family:var(--serif);font-weight:400;
-  font-size:clamp(2.5rem,5vw,4.1rem);
-  line-height:1.02;letter-spacing:-.022em;
-  margin-top:22px;
-}
-h1 .accent{color:var(--copper-2);font-style:italic}
-.hero-lead{
-  margin-top:26px;max-width:46ch;color:var(--soft);
-  font-size:clamp(1rem,1.15vw,1.08rem);
-}
-.hero-lead strong{color:#fff;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.chip{
-  font-size:.72rem;color:var(--soft);
-  padding:7px 12px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(255,255,255,.025);
-}
-.chip i{font-style:normal;color:var(--copper);margin-right:6px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:12px 20px;border-radius:10px;font-size:.85rem;font-weight:600;
-  border:1px solid transparent;transition:.25s ease;
-}
-.btn-primary{background:var(--copper-2);color:#141009}
-.btn-primary:hover{background:#f2c8a6;transform:translateY(-1px)}
-.btn-ghost{border-color:var(--line-strong);color:var(--text)}
-.btn-ghost:hover{border-color:var(--copper);color:var(--copper-2)}
-
-/* Route card */
-.route-card{
-  border:1px solid var(--line);border-radius:18px;
-  background:linear-gradient(165deg, rgba(19,30,46,.92), rgba(11,18,29,.92));
-  padding:24px 24px 18px;
-  box-shadow:0 26px 60px -34px rgba(0,0,0,.9);
-}
-.route-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.route-head .kicker{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.route-head strong{font-family:var(--serif);font-size:1.16rem;font-weight:400;color:var(--copper-2)}
-.route{position:relative;margin-top:6px}
-.route li{
-  position:relative;display:flex;align-items:baseline;gap:10px;
-  padding:11px 0 11px 22px;
-}
-.route li::before{
-  content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;
-  background:#22304a;border:1px solid var(--line-strong);
-}
-.route li::after{content:"";position:absolute;left:3px;top:26px;bottom:-4px;width:1px;background:var(--line)}
-.route li:last-child::after{display:none}
-.route li b{font-size:.86rem;font-weight:600;color:var(--soft)}
-.route li em{display:block;font-style:normal;font-size:.72rem;color:var(--muted);line-height:1.4;margin-top:1px}
-.route li .mode{
-  margin-left:auto;flex:0 0 auto;font-size:.56rem;letter-spacing:.14em;
-  text-transform:uppercase;color:#8ea6c4;border:1px solid var(--line);border-radius:5px;padding:2px 6px;
-}
-.route li.mer::before{background:var(--cobalt);border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(78,139,240,.14)}
-.route li.mer .mode{color:#a9c6f8;border-color:rgba(78,139,240,.4)}
-.route-note{
-  margin-top:12px;padding-top:14px;border-top:1px solid var(--line);
-  font-size:.7rem;color:var(--muted);letter-spacing:.02em;
-}
-
-@media (max-width:940px){
-  .hero{padding-top:104px}
-  .hero-grid{grid-template-columns:1fr;gap:34px}
-  .route-card{max-width:540px}
-}
-@media (max-width:420px){
-  .brand-txt{display:none}
-  .jump a{padding:6px 5px}
-}
-
-/* ---------- Chain ---------- */
-.chain-block{margin-top:58px}
-.chain{
-  display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;
-  padding-bottom:6px;scrollbar-width:thin;
-}
-.chev{
-  position:relative;flex:1 1 0;min-width:148px;scroll-snap-align:start;
-  height:94px;padding:16px 14px 14px 30px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
-  background:linear-gradient(150deg,#16273f,#1b3557);
-  transition:filter .3s ease, opacity .3s ease;
-}
-.chev:first-child{clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)}
-.chev:hover{filter:brightness(1.28)}
-.chev:nth-child(1){background:linear-gradient(150deg,#14243a,#182f4c)}
-.chev:nth-child(2){background:linear-gradient(150deg,#152741,#1a3354)}
-.chev:nth-child(3){background:linear-gradient(150deg,#162a46,#1b385d)}
-.chev:nth-child(4){background:linear-gradient(150deg,#172e4d,#1c3d66)}
-.chev:nth-child(5){background:linear-gradient(150deg,#183356,#1c4472)}
-.chev:nth-child(6){background:linear-gradient(150deg,#19385e,#1c4a7c)}
-.chev:nth-child(7){background:linear-gradient(150deg,#1a3d66,#1b5187)}
-.chev .n{
-  width:20px;height:20px;border-radius:50%;
-  display:grid;place-items:center;
-  font-size:.62rem;font-weight:600;font-variant-numeric:tabular-nums;
-  color:var(--copper-2);border:1px solid rgba(231,180,140,.55);
-  background:rgba(7,11,18,.35);
-}
-.chev .t{font-size:.72rem;line-height:1.3;color:#cfdcee;letter-spacing:.01em}
-
-.ribbons{display:grid;gap:7px;margin-top:16px}
-.ribbon{
-  display:flex;align-items:center;gap:16px;
-  border-radius:9px;padding:10px 16px;
-  font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
-  border:1px solid transparent;
-}
-.ribbon b{font-size:.66rem;letter-spacing:.16em;min-width:104px}
-.ribbon span{text-transform:none;letter-spacing:.01em;font-size:.78rem;color:rgba(255,255,255,.72)}
-.ribbon.phys{background:rgba(78,139,240,.12);border-color:rgba(78,139,240,.3);color:#a9c6f8}
-.ribbon.info{background:rgba(79,183,154,.1);border-color:rgba(79,183,154,.28);color:#9fdfcd}
-.ribbon.fin{background:rgba(201,138,94,.11);border-color:rgba(201,138,94,.3);color:#edc3a2}
-@media (max-width:760px){
-  .ribbon{align-items:flex-start;flex-direction:column;gap:2px}
-  .ribbon b{min-width:0}
-}
+.wrap{width:min(calc(100% - 2 * clamp(18px,5.8vw,92px)),1240px);margin-inline:auto}
 
 /* ---------- Sections ---------- */
 section{scroll-margin-top:96px}
@@ -248,8 +35,8 @@ section{scroll-margin-top:96px}
   margin-bottom:14px;
 }
 h2{
-  font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.12;
-  font-size:clamp(1.75rem,3.1vw,2.35rem);
+  font-family:var(--ci-title,"Manrope",Arial,sans-serif);font-weight:750;letter-spacing:-.047em;line-height:1.08;
+  font-size:clamp(1.95rem,3.65vw,3.6rem);
 }
 .lead{color:var(--soft);margin-top:14px;max-width:62ch}
 
@@ -257,12 +44,12 @@ h2{
 @media (max-width:900px){.two-col{grid-template-columns:1fr;gap:30px}}
 .prose p{color:var(--soft);font-size:.96rem;margin-bottom:16px;max-width:58ch}
 .prose p:last-child{margin-bottom:0}
-.prose strong{color:#fff;font-weight:600}
+.prose strong{color:var(--text);font-weight:700}
 
 /* Fiche du cas */
 .fiche{
   border:1px solid var(--line);border-radius:16px;overflow:hidden;
-  background:rgba(255,255,255,.022);
+  background:#fff;
 }
 .fiche-head{
   padding:16px 20px;border-bottom:1px solid var(--line);
@@ -270,15 +57,15 @@ h2{
   display:flex;justify-content:space-between;gap:10px;
 }
 .fiche dl{margin:0;display:grid;grid-template-columns:1fr 1fr}
-.fiche .row{padding:15px 20px;border-bottom:1px solid rgba(152,176,210,.09)}
-.fiche .row:nth-child(odd){border-right:1px solid rgba(152,176,210,.09)}
+.fiche .row{padding:15px 20px;border-bottom:1px solid var(--line)}
+.fiche .row:nth-child(odd){border-right:1px solid var(--line)}
 .fiche dt{font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .fiche dd{margin:0;font-size:.82rem;color:var(--soft);line-height:1.5}
 .fiche .row:nth-last-child(-n+2){border-bottom:none}
 @media (max-width:560px){
   .fiche dl{grid-template-columns:1fr}
   .fiche .row:nth-child(odd){border-right:none}
-  .fiche .row:nth-last-child(2){border-bottom:1px solid rgba(152,176,210,.09)}
+  .fiche .row:nth-last-child(2){border-bottom:1px solid var(--line)}
 }
 
 /* ---------- Axis ---------- */
@@ -325,9 +112,9 @@ h2{
   width:24px;height:22px;border-radius:50%;
   display:grid;place-items:center;
   font-size:.58rem;font-weight:600;font-variant-numeric:tabular-nums;
-  color:var(--copper-2);background:#0c1421;border:1px solid rgba(201,138,94,.4);
+  color:var(--copper-2);background:#edf5e6;border:1px solid var(--line-strong);
 }
-.steps b{display:block;font-size:.9rem;font-weight:600;color:#fff;margin-bottom:2px}
+.steps b{display:block;font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:2px}
 .steps p{font-size:.88rem;color:var(--muted);line-height:1.55;max-width:64ch}
 
 /* Flows */
@@ -335,14 +122,14 @@ h2{
 @media (max-width:860px){.flows{grid-template-columns:1fr}}
 .flow{
   position:relative;border:1px solid var(--line);border-radius:13px;
-  padding:20px 18px 18px;background:rgba(255,255,255,.022);
+  padding:20px 18px 18px;background:#fff;
   transition:border-color .3s ease, transform .3s ease, background .3s ease;
 }
-.flow:hover{transform:translateY(-2px);border-color:var(--line-strong);background:rgba(255,255,255,.04)}
+.flow:hover{transform:translateY(-2px);border-color:var(--line-strong);background:#f3f7ef}
 .flow::before{content:"";position:absolute;left:18px;top:0;width:30px;height:2px;border-radius:2px}
 .flow.phys::before{background:var(--cobalt)}
 .flow.info::before{background:var(--jade)}
-.flow.fin::before{background:var(--copper)}
+.flow.fin::before{background:#9e672f}
 .flow h3{
   font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
   color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:10px;
@@ -350,7 +137,7 @@ h2{
 .flow h3 i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
 .flow.phys h3 i{background:var(--cobalt)}
 .flow.info h3 i{background:var(--jade)}
-.flow.fin h3 i{background:var(--copper)}
+.flow.fin h3 i{background:#9e672f}
 .flow p{font-size:.84rem;color:var(--soft);line-height:1.55}
 
 /* Axis footer blocks */
@@ -363,14 +150,14 @@ h2{
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{
   font-size:.72rem;color:var(--soft);padding:4px 9px;border-radius:6px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(152,176,210,.13);
+  background:#f3f7ef;border:1px solid var(--line);
 }
 ul.docs li,ul.watch li{
   font-size:.82rem;color:var(--muted);line-height:1.5;
   padding-left:14px;position:relative;margin-bottom:7px;
 }
 ul.docs li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--line-strong)}
-ul.watch li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:1px;background:rgba(201,138,94,.65)}
+ul.watch li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:1px;background:#8a6543}
 ul.data-list li{font-size:.82rem;margin-bottom:10px;line-height:1.5}
 ul.data-list b{display:block;font-weight:500;color:var(--soft)}
 ul.data-list em{font-style:normal;color:var(--muted);font-size:.79rem}
@@ -379,7 +166,7 @@ ul.data-list em::before{content:"→ ";color:var(--copper)}
 /* Note / encadré */
 .note{
   border-left:2px solid var(--copper);border-radius:0 10px 10px 0;
-  background:rgba(201,138,94,.07);
+  background:#e8f1e8;
   padding:16px 20px;font-size:.82rem;color:var(--soft);line-height:1.6;
 }
 .note strong{color:var(--copper-2);font-weight:600;display:block;margin-bottom:5px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
@@ -395,10 +182,10 @@ ul.data-list em::before{content:"→ ";color:var(--copper)}
 .obs-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}
 .obs-step{
   position:relative;min-width:0;border:1px solid var(--line);border-radius:12px;
-  padding:16px 14px;background:rgba(255,255,255,.022);
+  padding:16px 14px;background:#fff;
 }
 .obs-step .k{font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
-.obs-step b{display:block;font-size:.85rem;font-weight:600;color:#fff;margin:6px 0 4px;line-height:1.3}
+.obs-step b{display:block;font-size:.85rem;font-weight:700;color:var(--text);margin:6px 0 4px;line-height:1.3}
 .obs-step p{font-size:.75rem;color:var(--muted);line-height:1.45}
 .obs-step::after{
   content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);
@@ -413,8 +200,8 @@ ul.data-list em::before{content:"→ ";color:var(--copper)}
 
 .stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
 .stat{
-  border:1px solid rgba(201,138,94,.24);border-radius:12px;padding:18px;
-  background:linear-gradient(160deg, rgba(201,138,94,.08), rgba(255,255,255,.012));
+  border:1px solid var(--line);border-radius:12px;padding:18px;
+  background:#e7f2e9;
 }
 .stat b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--copper-2);line-height:1.08}
 .stat span{display:block;font-size:.73rem;color:var(--muted);margin-top:7px;line-height:1.45}
@@ -422,18 +209,18 @@ ul.data-list em::before{content:"→ ";color:var(--copper)}
 /* ---------- Synthesis ---------- */
 .table-wrap{
   border:1px solid var(--line);border-radius:16px;overflow:auto;min-width:0;max-width:100%;
-  background:rgba(255,255,255,.018);margin-top:30px;
+  background:#fff;margin-top:30px;
 }
 table{border-collapse:collapse;width:100%;min-width:760px;font-size:.86rem}
 th{
   text-align:left;padding:14px 18px;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
-  color:var(--muted);font-weight:600;background:rgba(255,255,255,.03);
+  color:var(--muted);font-weight:600;background:#e8f1e9;
   border-bottom:1px solid var(--line);white-space:nowrap;
 }
-td{padding:15px 18px;border-bottom:1px solid rgba(152,176,210,.08);color:var(--muted);vertical-align:top;line-height:1.5}
+td{padding:15px 18px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top;line-height:1.5}
 tbody tr:last-child td{border-bottom:none}
 tbody tr{transition:background .2s ease}
-tbody tr:hover{background:rgba(255,255,255,.028)}
+tbody tr:hover{background:#f1f6ed}
 td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
 td:first-child span{color:var(--copper);margin-right:10px;font-variant-numeric:tabular-nums;font-size:.76rem}
 td:last-child{color:var(--soft)}
@@ -443,7 +230,7 @@ table.corridors td:first-child{white-space:normal}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px;margin-top:26px}
 .kpi{
   border:1px solid var(--line);border-radius:12px;padding:16px 18px;
-  background:rgba(255,255,255,.022);
+  background:#fff;
 }
 .kpi span{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:6px}
 .kpi p{font-size:.83rem;color:var(--soft);line-height:1.5}
@@ -457,9 +244,9 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:40px 0 60px}
 }
 .foot-grid p{font-size:.76rem;color:var(--muted);line-height:1.65;max-width:60ch}
 .foot-bottom{
-  margin-top:30px;padding-top:18px;border-top:1px solid rgba(152,176,210,.1);
+  margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  font-size:.7rem;color:rgba(147,163,184,.75);
+  font-size:.7rem;color:var(--muted);
 }
 
 /* ---------- Reveal ---------- */
@@ -475,74 +262,67 @@ html.js .reveal.in{
   .flow:hover,.btn-primary:hover{transform:none}
 }
 </style>
+<link rel="stylesheet" href="visuels/identite.css">
+<link rel="stylesheet" href="visuels/editorial.css">
 </head>
-<body>
-
-<header class="topbar" id="top">
-  <div class="bar-inner">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-txt">
-        <b>Chaîne d'exportation</b>
-        <em>Cuivre &amp; cobalt · RDC → Côte d'Ivoire</em>
-      </span>
-    </a>
-    <nav class="jump" aria-label="Accès direct aux sept axes">
-      <a href="#a1">01</a>
-      <a href="#a2">02</a>
-      <a href="#a3">03</a>
-      <a href="#a4">04</a>
-      <a href="#a5">05</a>
-      <a href="#a6">06</a>
-      <a href="#a7">07</a>
-      <a href="#synthese" class="synth">Synthèse</a>
+<body class="ci-site ci-editorial" id="top">
+<header class="ci-nav">
+  <a class="ci-nav__brand" href="index.html" aria-label="Cuivre et cobalt, accueil">
+    <span class="ci-nav__mark" aria-hidden="true">C</span>
+    <span class="ci-nav__name">Cuivre &amp; cobalt<small>Commerce international</small></span>
+  </a>
+  <nav class="ci-nav__wide" aria-label="Navigation principale">
+    <a href="index.html">Explorateur</a>
+    <a href="editorial.html" aria-current="page">Dossier éditorial</a>
+    <a class="ci-nav__cta" href="carte.html">Carte prédictive</a>
+  </nav>
+  <details class="ci-nav__menu">
+    <summary>Menu <span class="ci-nav__bars" aria-hidden="true"></span></summary>
+    <nav aria-label="Navigation mobile">
+      <a href="index.html">Explorateur</a>
+      <a href="editorial.html" aria-current="page">Dossier éditorial</a>
+      <a href="carte.html">Carte prédictive</a>
     </nav>
-  </div>
-  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  </details>
 </header>
-
 <main>
-
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
+  <header class="ed-hero" aria-labelledby="titre-dossier">
+    <img class="ed-hero__image" src="visuels/cuivre-matiere.webp" alt="Cathodes de cuivre prêtes pour le transport." fetchpriority="high" decoding="async">
+    <div class="wrap">
+      <div class="ed-hero__copy">
         <span class="eyebrow">Projet final · Commerce extérieur · M2 Data Science</span>
-        <h1>Les <span class="accent">sept axes</span> de la chaîne d'exportation</h1>
+        <h1 id="titre-dossier">Les <em>sept axes</em><br>de la chaîne d’exportation</h1>
         <p class="hero-lead">
           Du minerai du Haut-Katanga à l'usine d'Abidjan, un conteneur de cathodes de cuivre
           et d'hydroxyde de cobalt traverse <strong>sept maillons</strong>, deux États membres
           de l'OHADA et trois familles de flux qui circulent en parallèle.
         </p>
-        <div class="chips">
-          <span class="chip"><i>◆</i>CIF Abidjan · Incoterms 2020</span>
-          <span class="chip"><i>◆</i>Crédit documentaire · UCP 600</span>
-          <span class="chip"><i>◆</i>Corridor Sud via Durban</span>
-        </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#a1">Explorer les sept axes</a>
           <a class="btn btn-ghost" href="#chaine">Fiche du cas</a>
         </div>
       </div>
-
-      <aside class="route-card" aria-label="Itinéraire de référence">
-        <div class="route-head">
-          <span class="kicker">Itinéraire de référence</span>
-          <strong>Corridor Sud</strong>
-        </div>
-        <ol class="route">
-          <li><b>Lubumbashi</b><em>Usine — lot pesé, analysé, conteneur scellé</em><span class="mode">route</span></li>
-          <li><b>Kasumbalesa</b><em>Sortie de la RDC, contrôle des scellés</em><span class="mode">route</span></li>
-          <li><b>Zambie · Zimbabwe</b><em>Transit, garanties et passages de frontières</em><span class="mode">route</span></li>
-          <li><b>Durban</b><em>Terminal portuaire et mise à quai</em><span class="mode">route</span></li>
-          <li class="mer"><b>Durban → Abidjan</b><em>Fret maritime, connaissement et assurance</em><span class="mode">mer</span></li>
-          <li><b>Abidjan</b><em>Dédouanement, mainlevée, livraison à l'usine</em><span class="mode">route</span></li>
-        </ol>
-        <p class="route-note">Alternatives étudiées : Dar es Salaam · Beira · Lobito</p>
-      </aside>
     </div>
+  </header>
 
+  <div class="topbar">
+    <div class="wrap ed-sommaire">
+      <span class="ed-sommaire__titre">Dans ce dossier</span>
+    <nav class="jump" aria-label="Accès direct aux sept axes">
+      <a href="#a1" aria-label="Axe 1 · Production et lot">01</a>
+      <a href="#a2" aria-label="Axe 2 · Contrat et conformité">02</a>
+      <a href="#a3" aria-label="Axe 3 · Formalités RDC">03</a>
+      <a href="#a4" aria-label="Axe 4 · Transport terrestre">04</a>
+      <a href="#a5" aria-label="Axe 5 · Fret maritime">05</a>
+      <a href="#a6" aria-label="Axe 6 · Douane ivoirienne">06</a>
+      <a href="#a7" aria-label="Axe 7 · Clôture financière">07</a>
+      <a href="#synthese" class="synth">Synthèse</a>
+    </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  </div>
+
+  <div class="wrap">
     <div class="chain-block reveal">
       <nav class="chain" aria-label="Les sept axes de la chaîne">
         <a class="chev" href="#a1"><span class="n">1</span><span class="t">Production &amp; préparation du lot</span></a>
@@ -561,7 +341,6 @@ html.js .reveal.in{
       </div>
     </div>
   </div>
-</section>
 
 <!-- ================= CADRE ================= -->
 <section class="section" id="chaine">
@@ -577,7 +356,13 @@ html.js .reveal.in{
       </p>
     </div>
 
-    <div class="two-col">
+    <div class="chips">
+          <span class="chip"><i>◆</i>CIF Abidjan · Incoterms 2020</span>
+          <span class="chip"><i>◆</i>Crédit documentaire · UCP 600</span>
+          <span class="chip"><i>◆</i>Corridor Sud via Durban</span>
+        </div>
+
+    <div class="two-col cadre-grille">
       <div class="prose reveal">
         <p>
           Chaque axe est présenté avec son <strong>déroulé logique</strong>, puis ses trois familles
@@ -610,6 +395,22 @@ html.js .reveal.in{
           <div class="row"><dt>Paiement</dt><dd>Crédit documentaire irrévocable et confirmé (règles UCP 600), en dollars américains.</dd></div>
           <div class="row"><dt>Cadre juridique</dt><dd>OHADA : vente, sûretés, arbitrage CCJA ; plus Incoterms et UCP 600.</dd></div>
         </dl>
+      </aside>
+
+      <aside class="route-card" aria-label="Itinéraire de référence">
+        <div class="route-head">
+          <span class="kicker">Itinéraire de référence</span>
+          <strong>Corridor Sud</strong>
+        </div>
+        <ol class="route">
+          <li><b>Lubumbashi</b><em>Usine — lot pesé, analysé, conteneur scellé</em><span class="mode">route</span></li>
+          <li><b>Kasumbalesa</b><em>Sortie de la RDC, contrôle des scellés</em><span class="mode">route</span></li>
+          <li><b>Zambie · Zimbabwe</b><em>Transit, garanties et passages de frontières</em><span class="mode">route</span></li>
+          <li><b>Durban</b><em>Terminal portuaire et mise à quai</em><span class="mode">route</span></li>
+          <li class="mer"><b>Durban → Abidjan</b><em>Fret maritime, connaissement et assurance</em><span class="mode">mer</span></li>
+          <li><b>Abidjan</b><em>Dédouanement, mainlevée, livraison à l'usine</em><span class="mode">route</span></li>
+        </ol>
+        <p class="route-note">Alternatives étudiées : Dar es Salaam · Beira · Lobito</p>
       </aside>
     </div>
   </div>
@@ -1260,8 +1061,8 @@ html.js .reveal.in{
       <span>Université Don Bosco de Lubumbashi · Master 2 Data Science · Commerce extérieur</span>
       <span>Projet final 2026-2027 · Document de travail, novembre 2026</span>
       <span style="display:flex;gap:14px;flex-wrap:wrap">
-        <a href="index.html" style="color:var(--copper-2)">Version interactive →</a>
-        <a href="carte.html" style="color:var(--copper-2)">Prévisions en chaîne →</a>
+        <a href="index.html" class="foot-link">Version interactive →</a>
+        <a href="carte.html" class="foot-link">Prévisions en chaîne →</a>
       </span>
     </div>
   </div>
@@ -1271,7 +1072,7 @@ html.js .reveal.in{
 (function(){
   var topbar = document.querySelector('.topbar');
   var bar = document.getElementById('bar');
-  var links = Array.prototype.slice.call(document.querySelectorAll('.jump a'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.jump a[href^="#"]'));
   var targets = links.map(function(a){
     return document.querySelector(a.getAttribute('href'));
   });
@@ -1286,12 +1087,15 @@ html.js .reveal.in{
     bar.style.transform = 'scaleX(' + ratio + ')';
     topbar.classList.toggle('scrolled', scrollTop > 24);
 
+    var limite = topbar.offsetHeight + 42;
     var current = -1;
     for (var i = 0; i < targets.length; i++){
-      if (targets[i] && targets[i].getBoundingClientRect().top <= 140) current = i;
+      if (targets[i] && targets[i].getBoundingClientRect().top <= limite) current = i;
     }
     links.forEach(function(a, i){
       a.classList.toggle('active', i === current);
+      if (i === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
     });
   }
 
