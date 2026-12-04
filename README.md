@@ -13,7 +13,7 @@ livraison et clôture financière.
 | `index.html` | Explorateur interactif (page d'accueil) : rail de navigation, sélecteur d'axes, onglets (déroulé, flux, acteurs, données, vigilance), compteurs animés. |
 | `editorial.html` | Version éditoriale : les 7 axes détaillés, la chaîne observée (Kamoa-Kakula) et la synthèse. |
 | `index-v2.html` | Ancienne adresse de l'explorateur : redirige vers l'accueil. |
-| `carte.html` | Carte des pays et des corridors au départ de Lubumbashi. Choix de Durban ou de Dar es Salaam, carte documentaire de Beira et Lobito, comparaison des ports, révision après incident, registre, coûts par tonne et analyse des écarts. |
+| `carte.html` | [Carte détaillée des corridors](carte.html#details-trajet) au départ de Lubumbashi. Parcours par tronçon, villes, frontières et ports, accès au plan des rues, comparaison des ports, révision après incident, registre, coûts par tonne et analyse des écarts. |
 
 Les pages sont reliées entre elles par des liens relatifs et fonctionnent sans serveur :
 ouvrir `index.html` dans un navigateur suffit.
