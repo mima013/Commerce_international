@@ -181,7 +181,7 @@ def exporter(sortie, modeles, rapport, details, registre):
         contenu = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         page = page.replace(f"<!--{marqueur}-->", contenu)
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
-    interface = "\n".join((web / nom).read_text(encoding="utf-8") for nom in ["carte.js", "interface.js"])
+    interface = "\n".join((web / nom).read_text(encoding="utf-8") for nom in ["itineraires.js", "carte.js", "interface.js"])
     page = page.replace("/*INTERFACE*/", interface)
     dossier_modeles = sortie / "previsions"
     noms = [f"{m['table']}.json" for m in modeles]
