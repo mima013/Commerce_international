@@ -1,0 +1,42 @@
+<details class="panel volet" id="registre">
+  <summary>Registre des expéditions <span id="registre-total"></span></summary>
+  <p>Choisis une date de situation pour retrouver le dernier jalon consigné de chaque lot. Les dossiers du jeu de données contiennent des événements simulés.</p>
+  <div class="champs registre-filtres">
+    <label>Date de situation<input type="date" id="registre-date" required></label>
+    <label>Produit<select id="registre-produit">
+      <option value="">Tous les produits</option><option value="cathode_cuivre">Cuivre</option><option value="hydroxyde_cobalt">Cobalt</option>
+    </select></label>
+    <label>Port de chargement<select id="registre-port">
+      <option value="">Tous les ports</option><option>Durban</option><option>Dar es Salaam</option>
+    </select></label>
+    <label>Dernier jalon<select id="registre-axe">
+      <option value="">Tous les jalons</option><option value="0">Sans jalon à cette date</option>
+    </select></label>
+  </div>
+  <div class="registre-actions">
+    <label class="registre-case"><input type="checkbox" id="registre-alertes"> Uniquement les alertes de paiement</label>
+    <button type="button" class="registre-bouton" id="registre-ajouter" aria-expanded="false" aria-controls="registre-formulaire">Enregistrer le lot de la carte</button>
+  </div>
+  <form id="registre-formulaire" hidden>
+    <p id="registre-description-lot"></p>
+    <div class="champs">
+      <label>Nom du lot<input type="text" id="registre-nom" required maxlength="64" autocomplete="off"></label>
+      <label>Échéance de paiement (facultative)<input type="date" id="registre-nouvelle-echeance"></label>
+    </div>
+    <div class="registre-actions">
+      <button type="submit" class="registre-bouton">Enregistrer dans ce navigateur</button>
+      <button type="button" class="registre-lien" id="registre-annuler">Annuler</button>
+    </div>
+  </form>
+  <p id="registre-info" class="fine" role="status"></p>
+  <p id="registre-bilan" aria-live="polite"></p>
+  <div class="table-wrap registre-table" role="region" aria-label="Liste des expéditions">
+    <table><thead><tr><th scope="col">Expédition</th><th scope="col">Dernier jalon</th><th scope="col">Paiement prévu (A7)</th><th scope="col">Échéance de paiement</th><th scope="col">Suivi du paiement</th><th scope="col">Carte</th></tr></thead><tbody id="registre-lignes"></tbody></table>
+  </div>
+  <div class="registre-pages" id="registre-pages">
+    <button type="button" class="registre-bouton" id="registre-avant">Précédent</button>
+    <span id="registre-page"></span>
+    <button type="button" class="registre-bouton" id="registre-apres">Suivant</button>
+  </div>
+  <p class="fine">À partir de la constitution du lot, une alerte signale un règlement en attente dont la prévision dépasse l’échéance, ou une échéance déjà passée à la date de situation. Tu peux modifier l’échéance dans le tableau. Les dates prévues sont recalculées avec les modèles de cette page.</p>
+</details>

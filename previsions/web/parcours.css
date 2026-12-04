@@ -211,3 +211,27 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   .surtitre {letter-spacing: .04em}
   .champs {grid-template-columns: 1fr}
 }
+
+/* Navigation entre la lecture du lot, les simulations et les données historiques. */
+.outils-navigation {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin: 0 0 14px; padding: 5px; width: fit-content; max-width: 100%;
+  border: 1px solid var(--bord); border-radius: 15px; background: #f0f5ee;
+  scroll-margin-top: 12px;
+}
+.outils-navigation a {
+  display: grid; place-items: center; min-height: 40px; padding: 7px 15px;
+  border-radius: 10px; color: #31584b; text-align: center; line-height: 1.25;
+  font: 650 .9rem/1.25 var(--ci-sans); text-decoration: none;
+}
+.outils-navigation a:hover {background: #dae9dc}
+.outils-navigation a[aria-current] {background: var(--ci-ink); color: var(--ci-lime)}
+#parametres-outil:not([hidden]) {margin-bottom: 12px}
+#parametres-outil .volet {margin-top: 0}
+#trajet #lot-outil {display: none}
+.ci-carte .barre .contexte-expedition {color: var(--vert); font-weight: 650}
+#restaurer-initial {font-size: .83rem}
+@media (max-width: 710px) {
+  .outils-navigation {width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px}
+  .outils-navigation a {padding: 6px; min-height: 38px; font-size: .825rem}
+}

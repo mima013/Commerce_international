@@ -1,0 +1,73 @@
+.analyse-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+.analyse-filtres label {
+  display: grid;
+  gap: .3rem;
+  min-width: min(100%, 14rem);
+  max-width: 100%;
+  color: var(--secondaire);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.analyse-filtres select {
+  min-height: 42px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 11px;
+  border: 1px solid #a4baae;
+  border-radius: 8px;
+  background-color: white;
+  color: var(--encre);
+  font: 400 .9375rem var(--sans);
+}
+.analyse-corridors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.analyse-corridor {
+  display: grid;
+  align-content: start;
+  gap: .15rem;
+  padding: 13px 16px;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: #eff5ec;
+  color: var(--encre);
+  font-variant-numeric: tabular-nums;
+}
+.analyse-corridor b {font: 750 .9375rem/1.3 var(--ci-title)}
+.analyse-corridor strong {font: 750 1.35rem/1.3 var(--ci-title); color: var(--vert)}
+.analyse-corridor small {color: var(--secondaire); font-size: .8125rem}
+.analyse .analyse-resume {font-weight: 650; color: var(--encre)}
+.analyse-table {margin-bottom: .5rem}
+.analyse-table th[scope="row"] {color: var(--encre); font-weight: 650}
+.analyse-table :is(td, th):not(:first-child) {text-align: right}
+.analyse-table td {white-space: nowrap}
+.analyse-table td small {font-size: .75rem}
+.analyse-table tfoot th, .analyse-table tfoot td {font-weight: 750; color: var(--vert)}
+.analyse-part {
+  display: inline-block;
+  width: min(5vw, 50px);
+  height: 5px;
+  margin-right: .45rem;
+  vertical-align: middle;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e4ebe2;
+}
+.analyse-part i {display: block; height: 100%; background: var(--vert)}
+@media(max-width: 600px) {
+  .analyse-filtres label {flex: 1}
+  .analyse .analyse-table {max-width: 100%}
+  .analyse-table :is(th, td) {padding: 7px 5px}
+  .analyse-part {display: none}
+  .analyse-corridor {padding: 10px}
+  .analyse-corridors {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}

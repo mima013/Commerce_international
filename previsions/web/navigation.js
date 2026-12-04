@@ -1,0 +1,53 @@
+// Un lien direct et les boutons précédent/suivant du navigateur restituent l’outil actif.
+(() => {
+  const nav = document.querySelector(".outils-navigation");
+  const liens = [...nav.querySelectorAll("a")];
+  const vues = liens.map(lien => lien.hash.slice(1));
+  const parametres = parId("parametres");
+  const editeur = parId("parametres-outil");
+  const destination = {parametres: "trajet", journal: "trajet", evaluation: "ecarts"};
+  let active = null;
+
+  function afficher(id, defiler) {
+    const vue = vues.includes(id) ? id : (destination[id] || "trajet");
+    if (active === "trajet" && vue !== active && etat === "lecture") mettreEnPause();
+    for (const cle of vues) {
+      const volet = parId(cle);
+      volet.hidden = cle !== vue;
+      if (volet.tagName === "DETAILS") volet.open = cle === vue;
+    }
+    parId("evaluation").hidden = vue !== "ecarts";
+    if (id === "evaluation") parId("evaluation").open = true;
+    const edition = ["comparateur", "incident", "registre"].includes(vue);
+    if (active !== vue) {
+      parametres.open = false;
+      if (edition) editeur.append(parametres);
+      else parId("trajet").insertBefore(parametres, parId("journal"));
+    }
+    editeur.hidden = !edition;
+    formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
+    if (id === "parametres" || id === "journal") parId(id).open = true;
+    for (const lien of liens) {
+      if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
+      else lien.removeAttribute("aria-current");
+    }
+    active = vue;
+    if (defiler) {
+      const cible = Object.hasOwn(destination, id) ? parId(id) : nav;
+      cible.scrollIntoView({block: "start", behavior: "instant"});
+    }
+  }
+
+  window.ouvrirOutilCarte = id => {
+    if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    afficher(id, true);
+  };
+  nav.addEventListener("click", e => {
+    const lien = e.target.closest("a");
+    if (!lien || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    window.ouvrirOutilCarte(lien.hash.slice(1));
+  });
+  window.addEventListener("hashchange", () => afficher(location.hash.slice(1), true));
+  afficher(location.hash.slice(1), Boolean(location.hash && location.hash !== "#previsions"));
+})();

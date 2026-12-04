@@ -1,0 +1,27 @@
+<details class="panel volet analyse" id="couts">
+  <summary>Coût par tonne <span>Historique par corridor et par lot</span></summary>
+  <p id="couts-origine"></p>
+  <div class="analyse-filtres">
+    <label>Produit<select id="couts-produit"><option value="">Tous les produits</option></select></label>
+    <label>Détail des coûts<select id="couts-perimetre"></select></label>
+  </div>
+  <div class="analyse-corridors" id="couts-corridors" aria-label="Coût par tonne des corridors"></div>
+  <p id="couts-resume" class="analyse-resume" role="status"></p>
+  <div id="couts-table" class="table-wrap analyse-table" tabindex="0" role="region" aria-label="Ventilation des coûts">
+    <table><thead><tr><th scope="col">Poste</th><th scope="col">Montant (USD)</th><th scope="col">Coût (USD/t)</th><th scope="col">Part du total</th></tr></thead><tbody id="couts-lignes"></tbody><tfoot id="couts-total"></tfoot></table>
+  </div>
+  <p class="fine">Chaque coût par tonne divise le montant total des postes retenus par la masse nette du produit expédié. Les lots et les masses transportées peuvent différer entre les deux corridors, même pour un produit identique.</p>
+</details>
+
+<details class="panel volet analyse" id="ecarts">
+  <summary>Prévu et observé par expédition <span id="ecarts-effectif"></span></summary>
+  <p id="ecarts-origine"></p>
+  <div class="analyse-filtres">
+    <label>Expédition de test<select id="ecarts-expedition"></select></label>
+  </div>
+  <p id="ecarts-resume" class="analyse-resume" role="status"></p>
+  <div id="ecarts-table" class="table-wrap analyse-table" tabindex="0" role="region" aria-label="Comparaison des sept modèles pour le lot sélectionné">
+    <table><thead><tr><th scope="col">Axe</th><th scope="col">Prévu</th><th scope="col">Observé</th><th scope="col">Écart de sortie</th><th scope="col">Écart de durée de l’étape</th></tr></thead><tbody id="ecarts-lignes"></tbody></table>
+  </div>
+  <p class="fine">L’écart de sortie se calcule par soustraction de l’observation à la prévision. Pour une date, un signe positif indique une prévision plus tardive. La dernière colonne compare les durées prévues et observées depuis le lot pour A3, puis depuis le jalon précédent pour A4 à A7. La somme de ces cinq écarts redonne l’écart au paiement avant arrondi.</p>
+</details>

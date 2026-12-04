@@ -9,6 +9,7 @@
 <style>
 /*IDENTITE*/
 /*STYLES*/
+/*STYLES_OUTILS*/
 </style>
 </head>
 <body class="ci-site ci-carte">
@@ -37,7 +38,7 @@
       <div class="intro-texte">
         <p class="surtitre">RDC → Côte d’Ivoire <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
         <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
-        <p>Du lot au paiement, suis le conteneur sur la carte et la prévision que chaque modèle transmet au suivant.</p>
+        <p>Suis un lot sur la carte, compare les ports et mesure l’effet d’un retard jusqu’au paiement.</p>
       </div>
       <div class="exemples" role="group" aria-label="Charger un exemple de lot">
         <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
@@ -45,11 +46,23 @@
     </div>
   </section>
   <div class="wrap espace-parcours">
-  <noscript><p>Active JavaScript pour suivre le trajet et calculer les sept prévisions.</p></noscript>
+  <noscript><p>Active JavaScript pour suivre le trajet et utiliser les outils du dossier.</p></noscript>
+  <nav class="outils-navigation" aria-label="Outils des expéditions">
+    <a href="#trajet" aria-current="location">Trajet du lot</a>
+    <a href="#comparateur">Comparer les ports</a>
+    <a href="#incident">Simuler un incident</a>
+    <a href="#registre">Registre</a>
+    <a href="#couts">Coûts par tonne</a>
+    <a href="#ecarts">Prévu et observé</a>
+  </nav>
+  <div id="parametres-outil" hidden></div>
+  <div id="trajet">
   <section class="panel parcours" aria-label="Parcours prédictif du conteneur">
     <div class="barre">
       <div><h2>Lubumbashi <span>→</span> <b id="port-titre"></b> <span>→</span> Abidjan</h2>
         <p><span id="lot-resume"></span> <button type="button" class="lien" id="modifier">Modifier le lot</button></p>
+        <p class="contexte-expedition" id="contexte-expedition" hidden></p>
+        <button type="button" class="lien" id="restaurer-initial" hidden>Revenir à la prévision initiale</button>
       </div>
       <div class="commandes" role="group" aria-label="Lecture du parcours">
         <button class="principal" id="lecture" type="button"><span aria-hidden="true" id="icone-lecture">▶</span><span id="texte-lecture">Lancer le parcours</span></button>
@@ -77,7 +90,7 @@
   </section>
 
   <details class="panel volet" id="parametres">
-    <summary>Paramètres du lot</summary>
+    <summary>Paramètres du lot <span id="lot-outil"></span></summary>
     <form id="scenario"><div class="champs">
       <label>Produit<select name="produit"><option value="cathode_cuivre">Cathodes de cuivre</option><option value="hydroxyde_cobalt">Hydroxyde de cobalt</option></select></label>
       <label>Masse nette (t)<input name="masse_nette_t" type="number" step="any" required></label>
@@ -87,13 +100,17 @@
       <label>Prime ou décote (USD/t)<input name="prime_usd_t" type="number" step="any" required></label>
       <label>Payabilité (%)<input name="payabilite_pct" type="number" step="any" max="100" required></label>
       <label>Mode de paiement convenu<select name="mode_paiement"><option>Lettre de crédit à paiement différé</option><option>Virement à échéance</option></select></label>
-    </div><button type="submit" class="principal">Lancer avec ces paramètres</button></form>
+    </div><p class="alerte" role="alert" id="parametres-erreur"></p><button type="submit" class="principal">Lancer avec ces paramètres</button></form>
   </details>
   <details class="panel volet" id="journal">
     <summary>Journal des prévisions <span id="compteur">0 / 7</span></summary>
     <p id="attente">La première ligne apparaîtra au lancement du modèle A1.</p>
     <div class="table-wrap" id="table-resultats" hidden><table><thead><tr><th scope="col">Axe</th><th scope="col">Entrée reçue</th><th scope="col">Prévision</th></tr></thead><tbody id="sorties"></tbody></table></div>
   </details>
+  </div>
+  <!--SCENARIOS-->
+  <!--REGISTRE-->
+  <!--ANALYSES-->
   <details class="panel volet" id="evaluation">
     <summary>Évaluation des modèles <span id="origine-donnees"></span></summary>
     <p id="protocole"></p><div class="table-wrap"><table><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
@@ -108,6 +125,9 @@
 </script>
 <script>
 /*INTERFACE*/
+</script>
+<script>
+/*OUTILS*/
 </script>
 </body>
 </html>

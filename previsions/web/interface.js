@@ -55,6 +55,11 @@ let automatique = false;
 let temps = 0;
 let image = null;
 let dernierInstant = null;
+let contexteLot = {};
+
+function contexteLotCarte() {
+  return {...contexteLot};
+}
 
 function arreterHorloge() {
   if (image !== null) cancelAnimationFrame(image);
@@ -103,6 +108,18 @@ function reinitialiser() {
   parId("port-titre").textContent = s.port_transit;
   parId("lot-resume").textContent = [formulaire.elements.produit.selectedOptions[0].textContent, masse,
     /^\d{4}-\d{2}-\d{2}$/.test(s.date_lot) ? dateLisible(s.date_lot) : ""].filter(Boolean).join(" · ");
+  const intervention = contexteLot.intervention;
+  const note = [contexteLot.nom || contexteLot.id, contexteLot.echeance && "Échéance du " + dateLisible(contexteLot.echeance)];
+  if (intervention) {
+    const precision = intervention.type === "retard" ? "+" + intervention.jours + " j simulés" :
+      "date constatée le " + dateLisible(intervention.date);
+    note.push("Parcours révisé à A" + intervention.axe + " · " + precision);
+  }
+  const contexte = parId("contexte-expedition");
+  contexte.textContent = note.filter(Boolean).join(" · ");
+  contexte.hidden = !contexte.textContent;
+  parId("restaurer-initial").hidden = !intervention;
+  parId("lot-outil").textContent = [contexteLot.nom || contexteLot.id, masse, s.port_transit].filter(Boolean).join(" · ");
   for (const b of document.querySelectorAll("[data-exemple]")) {
     const identique = Object.entries(paquet.exemples[b.dataset.exemple]).every(([k, v]) => s[k] === v);
     b.setAttribute("aria-pressed", String(identique));
@@ -120,6 +137,7 @@ function reinitialiser() {
   parId("transmission").textContent = "Premier modèle · A1 Production et lot";
   parId("lien-axe").hidden = true;
   parId("erreur").textContent = "";
+  parId("parametres-erreur").textContent = "";
   parId("annonce").textContent = "";
   parId("sorties").replaceChildren();
   parId("compteur").textContent = "0 / 7";
@@ -127,14 +145,35 @@ function reinitialiser() {
   parId("attente").hidden = false;
   mettreAJourRail();
   commandes();
+  document.dispatchEvent(new CustomEvent("lot-modifie", {detail: {scenario: s, contexte: contexteLotCarte()}}));
 }
 
-function chargerExemple(nom) {
-  for (const [champ, v] of Object.entries(paquet.exemples[nom])) {
+function remplirParametres(s) {
+  for (const champ of Object.keys(paquet.exemples.cuivre)) {
+    const v = s[champ];
     if (champ === "taux_payabilite") formulaire.elements.payabilite_pct.value = v * 100;
     else formulaire.elements[champ].value = v;
   }
+}
+
+function chargerExemple(nom) {
+  contexteLot = {};
+  remplirParametres(paquet.exemples[nom]);
   reinitialiser();
+}
+
+function chargerLotCarte(s, choix = {}) {
+  const nouveau = {...s, port_transit: choix.port ?? s.port_transit};
+  preparerScenario(nouveau);
+  const actuel = lireFormulaire();
+  const identique = Object.keys(actuel).every(champ => actuel[champ] === nouveau[champ]);
+  const precedent = identique && !choix.id ? contexteLot : {};
+  contexteLot = {id: choix.id ?? precedent.id, nom: choix.nom ?? precedent.nom, echeance: choix.echeance ?? precedent.echeance,
+    intervention: choix.intervention ?? null};
+  remplirParametres(nouveau);
+  reinitialiser();
+  window.ouvrirOutilCarte("trajet");
+  if (jouer(true)) parId("lecture").focus({preventScroll: true});
 }
 
 function afficherEtape(r, modele, surCarte) {
@@ -147,13 +186,18 @@ function afficherEtape(r, modele, surCarte) {
   parId("numero-etape").textContent = "Modèle A" + axe + " sur 7";
   parId("titre-etape").textContent = modele.nom;
   parId("lieu-etape").textContent = surCarte.lieu;
-  parId("libelle-sortie").textContent = modele.libelle + " · prévision";
+  const intervention = contexteLot.intervention;
+  let nature = "prévision";
+  if (r.statut_jalon) nature = r.statut_jalon === "constate" ? "date constatée" : "retard simulé";
+  else if (intervention && axe > intervention.axe) nature = "prévision révisée";
+  parId("libelle-sortie").textContent = modele.libelle + " · " + nature;
   parId("valeur-sortie").textContent = sortie;
   parId("precision-sortie").textContent = precision;
   parId("bloc-entree").hidden = false;
   parId("libelle-entree").textContent = source;
   parId("valeur-entree").textContent = entree;
-  parId("description-etape").textContent = axe === 7 ?
+  parId("description-etape").textContent = r.statut_jalon ? "Le jalon était initialement prévu le " +
+    dateLisible(r.date_initiale) + ". Le jalon révisé alimente le modèle suivant." : axe === 7 ?
     "Le règlement peut intervenir avant la mainlevée. L’enveloppe représente l’instruction de paiement." : modele.definition;
   parId("transmission").textContent = axe < 7 ? "Prochaine entrée → A" + (axe + 1) + " · " + paquet.modeles[axe].nom :
     "Fin de la chaîne · Paiement estimé";
@@ -170,6 +214,7 @@ function afficherEtape(r, modele, surCarte) {
   const cellule = ligne.insertCell();
   cellule.append(element("strong", sortie));
   if (precision) cellule.append(element("small", precision));
+  if (nature !== "prévision") cellule.append(element("small", nature));
   parId("compteur").textContent = axe + " / 7";
   parId("table-resultats").hidden = false;
   parId("attente").hidden = true;
@@ -244,7 +289,7 @@ function jouer(enContinu) {
         return false;
       }
       scenario = lireFormulaire();
-      chaine = predireParEtapes(paquet.modeles, scenario);
+      chaine = predireParEtapes(paquet.modeles, scenario, contexteLot.intervention ?? null);
       parId("erreur").textContent = verifierPlages(scenario);
     }
     automatique = enContinu;
@@ -286,11 +331,6 @@ function afficherEvaluation() {
   parId("scores").replaceChildren(...lignes);
 }
 
-function ouvrirEvaluationCiblee() {
-  if (location.hash === "#evaluation") parId("evaluation").open = true;
-}
-window.addEventListener("hashchange", ouvrirEvaluationCiblee);
-ouvrirEvaluationCiblee();
 for (const bouton of document.querySelectorAll("[data-exemple]")) {
   bouton.addEventListener("click", () => chargerExemple(bouton.dataset.exemple));
 }
@@ -299,6 +339,11 @@ parId("suivante").addEventListener("click", () => jouer(false));
 parId("depart").addEventListener("click", () => {
   reinitialiser();
   parId("lecture").focus();
+});
+parId("restaurer-initial").addEventListener("click", () => {
+  contexteLot = {...contexteLot, intervention: null};
+  reinitialiser();
+  parId("lecture").focus({preventScroll: true});
 });
 parId("modifier").addEventListener("click", () => {
   if (etat === "lecture") mettreEnPause();
@@ -315,10 +360,26 @@ mouvementReduit.addEventListener("change", () => {
   avancerSurCarte(trajet[i], fraction);
   rail[i].style.setProperty("--avance", String(fraction));
 });
-formulaire.addEventListener("input", reinitialiser);
-formulaire.addEventListener("change", reinitialiser);
+function lotEdite() {
+  contexteLot = {};
+  reinitialiser();
+}
+formulaire.addEventListener("input", lotEdite);
+formulaire.addEventListener("change", lotEdite);
 formulaire.addEventListener("submit", e => {
   e.preventDefault();
+  if (parId("parametres-outil").contains(formulaire)) {
+    try {
+      preparerScenario(lireFormulaire());
+    } catch (err) {
+      parId("parametres-erreur").textContent = err.message;
+      return;
+    }
+    parId("parametres-erreur").textContent = "";
+    parId("parametres").open = false;
+    parId("parametres").querySelector("summary").focus();
+    return;
+  }
   reinitialiser();
   if (jouer(true)) {
     parId("parametres").open = false;

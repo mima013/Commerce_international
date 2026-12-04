@@ -1,0 +1,20 @@
+.outil-scenario .scenario-champs {grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px}
+.scenario-outils {display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px}
+.scenario-secondaire {
+  min-height: 42px; padding: 9px 16px; border: 1px solid #87a89a; border-radius: 999px;
+  font: 650 .875rem/1.35 var(--sans); background: #f3f8f1; color: var(--vert);
+}
+.scenario-secondaire:hover {background: #e2eee2}
+.outil-scenario .scenario-repere {margin: 8px 0 0; color: var(--secondaire); font-size: .875rem}
+.outil-scenario .scenario-message:not(:empty) {
+  padding: 10px 14px; background: #edf5eb; color: var(--encre); border-left: 3px solid var(--vert);
+}
+.outil-scenario .scenario-message[data-erreur="true"] {background: #fff0dd; border-color: #965020; color: #763917}
+.outil-scenario tbody th {color: var(--encre); font-size: .9rem}
+.outil-scenario [data-jalon-saisi] {background: #eef6e9}
+.outil-scenario td small {font-size: .78rem}
+@media(max-width: 630px) {
+  .outil-scenario .scenario-champs {grid-template-columns: 1fr}
+  .outil-scenario td, .outil-scenario th {padding: 7px 3px; font-size: .8rem; hyphens: auto}
+  .outil-scenario td small {font-size: .74rem}
+}

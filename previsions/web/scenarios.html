@@ -1,0 +1,51 @@
+<details class="panel volet outil-scenario" id="comparateur">
+  <summary>Comparer les corridors</summary>
+  <p>Compare les dates des deux itinéraires en gardant le même produit, la même masse et les mêmes conditions de paiement.</p>
+  <div class="scenario-outils">
+    <button type="button" class="principal" id="comparer-corridors">Comparer Durban et Dar es Salaam</button>
+  </div>
+  <p class="scenario-message" id="comparateur-message" role="status"></p>
+  <div id="comparateur-resultat" hidden>
+    <div class="table-wrap"><table>
+      <caption class="sr">Dates prévues pour le même lot par port de chargement</caption>
+      <thead><tr><th scope="col">Jalon</th><th scope="col">Durban</th><th scope="col">Dar es Salaam</th><th scope="col">Dar par rapport à Durban</th></tr></thead>
+      <tbody id="comparateur-lignes"></tbody>
+    </table></div>
+    <div class="scenario-outils" role="group" aria-label="Lire le trajet par le port choisi">
+      <button type="button" class="scenario-secondaire" data-lire-port="Durban">Suivre via Durban</button>
+      <button type="button" class="scenario-secondaire" data-lire-port="Dar es Salaam">Suivre via Dar es Salaam</button>
+    </div>
+  </div>
+</details>
+
+<details class="panel volet outil-scenario" id="incident">
+  <summary>Simuler un retard ou saisir un jalon constaté</summary>
+  <p>Choisis l’étape concernée. Le jalon saisi devient l’entrée des modèles suivants et la prévision initiale reste visible.</p>
+  <form id="incident-formulaire">
+    <div class="champs scenario-champs">
+      <label>Étape concernée<select name="axe">
+        <option value="3">A3 · Sortie autorisée de RDC</option>
+        <option value="4">A4 · Arrivée au port de chargement</option>
+        <option value="5">A5 · Arrivée à Abidjan</option>
+        <option value="6">A6 · Mainlevée ivoirienne</option>
+      </select></label>
+      <label>Type de saisie<select name="type">
+        <option value="retard">Retard simulé</option>
+        <option value="constat">Date constatée</option>
+      </select></label>
+      <label id="incident-champ-jours">Retard (jours)<input name="jours" type="number" min="0" step="1" value="3" required></label>
+      <label id="incident-champ-date" hidden>Date constatée<input name="date" type="date" disabled required></label>
+    </div>
+    <p class="scenario-repere" id="incident-repere"></p>
+    <button type="submit" class="principal">Recalculer les jalons suivants</button>
+  </form>
+  <p class="scenario-message" id="incident-message" role="status"></p>
+  <div id="incident-resultat" hidden>
+    <div class="table-wrap"><table>
+      <caption class="sr">Dates du lot avant et après la saisie</caption>
+      <thead><tr><th scope="col">Jalon</th><th scope="col">Prévision initiale</th><th scope="col">Après saisie</th><th scope="col">Écart</th></tr></thead>
+      <tbody id="incident-lignes"></tbody>
+    </table></div>
+    <div class="scenario-outils"><button type="button" class="scenario-secondaire" id="incident-lire">Lire le parcours révisé sur la carte</button></div>
+  </div>
+</details>
