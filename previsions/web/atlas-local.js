@@ -271,7 +271,9 @@
     const signature=(documentaire||port)+"/"+section.id+"/"+cle;
     if(signature!==dernierLieuAnnonce) {
       dernierLieuAnnonce=signature;
-      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:p}));
+      const traceLocale = section.mode === "route" ? section.coords : null;
+      const couleurTrace = documentaire ? "#76467b" : port === "Durban" ? "#9d4824" : "#16668b";
+      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:{...p,traceLocale,couleurTrace}}));
     }
   }
   function changerSection(i) {

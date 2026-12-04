@@ -1,11 +1,19 @@
 .rues {margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bord)}
 .rues[hidden], #rues-panneau[hidden] {display: none}
 .rues-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px}
-.rues-actions button {min-height: 40px; padding: 6px 11px; border: 1px solid #adc5b9; border-radius: 8px; background: #fff; color: #164c3c; font: 700 .84rem/1.35 var(--sans); text-align: left; cursor: pointer}
+.rues-actions button, .rues-commandes button {min-height: 40px; padding: 6px 11px; border: 1px solid #adc5b9; border-radius: 8px; background: #fff; color: #164c3c; font: 700 .84rem/1.35 var(--sans); text-align: left; cursor: pointer}
 .rues-actions button:hover, .rues-actions button[aria-expanded="true"] {background: #edf5eb; border-color: #648d78}
 .rues-actions a, .rues-credit a {color: #285648; text-decoration: underline; text-underline-offset: .16em}
 .rues-actions a {display: inline-flex; align-items: center; min-height: 36px; font-size: .81rem}
 #rues-repere {margin: 10px 0 7px; color: var(--secondaire); font-size: .85rem}
-#rues-fenetre {background: #e7eee4; overflow: hidden; border-radius: 8px}
-#rues-fenetre iframe {display: block; width: 100%; height: clamp(230px, 37vh, 360px); border: 0}
-.rues-credit {margin: 6px 0 0; font-size: .75rem}
+.rues-commandes {display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:6px 0}
+.rues-commandes button:disabled {opacity:.45}
+#rues-fenetre {position:relative; isolation:isolate; background:#e7eee4; height:clamp(230px,37vh,360px); overflow:hidden; border:1px solid #c6d6ca; border-radius:8px; touch-action:none; cursor:grab; user-select:none}
+#rues-fenetre:active {cursor:grabbing}
+#rues-tuiles, #rues-trace {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+#rues-tuiles img {position:absolute; top:0; left:0; width:256px; height:256px; max-width:none; max-height:none; border:0; padding:0}
+#rues-trace path {stroke-linecap:round; stroke-linejoin:round}
+#rues-marque {position:absolute; left:0; top:0; width:14px; height:14px; margin:-7px; border-radius:50%; background:#113e35; border:3px solid white; box-shadow:0 0 0 2px #113e35; box-sizing:border-box; pointer-events:none}
+.rues-credit {position:absolute; right:0; bottom:0; padding:2px 5px; border-radius:4px 0 0; font-size:.72rem; background:#fffffff0}
+#rues-etat {font-size:.82rem; color:#7c401c; margin:6px 0 0}
+#rues-etat:empty {display:none}

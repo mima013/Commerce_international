@@ -5,7 +5,20 @@
   </div>
   <div id="rues-panneau" hidden>
     <p id="rues-repere"></p>
-    <div id="rues-fenetre"></div>
-    <p class="rues-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© Les contributeurs d’OpenStreetMap</a></p>
+    <div class="rues-commandes" role="group" aria-label="Vue des rues">
+      <button type="button" id="rues-moins" aria-label="Dézoomer le plan des rues">−</button>
+      <button type="button" id="rues-plus" aria-label="Zoomer sur le plan des rues">+</button>
+      <button type="button" id="rues-centrer">Recentrer sur le repère</button>
+    </div>
+    <div id="rues-fenetre" tabindex="0" role="region" aria-label="Plan des rues déplaçable" aria-describedby="rues-repere">
+      <div id="rues-tuiles" aria-hidden="true"></div>
+      <svg id="rues-trace" aria-hidden="true" preserveAspectRatio="none">
+        <path id="rues-halo" fill="none" stroke="white" stroke-width="6" vector-effect="non-scaling-stroke"/>
+        <path id="rues-trajet" fill="none" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span id="rues-marque" aria-hidden="true"></span>
+      <div class="rues-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© Les contributeurs d’OpenStreetMap</a></div>
+    </div>
+    <p id="rues-etat" role="status"></p>
   </div>
 </section>
