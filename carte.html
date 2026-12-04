@@ -631,14 +631,22 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
 .rues {margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bord)}
 .rues[hidden], #rues-panneau[hidden] {display: none}
 .rues-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px}
-.rues-actions button {min-height: 40px; padding: 6px 11px; border: 1px solid #adc5b9; border-radius: 8px; background: #fff; color: #164c3c; font: 700 .84rem/1.35 var(--sans); text-align: left; cursor: pointer}
+.rues-actions button, .rues-commandes button {min-height: 40px; padding: 6px 11px; border: 1px solid #adc5b9; border-radius: 8px; background: #fff; color: #164c3c; font: 700 .84rem/1.35 var(--sans); text-align: left; cursor: pointer}
 .rues-actions button:hover, .rues-actions button[aria-expanded="true"] {background: #edf5eb; border-color: #648d78}
 .rues-actions a, .rues-credit a {color: #285648; text-decoration: underline; text-underline-offset: .16em}
 .rues-actions a {display: inline-flex; align-items: center; min-height: 36px; font-size: .81rem}
 #rues-repere {margin: 10px 0 7px; color: var(--secondaire); font-size: .85rem}
-#rues-fenetre {background: #e7eee4; overflow: hidden; border-radius: 8px}
-#rues-fenetre iframe {display: block; width: 100%; height: clamp(230px, 37vh, 360px); border: 0}
-.rues-credit {margin: 6px 0 0; font-size: .75rem}
+.rues-commandes {display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:6px 0}
+.rues-commandes button:disabled {opacity:.45}
+#rues-fenetre {position:relative; isolation:isolate; background:#e7eee4; height:clamp(230px,37vh,360px); overflow:hidden; border:1px solid #c6d6ca; border-radius:8px; touch-action:none; cursor:grab; user-select:none}
+#rues-fenetre:active {cursor:grabbing}
+#rues-tuiles, #rues-trace {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+#rues-tuiles img {position:absolute; top:0; left:0; width:256px; height:256px; max-width:none; max-height:none; border:0; padding:0}
+#rues-trace path {stroke-linecap:round; stroke-linejoin:round}
+#rues-marque {position:absolute; left:0; top:0; width:14px; height:14px; margin:-7px; border-radius:50%; background:#113e35; border:3px solid white; box-shadow:0 0 0 2px #113e35; box-sizing:border-box; pointer-events:none}
+.rues-credit {position:absolute; right:0; bottom:0; padding:2px 5px; border-radius:4px 0 0; font-size:.72rem; background:#fffffff0}
+#rues-etat {font-size:.82rem; color:#7c401c; margin:6px 0 0}
+#rues-etat:empty {display:none}
 
 </style>
 </head>
@@ -763,8 +771,21 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   </div>
   <div id="rues-panneau" hidden>
     <p id="rues-repere"></p>
-    <div id="rues-fenetre"></div>
-    <p class="rues-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© Les contributeurs d’OpenStreetMap</a></p>
+    <div class="rues-commandes" role="group" aria-label="Vue des rues">
+      <button type="button" id="rues-moins" aria-label="Dézoomer le plan des rues">−</button>
+      <button type="button" id="rues-plus" aria-label="Zoomer sur le plan des rues">+</button>
+      <button type="button" id="rues-centrer">Recentrer sur le repère</button>
+    </div>
+    <div id="rues-fenetre" tabindex="0" role="region" aria-label="Plan des rues déplaçable" aria-describedby="rues-repere">
+      <div id="rues-tuiles" aria-hidden="true"></div>
+      <svg id="rues-trace" aria-hidden="true" preserveAspectRatio="none">
+        <path id="rues-halo" fill="none" stroke="white" stroke-width="6" vector-effect="non-scaling-stroke"/>
+        <path id="rues-trajet" fill="none" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span id="rues-marque" aria-hidden="true"></span>
+      <div class="rues-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© Les contributeurs d’OpenStreetMap</a></div>
+    </div>
+    <p id="rues-etat" role="status"></p>
   </div>
 </section>
 
@@ -2796,66 +2817,179 @@ chargerExemple("cuivre");
   choix.addEventListener("change", () => identifier(choix.value));
 })();
 
-// L’atlas et les modèles restent locaux. Le plan OSM se charge uniquement à son ouverture.
+// Tuiles OSM standard, projetées en Web Mercator comme le tracé routier superposé.
 (() => {
-  const section = document.getElementById("plan-rues");
-  const bouton = document.getElementById("rues-ouvrir");
-  const lien = document.getElementById("rues-lien");
-  const panneau = document.getElementById("rues-panneau");
-  const fenetre = document.getElementById("rues-fenetre");
-  const legende = document.getElementById("rues-repere");
-  let repere = null;
+  const id = nom => document.getElementById(nom);
+  const section = id("plan-rues"), bouton = id("rues-ouvrir"), lien = id("rues-lien");
+  const panneau = id("rues-panneau"), fenetre = id("rues-fenetre"), tuiles = id("rues-tuiles");
+  const marque = id("rues-marque"), trace = id("rues-trace"), etat = id("rues-etat");
+  const moins = id("rues-moins"), plus = id("rues-plus");
+  const images = new Map(), doigts = new Map();
+  const minZoom = 8, maxZoom = 19;
+  let repere = null, centre = null, zoom = 15, dessin = null, pincement = null;
 
+  function projeter(lon, lat) {
+    const angle = lat * Math.PI / 180;
+    return {x: (lon + 180) / 360, y: (1 - Math.asinh(Math.tan(angle)) / Math.PI) / 2};
+  }
+  function actualiserEtat() {
+    if (panneau.hidden) return;
+    const erreur = [...images.values()].some(img => img.dataset.erreur);
+    etat.textContent = erreur ? "Une partie du fond de rues est indisponible. Le lien « Ouvrir dans OpenStreetMap » donne accès au même repère." : "";
+  }
+  function afficher() {
+    dessin = null;
+    if (panneau.hidden || !repere) return;
+    const largeur = fenetre.clientWidth, hauteur = fenetre.clientHeight;
+    if (!largeur || !hauteur) return;
+    const monde = 256 * 2 ** zoom;
+    centre.x = Math.min(1 - largeur / (2 * monde), Math.max(largeur / (2 * monde), centre.x));
+    centre.y = Math.min(1 - hauteur / (2 * monde), Math.max(hauteur / (2 * monde), centre.y));
+    const gauche = centre.x * monde - largeur / 2, haut = centre.y * monde - hauteur / 2;
+    const actives = new Set();
+    for (let y = Math.floor(haut / 256); y <= Math.floor((haut + hauteur - 1) / 256); y++) {
+      for (let x = Math.floor(gauche / 256); x <= Math.floor((gauche + largeur - 1) / 256); x++) {
+        const cle = zoom + "/" + x + "/" + y;
+        actives.add(cle);
+        let img = images.get(cle);
+        if (!img) {
+          img = new Image();
+          img.alt = "";
+          img.draggable = false;
+          img.referrerPolicy = "strict-origin-when-cross-origin";
+          img.onerror = () => {
+            img.dataset.erreur = "1";
+            img.style.visibility = "hidden";
+            if (images.get(cle) === img) actualiserEtat();
+          };
+          images.set(cle, img);
+          tuiles.append(img);
+          img.src = "https://tile.openstreetmap.org/" + cle + ".png";
+        }
+        img.style.transform = "translate(" + Math.round(x * 256 - gauche) + "px," + Math.round(y * 256 - haut) + "px)";
+      }
+    }
+    for (const [cle, img] of images) {
+      if (!actives.has(cle)) { img.remove(); images.delete(cle); }
+    }
+    const point = projeter(repere.lon, repere.lat);
+    marque.style.transform = "translate(" + (point.x * monde - gauche) + "px," + (point.y * monde - haut) + "px)";
+    trace.setAttribute("viewBox", [gauche / monde, haut / monde, largeur / monde, hauteur / monde].join(" "));
+    moins.disabled = zoom <= minZoom;
+    plus.disabled = zoom >= maxZoom;
+    actualiserEtat();
+  }
+  function programmer() {
+    if (!panneau.hidden && dessin === null) dessin = requestAnimationFrame(afficher);
+  }
+  function changerZoom(sens) {
+    zoom = Math.max(minZoom, Math.min(maxZoom, zoom + sens));
+    programmer();
+  }
+  function recentrer() {
+    centre = projeter(repere.lon, repere.lat);
+    zoom = 15;
+    programmer();
+  }
   function fermer() {
-    fenetre.replaceChildren();
     panneau.hidden = true;
+    if (dessin !== null) cancelAnimationFrame(dessin);
+    dessin = null;
+    doigts.clear();
+    pincement = null;
+    images.clear();
+    tuiles.replaceChildren();
+    etat.textContent = "";
     bouton.setAttribute("aria-expanded", "false");
     if (repere) bouton.textContent = "Voir les rues · " + repere.nom;
   }
-
   function montrerRepere(point) {
     const valable = point && point.type !== "mer" && point.nom &&
       Number.isFinite(point.lat) && Math.abs(point.lat) < 85 &&
       Number.isFinite(point.lon) && Math.abs(point.lon) <= 180;
-    if (valable && repere && point.nom === repere.nom && point.lat === repere.lat && point.lon === repere.lon) return;
+    if (valable && repere && point.nom === repere.nom && point.lat === repere.lat && point.lon === repere.lon &&
+        point.traceLocale === repere.traceLocale && point.couleurTrace === repere.couleurTrace) return;
     repere = valable ? point : null;
     fermer();
     section.hidden = !repere;
-    if (!repere) {
-      lien.removeAttribute("href");
-      return;
-    }
+    if (!repere) { lien.removeAttribute("href"); return; }
     const carte = new URL("https://www.openstreetmap.org/");
     carte.search = new URLSearchParams({mlat: point.lat, mlon: point.lon});
     carte.hash = "map=15/" + point.lat + "/" + point.lon;
     lien.href = carte.href;
     lien.setAttribute("aria-label", "Ouvrir " + point.nom + " dans OpenStreetMap, nouvel onglet");
-    legende.textContent = "Ce plan en ligne situe « " + point.nom + " ». Déplace-le ou zoome pour explorer les voies autour du marqueur.";
+    const route = Array.isArray(point.traceLocale) ? point.traceLocale : [];
+    const d = route.map(([lon, lat], i) => {
+      const p = projeter(lon, lat);
+      return (i ? "L" : "M") + p.x.toFixed(9) + "," + p.y.toFixed(9);
+    }).join(" ");
+    id("rues-halo").setAttribute("d", d);
+    id("rues-trajet").setAttribute("d", d);
+    id("rues-trajet").setAttribute("stroke", point.couleurTrace || "#9d4824");
+    id("rues-repere").textContent = "Le point situe « " + point.nom + " ». " +
+      (route.length ? "Le trait coloré indique le tronçon routier de référence. " : "") +
+      "Fais glisser le plan ou utilise les flèches du clavier.";
   }
-
   bouton.addEventListener("click", () => {
-    if (!panneau.hidden || !repere) {
-      fermer();
-      return;
-    }
-    const {lat, lon, nom} = repere;
-    const demiHauteur = .009;
-    const demiLargeur = .016 / Math.cos(lat * Math.PI / 180);
-    const limites = [lon - demiLargeur, lat - demiHauteur, lon + demiLargeur, lat + demiHauteur];
-    const carte = new URL("https://www.openstreetmap.org/export/embed.html");
-    carte.search = new URLSearchParams({
-      bbox: limites.map(n => n.toFixed(5)).join(","),
-      layer: "mapnik",
-      marker: lat + "," + lon
-    });
-    const cadre = document.createElement("iframe");
-    cadre.title = "Plan interactif des rues autour de " + nom;
-    cadre.src = carte.href;
-    fenetre.replaceChildren(cadre);
+    if (!panneau.hidden || !repere) { fermer(); return; }
     panneau.hidden = false;
     bouton.setAttribute("aria-expanded", "true");
-    bouton.textContent = "Fermer le plan des rues · " + nom;
+    bouton.textContent = "Fermer le plan des rues · " + repere.nom;
+    recentrer();
   });
+  moins.addEventListener("click", () => changerZoom(-1));
+  plus.addEventListener("click", () => changerZoom(1));
+  id("rues-centrer").addEventListener("click", recentrer);
+  fenetre.addEventListener("keydown", e => {
+    if (e.target !== fenetre) return;
+    const pas = 64 / (256 * 2 ** zoom);
+    const directions = {ArrowLeft: [-pas,0], ArrowRight: [pas,0], ArrowUp: [0,-pas], ArrowDown:[0,pas]};
+    if (directions[e.key]) {
+      const [x,y] = directions[e.key];
+      centre.x += x; centre.y += y;
+      programmer();
+    } else if (e.key === "+" || e.key === "=") changerZoom(1);
+    else if (e.key === "-") changerZoom(-1);
+    else return;
+    e.preventDefault();
+  });
+  function deuxDoigts() {
+    const [a,b] = [...doigts.values()];
+    return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, distance:Math.hypot(a.x-b.x, a.y-b.y)};
+  }
+  function coordonnees(e) {
+    const cadre = fenetre.getBoundingClientRect();
+    return {x:e.clientX-cadre.left-fenetre.clientWidth/2, y:e.clientY-cadre.top-fenetre.clientHeight/2};
+  }
+  fenetre.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || e.target.closest("a") || doigts.size >= 2) return;
+    fenetre.setPointerCapture(e.pointerId);
+    doigts.set(e.pointerId, coordonnees(e));
+    if (doigts.size === 2) {
+      const milieu = deuxDoigts(), monde = 256 * 2 ** zoom;
+      pincement = {x:centre.x+milieu.x/monde, y:centre.y+milieu.y/monde, zoom, distance:Math.max(1,milieu.distance)};
+    }
+  });
+  fenetre.addEventListener("pointermove", e => {
+    const precedent = doigts.get(e.pointerId);
+    if (!precedent) return;
+    const point = coordonnees(e);
+    doigts.set(e.pointerId, point);
+    if (pincement && doigts.size === 2) {
+      const milieu = deuxDoigts();
+      zoom = Math.max(minZoom, Math.min(maxZoom, pincement.zoom + Math.round(Math.log2(Math.max(1,milieu.distance) / pincement.distance))));
+      const monde = 256 * 2 ** zoom;
+      centre = {x:pincement.x-milieu.x/monde, y:pincement.y-milieu.y/monde};
+    } else {
+      const monde = 256 * 2 ** zoom;
+      centre.x -= (point.x - precedent.x) / monde;
+      centre.y -= (point.y - precedent.y) / monde;
+    }
+    programmer();
+  });
+  function relacher(e) { doigts.delete(e.pointerId); pincement = null; }
+  for (const type of ["pointerup","pointercancel","lostpointercapture"]) fenetre.addEventListener(type, relacher);
+  new ResizeObserver(programmer).observe(fenetre);
   document.addEventListener("atlas-repere", e => montrerRepere(e.detail));
 })();
 
@@ -3132,7 +3266,9 @@ chargerExemple("cuivre");
     const signature=(documentaire||port)+"/"+section.id+"/"+cle;
     if(signature!==dernierLieuAnnonce) {
       dernierLieuAnnonce=signature;
-      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:p}));
+      const traceLocale = section.mode === "route" ? section.coords : null;
+      const couleurTrace = documentaire ? "#76467b" : port === "Durban" ? "#9d4824" : "#16668b";
+      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:{...p,traceLocale,couleurTrace}}));
     }
   }
   function changerSection(i) {
