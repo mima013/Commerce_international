@@ -16,6 +16,7 @@ from sklearn.preprocessing import StandardScaler
 
 from chaine import AXES, COBALT, RACINE, caracteristiques, cascade
 from donnees import charger_tables, lire_tables, matrices
+from geometrie import chemin_svg, inserer_routes
 from tableau_de_bord import construire_registre
 
 
@@ -143,21 +144,42 @@ def exporter(sortie, modeles, rapport, details, registre):
     # Les ressources de cette feuille deviennent relatives à carte.html une fois intégrées.
     page = page.replace("/*IDENTITE*/", identite.replace('url("./', 'url("visuels/'))
     page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
-    outils = ["scenarios", "registre", "analyses"]
+    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues"]
     for outil in outils:
         fragment = (web / f"{outil}.html").read_text(encoding="utf-8")
         page = page.replace(f"<!--{outil.upper()}-->", fragment)
     styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
-    scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in [*outils, "navigation", "choix-carte", "pays-carte"])
+    scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local", "navigation"]
+    scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in scripts)
     page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
     carte = (web / "corridor.svg").read_text(encoding="utf-8")
+    routes = json.loads((web / "routes-detail.json").read_text(encoding="utf-8"))
+    carte = inserer_routes(carte, routes)
+    documentaires = json.loads((web / "routes-documentaires.json").read_text(encoding="utf-8"))
+    sections_communes = {troncon["id"]: troncon for trajet in routes["corridors"].values() for troncon in trajet}
+    for nom, troncons in documentaires["corridors"].items():
+        routes["corridors"][nom] = [sections_communes[t] if isinstance(t, str) else t for t in troncons]
+    for identifiant, point in documentaires["points"].items():
+        if identifiant in routes["points"] and point != routes["points"][identifiant]:
+            raise ValueError(f"Repère géographique en conflit : {identifiant}")
+        routes["points"][identifiant] = point
+    sources = {s["url"]: s for s in routes["sources"] + documentaires["sources"]}
+    routes["sources"] = list(sources.values())
     for fichier in ["geographie", "corridors-documentaires"]:
         marqueur = "<!--" + fichier.upper().replace("-", "_") + "-->"
         if marqueur not in carte:
             raise ValueError(f"Couche manquante dans corridor.svg : {marqueur}")
         carte = carte.replace(marqueur, (web / f"{fichier}.svg").read_text(encoding="utf-8"))
+    for nom, troncons in documentaires["corridors"].items():
+        # La partie commune avec Durban figure déjà sur la carte d’ensemble.
+        branche = [s for s in troncons if isinstance(s, dict)]
+        coordonnees = [p for s in branche for p in s["geometrie"]]
+        carte = carte.replace(f"__DOC_{nom.upper()}__", chemin_svg(coordonnees))
     page = page.replace("<!--CARTE-->", carte)
-    page = page.replace("<!--DONNEES-->", texte_json(integration).replace("<", "\\u003c"))
+    fond = json.loads((web / "geographie-detail.json").read_text(encoding="utf-8"))
+    for marqueur, donnees in [("ROUTES_DETAIL", routes), ("FOND_DETAIL", fond), ("DONNEES", integration)]:
+        contenu = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        page = page.replace(f"<!--{marqueur}-->", contenu)
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
     interface = "\n".join((web / nom).read_text(encoding="utf-8") for nom in ["carte.js", "interface.js"])
     page = page.replace("/*INTERFACE*/", interface)
