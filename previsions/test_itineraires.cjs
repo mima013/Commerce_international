@@ -12,7 +12,11 @@ const fonctions = {};
 runInNewContext(lire("web/itineraires.js"), fonctions);
 
 test("chaque départ suit un trajet continu jusqu'à la destination du corridor choisi", () => {
-  const arrivees = {Durban: "abidjan", "Dar es Salaam": "abidjan", Beira: "beira", Lobito: "lobito"};
+  const arrivees = {
+    Durban: "abidjan", "Dar es Salaam": "abidjan", Beira: "beira", Lobito: "lobito",
+    "Lobito-Abidjan": "abidjan", "Beira-Abidjan": "abidjan"
+  };
+  const embarquements = {Durban: "durban", "Dar es Salaam": "dar", "Lobito-Abidjan": "lobito"};
   const avant = JSON.stringify(donneesAtlas);
   for (const depart of ["lubumbashi", "likasi", "kolwezi"]) {
     for (const [port, arrivee] of Object.entries(arrivees)) {
@@ -30,13 +34,37 @@ test("chaque départ suit un trajet continu jusqu'à la destination du corridor 
         const [u, v] = suivant.geometrie[0];
         assert.ok(Math.hypot(x - u, y - v) < .006, nom + " · raccord à " + suivant.id);
       }
-      if (arrivee === "abidjan") {
+      if (Object.hasOwn(embarquements, port)) {
         const mer = parcours.find(s => s.mode === "mer");
-        assert.equal(mer.points[0], port === "Durban" ? "durban" : "dar", nom);
+        assert.equal(mer.points[0], embarquements[port], nom);
       }
     }
   }
   assert.equal(JSON.stringify(donneesAtlas), avant, "changer de trajet doit préserver les données communes");
+});
+
+test("les prolongements conservent le trajet jusqu’au port et rejoignent Abidjan par Vridi", () => {
+  const entreePort = donneesAtlas.corridors.Durban.find(troncon => troncon.id === "vridi-abidjan");
+  for (const port of ["Lobito", "Beira"]) {
+    const prolongement = donneesAtlas.prolongements[port];
+    const debutMer = prolongement.findIndex(troncon => troncon.mode === "mer");
+    assert.equal(debutMer, port === "Beira" ? 1 : 0, port);
+    const mer = prolongement.slice(debutMer);
+    assert.ok(mer.every(troncon => troncon.mode === "mer"));
+    const [lon, lat] = mer[0].geometrie[0];
+    const terminal = donneesAtlas.points[port.toLowerCase()];
+    assert.ok(Math.hypot(terminal.lon - lon, terminal.lat - lat) < .1, "embarquement à " + port);
+    assert.deepEqual(mer.at(-1), entreePort);
+    const plusAuSud = Math.min(...mer.flatMap(t => t.geometrie.map(([, lat]) => lat)));
+    if (port === "Beira") assert.ok(plusAuSud < -34.83, "le trajet de Beira contourne le cap des Aiguilles");
+    for (const depart of ["lubumbashi", "likasi", "kolwezi"]) {
+      const terrestre = fonctions.tronconsDepuisDepart(donneesAtlas, port, depart);
+      const complet = fonctions.tronconsDepuisDepart(donneesAtlas, port + "-Abidjan", depart);
+      assert.deepEqual(Array.from(complet).slice(0, terrestre.length), Array.from(terrestre));
+      assert.deepEqual(Array.from(complet).slice(terrestre.length), prolongement);
+      assert.deepEqual(terrestre.at(-1).geometrie.at(-1), prolongement[0].geometrie[0], port);
+    }
+  }
 });
 
 test("vers Lobito, un départ de Likasi ou Kolwezi ne revient pas à Lubumbashi", () => {

@@ -16,8 +16,8 @@ Les départs proposés sont **Lubumbashi**, **Likasi** et **Kolwezi**, en RDC. L
 |---|---|---|
 | Durban | RDC → Zambie → Zimbabwe → Afrique du Sud | Prévisions sur les sept axes |
 | Dar es Salaam | RDC → Zambie → Tanzanie | Prévisions sur les sept axes |
-| Lobito | RDC → Angola | Lecture géographique jusqu’au port |
-| Beira | RDC → Zambie → Zimbabwe → Mozambique | Lecture géographique jusqu’au port |
+| Lobito | RDC → Angola | Arrêt au port ou poursuite par l’Atlantique jusqu’à Abidjan |
+| Beira | RDC → Zambie → Zimbabwe → Mozambique | Arrêt au port ou poursuite par le canal du Mozambique et le sud de l’Afrique jusqu’à Abidjan |
 
 Dans le [détail du trajet](../carte.html#details-trajet), les flèches passent d’un tronçon au suivant. Sélectionner une ville, un poste-frontière ou un port cadre la carte sur ce lieu. **Suivre le conteneur** rattache le cadrage à la lecture des sept modèles. Dans la vue d’ensemble, agrandir la carte fait apparaître les noms des villes intermédiaires du corridor sélectionné.
 
@@ -26,6 +26,8 @@ Les tronçons routiers prédictifs suivent des itinéraires calculés avec OSRM 
 Pour explorer le début du voyage, ouvrir le premier tronçon et sélectionner **Kashamata**, puis **Baya**, sur la RN1 avant Kasumbalesa. À l’autre extrémité, le dernier tronçon illustre l’approche du port d’Abidjan par le canal de Vridi. Le menu **Trajet** donne également accès aux carnets de Lobito et de Beira, avec lecture, pause et sélection du tronçon. Celui de Beira suit la route jusqu’au Mozambique. Celui de Lobito distingue l’approche routière jusqu’à Kolwezi de la liaison ferroviaire vers l’Angola.
 
 Fond et documentation des corridors : [Natural Earth](https://www.naturalearthdata.com/), [corridor Nord–Sud, SADC](https://www.sadc.int/latest-news/sadc-ministers-infrastructure-reaffirm-strategic-transportation-infrastructure), [corridor de Dar es Salaam, SSATP, p. 195](https://ppp.worldbank.org/sites/default/files/2024-08/Africa_SSATP-Legal%20Review._ENpdf.pdf#page=211), [corridor de Lobito, Lobito Atlantic Railway](https://www.lobitoatlantic.com/), [corridor de Beira, SSATP](https://documents1.worldbank.org/curated/en/099062624065590055/pdf/P1747631502efe01918fc51d71b34b63f01.pdf#page=19).
+
+Pour poursuivre depuis l’un de ces deux ports, cliquer sur **Continuer vers Abidjan** dans son carnet. La lecture reprend au port et garde la vitesse choisie. Pour inclure la traversée dès le départ en RDC, choisir **Via Lobito → Abidjan** ou **Via Beira → Abidjan** dans le menu **Trajet**. On peut également ouvrir directement [l’embarquement à Lobito](../carte.html?embarquement=Lobito#details-trajet) ou [l’embarquement à Beira](../carte.html?embarquement=Beira#details-trajet). Ces deux extensions illustrent des tracés maritimes indicatifs. Le jeu d’apprentissage des délais couvre les ports de Durban et Dar es Salaam.
 
 ## Outils de décision et de suivi
 

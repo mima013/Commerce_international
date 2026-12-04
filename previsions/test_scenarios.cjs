@@ -25,6 +25,12 @@ function decaler(iso, jours) {
   return date.toISOString().slice(0, 10);
 }
 
+test("les trajets documentaires de Lobito et de Beira restent hors des ports de prévision", () => {
+  for (const port_transit of ["Lobito", "Lobito-Abidjan", "Beira", "Beira-Abidjan"]) {
+    assert.throws(() => predireCascade(modeles, {...lot, port_transit}), /port/);
+  }
+});
+
 test("chaque pas exécute un modèle et transmet la valeur révisée sans arrondi", () => {
   const visites = [];
   const intervention = {axe: 4, type: "retard", jours: 3};

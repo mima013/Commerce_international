@@ -157,8 +157,11 @@ def exporter(sortie, modeles, rapport, details, registre):
     carte = inserer_routes(carte, routes)
     documentaires = json.loads((web / "routes-documentaires.json").read_text(encoding="utf-8"))
     sections_communes = {troncon["id"]: troncon for trajet in routes["corridors"].values() for troncon in trajet}
-    for nom, troncons in documentaires["corridors"].items():
-        routes["corridors"][nom] = [sections_communes[t] if isinstance(t, str) else t for t in troncons]
+    for groupe in ("corridors", "prolongements"):
+        routes.setdefault(groupe, {}).update({
+            nom: [sections_communes[t] if isinstance(t, str) else t for t in troncons]
+            for nom, troncons in documentaires[groupe].items()
+        })
     for identifiant, point in documentaires["points"].items():
         if identifiant in routes["points"] and point != routes["points"][identifiant]:
             raise ValueError(f"Repère géographique en conflit : {identifiant}")
@@ -175,6 +178,15 @@ def exporter(sortie, modeles, rapport, details, registre):
         branche = [s for s in troncons if isinstance(s, dict)]
         coordonnees = [p for s in branche for p in s["geometrie"]]
         carte = carte.replace(f"__DOC_{nom.upper()}__", chemin_svg(coordonnees))
+    for nom, troncons in routes["prolongements"].items():
+        coordonnees = troncons[0]["geometrie"].copy()
+        for troncon in troncons[1:]:
+            if coordonnees[-1] != troncon["geometrie"][0]:
+                raise ValueError(f"Rupture du prolongement de {nom} au tronçon {troncon['id']}")
+            coordonnees.extend(troncon["geometrie"][1:])
+        if coordonnees[0] != routes["corridors"][nom][-1]["geometrie"][-1]:
+            raise ValueError(f"Le prolongement ne part pas du terminus de {nom}.")
+        carte = carte.replace(f"__PROLONGEMENT_{nom.upper()}__", chemin_svg(coordonnees))
     page = page.replace("<!--CARTE-->", carte)
     fond = json.loads((web / "geographie-detail.json").read_text(encoding="utf-8"))
     for marqueur, donnees in [("ROUTES_DETAIL", routes), ("FOND_DETAIL", fond), ("DONNEES", integration)]:
