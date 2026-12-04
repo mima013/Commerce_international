@@ -50,7 +50,8 @@ function placerDepartCarte(depart, troncons) {
   liaisonLobito.querySelector("title").textContent = [...passages].map(cle => donneesRoutesCarte.points[cle].nom).join(" → ");
   document.querySelector("#corridors-documentaires desc").textContent =
     "Depuis " + ville.nom + ", la liaison occidentale rejoint Lobito via le réseau ferroviaire. " +
-    "Le trajet vers Beira suit le corridor de Durban jusqu’à Harare puis bifurque vers Mutare et Machipanda.";
+    "Le trajet vers Beira suit le corridor de Durban jusqu’à Harare puis bifurque vers Mutare et Machipanda. " +
+    "Les deux prolongements maritimes indicatifs rejoignent Abidjan par le canal de Vridi.";
   document.getElementById("titre-carte").textContent = "Corridors commerciaux de " + ville.nom + " à Abidjan";
   document.querySelector("figure.atlas").setAttribute("aria-label", "Carte des corridors de " + ville.nom + " à Abidjan");
   document.querySelector('#atlas-cadrage option[value="point-depart"]').textContent = "Départ · " + ville.nom;

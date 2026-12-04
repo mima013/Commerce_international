@@ -38,7 +38,7 @@
       id("atlas-local-sources").append(a);
     }
   }
-  function preparer() {
+  function preparer(indexInitial = 0) {
     charger();
     parcours = tronconsDepuisDepart(donnees, documentaire || port, depart).map(s => {
       const mesures = mesurerTroncon(s, donnees.points);
@@ -56,7 +56,7 @@
     });
     menu.replaceChildren();
     parcours.forEach((s,i) => menu.add(new Option((i+1)+" · "+s.nom,s.id)));
-    changerSection(0);
+    changerSection(indexInitial);
   }
   function zone(geom) {
     const rings = geom.type === "Polygon" || geom.type === "MultiLineString" ? geom.coordinates :
@@ -233,8 +233,8 @@
     dessinerCargo();
   }
   function voiciSource(s) {
-    if(s.mode==="mer") return "Le tracé maritime illustre un passage au large. Les escales et la position du navire ne sont pas observées.";
     if(s.precision) return s.precision;
+    if(s.mode==="mer") return "Le tracé maritime illustre un passage au large. Les escales et la position du navire ne sont pas observées.";
     if(s.mode==="rail") return "Le tracé ferroviaire illustre les liaisons documentées entre les gares.";
     return donnees.provenance?.route || "Tracé routier de référence entre les villes et les postes-frontières.";
   }
@@ -246,6 +246,8 @@
     nom.textContent=[p.nom,p.pays].filter(Boolean).join(" · ");
     let detail = p.detail;
     if (cle === depart) detail = "Ville de départ du parcours sélectionné.";
+    else if (documentaire && estProlongementDocumentaire(documentaire) &&
+             cle === portDocumentaire(documentaire).toLowerCase()) detail = "Port d’embarquement pour la traversée vers Abidjan.";
     else if (cle === "lubumbashi") detail = "Passage par Lubumbashi avant de rejoindre la RN1 vers Kasumbalesa.";
     else if (cle === "kolwezi" && !documentaire) detail = "Point routier de référence à Kolwezi.";
     description.append(nom, document.createTextNode([types[p.type]||"Repère",detail].filter(Boolean).join(" · ")));
@@ -346,7 +348,8 @@
   }
   function commandesDoc() {
     const libelles = {pret:"Lire le trajet", lecture:"Pause", pause:"Reprendre", termine:"Rejouer le trajet"};
-    const etats = {pret:"Prêt", lecture:"En cours", pause:"En pause", termine:"Arrivée à " + documentaire};
+    const destination = estProlongementDocumentaire(documentaire) ? "Abidjan" : documentaire;
+    const etats = {pret:"Prêt", lecture:"En cours", pause:"En pause", termine:"Arrivée à " + destination};
     id("atlas-doc-lecture").textContent = libelles[etatDoc];
     id("atlas-doc-etat").textContent = etats[etatDoc];
     id("atlas-doc-depart").disabled = index === 0 && etatDoc === "pret";
@@ -393,18 +396,32 @@
     }
     imageDoc = requestAnimationFrame(animerDoc);
   }
-  id("atlas-doc-lecture").addEventListener("click", () => {
-    if (!documentaire || !actif) return;
-    if (etatDoc === "lecture") {
-      suspendreLectureDoc();
-      return;
-    }
+  function lancerLectureDoc() {
     if (etatDoc === "termine") changerSection(0);
     if (zoomPoint) {zoomPoint = false; dessiner();}
     etatDoc = "lecture";
     dernierInstantDoc = null;
     commandesDoc();
     imageDoc = requestAnimationFrame(animerDoc);
+  }
+  id("atlas-doc-lecture").addEventListener("click", () => {
+    if (!documentaire || !actif) return;
+    if (etatDoc === "lecture") suspendreLectureDoc();
+    else lancerLectureDoc();
+  });
+  window.ouvrirEmbarquementDocumentaire = (portDepart, lancer = false) => {
+    charger();
+    const suite = donnees.prolongements?.[portDepart];
+    if (!Array.isArray(suite) || !suite.length) return;
+    // L’embarquement reprend exactement au dernier point du parcours terrestre.
+    const indexEmbarquement = tronconsDepuisDepart(donnees, portDepart, depart).length;
+    mode(true, null, portDepart + "-Abidjan", indexEmbarquement);
+    if (lancer) lancerLectureDoc();
+  };
+  id("atlas-doc-continuer").addEventListener("click", () => {
+    if (!actif || !donnees.prolongements?.[documentaire]?.length) return;
+    window.ouvrirEmbarquementDocumentaire(documentaire, true);
+    id("atlas-doc-lecture").focus({preventScroll:true});
   });
   id("atlas-doc-depart").addEventListener("click", () => {
     if (documentaire) changerSection(0);
@@ -422,7 +439,7 @@
     }
     dessinerCargo();
   };
-  function mode(detail,cle,routeDocumentaire=null) {
+  function mode(detail,cle,routeDocumentaire=null,indexInitial=null) {
     actif=detail;
     if (!detail || documentaire !== routeDocumentaire) suspendreLectureDoc();
     if(documentaire!==routeDocumentaire) {
@@ -432,9 +449,12 @@
     suivi.disabled=Boolean(documentaire);
     suivi.closest("label").hidden=Boolean(documentaire);
     id("atlas-doc-commandes").hidden=!documentaire;
+    id("atlas-doc-continuer").hidden = !donnees?.prolongements?.[documentaire]?.length;
     const statut=id("atlas-local-statut");
     statut.hidden=!documentaire;
-    statut.textContent=documentaire ? "Corridor documentaire · "+documentaire+" · sans prévision" : "";
+    const libelle = documentaire && estProlongementDocumentaire(documentaire) ?
+      portDocumentaire(documentaire) + " → Abidjan" : documentaire;
+    statut.textContent=documentaire ? "Corridor documentaire · "+libelle+" · sans prévision" : "";
     document.dispatchEvent(new CustomEvent("atlas-mode-local",{detail:{documentaire,mode:detail?"detail":"ensemble"}}));
     atlas.classList.toggle("mode-detail",detail);
     panneau.hidden=!detail;
@@ -443,7 +463,8 @@
     if(!detail) {
       document.dispatchEvent(new CustomEvent("atlas-repere",{detail:null})); dernierLieuAnnonce=undefined; return;
     }
-    if(!parcours) preparer();
+    if(!parcours) preparer(indexInitial ?? 0);
+    else if (indexInitial !== null) changerSection(indexInitial);
     if(cle) {
       const i=parcours.findIndex(s=>s.points.includes(cle));
       if(i>=0) { suivi.checked=false; if(i!==index) changerSection(i); choisirPoint(cle); }
@@ -453,9 +474,10 @@
   }
   window.ouvrirAtlasDetail=cle=>mode(true,cle);
   window.ouvrirAtlasDocumentaire=nom=>{
-    if(!["Lobito","Beira"].includes(nom)) return;
     charger();
-    if(donnees.corridors[nom]) mode(true,null,nom);
+    const base = portDocumentaire(nom);
+    if (["Lobito", "Beira"].includes(base) &&
+        (nom === base || donnees.prolongements?.[base]?.length)) mode(true,null,nom);
   };
   id("atlas-mode-detail").addEventListener("click",()=>mode(true));
   id("atlas-mode-ensemble").addEventListener("click",()=>mode(false));

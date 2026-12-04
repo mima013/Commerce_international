@@ -1,5 +1,17 @@
-// Le seul embranchement d’origine se situe sur la route existante Lubumbashi–Likasi–Kolwezi.
+function estProlongementDocumentaire(trajet) {
+  return trajet === "Lobito-Abidjan" || trajet === "Beira-Abidjan";
+}
+
+function portDocumentaire(trajet) {
+  return estProlongementDocumentaire(trajet) ? trajet.split("-")[0] : trajet;
+}
+
+// L'approche en RDC dépend du port. Le prolongement commence au terminus de cette approche.
 function tronconsDepuisDepart(routes, port, depart) {
+  if (estProlongementDocumentaire(port)) {
+    const embarquement = portDocumentaire(port);
+    return [...tronconsDepuisDepart(routes, embarquement, depart), ...routes.prolongements[embarquement]];
+  }
   const corridor = routes.corridors[port];
   if (depart === "lubumbashi") return corridor;
   const approche = routes.corridors.Lobito[0];

@@ -30,15 +30,22 @@
   }
   function presenterTrajet() {
     const documentaire = Boolean(reference);
+    const versAbidjan = estProlongementDocumentaire(reference);
+    const embarquement = portDocumentaire(reference);
     selectTrajet.value = reference || portLot.value;
     panneauParcours.classList.toggle("en-documentaire", documentaire);
-    parId("fin-titre").hidden = documentaire;
-    parId("port-titre").textContent = selectTrajet.value;
+    parId("fin-titre").hidden = documentaire && !versAbidjan;
+    parId("port-titre").textContent = embarquement || portLot.value;
     parId("fiche-documentaire").hidden = !documentaire;
     parId("fiche-previsions").hidden = documentaire;
     if (documentaire) {
-      parId("doc-port").textContent = "Port de " + reference;
-      parId("doc-pays").textContent = reference === "Lobito" ? "Angola · Côte atlantique" : "Mozambique · Océan Indien";
+      parId("doc-port").textContent = versAbidjan ? embarquement + " → Abidjan" : "Port de " + embarquement;
+      const pays = embarquement === "Lobito" ? "Angola" : "Mozambique";
+      const ocean = embarquement === "Lobito" ? "Côte atlantique" : "Océan Indien";
+      parId("doc-pays").textContent = versAbidjan ? pays + " → Côte d’Ivoire" : pays + " · " + ocean;
+      parId("doc-description").textContent = versAbidjan
+        ? "Le conteneur embarque à " + embarquement + " et rejoint Abidjan par le canal de Vridi. Le tracé maritime est indicatif. Aucune date d’arrivée n’est calculée pour ce corridor."
+        : "Le parcours terrestre se termine à " + embarquement + ". Choisis « Continuer vers Abidjan » pour embarquer à ce port.";
     }
   }
 

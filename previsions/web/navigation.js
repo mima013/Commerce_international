@@ -54,4 +54,10 @@
   });
   window.addEventListener("hashchange", () => afficher(location.hash.slice(1), true));
   afficher(location.hash.slice(1), Boolean(location.hash && location.hash !== "#previsions"));
+  const embarquement = new URLSearchParams(location.search).get("embarquement");
+  if (active === "trajet" && ["Lobito", "Beira"].includes(embarquement)) {
+    const ouvrirAuPort = () => window.ouvrirEmbarquementDocumentaire(embarquement);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ouvrirAuPort, {once: true});
+    else ouvrirAuPort();
+  }
 })();

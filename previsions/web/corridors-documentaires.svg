@@ -1,4 +1,4 @@
-<g id="corridors-documentaires" style="display:none" role="group" aria-label="Corridors terrestres du dossier vers Lobito et Beira, sans prévision">
+<g id="corridors-documentaires" style="display:none" role="group" aria-label="Corridors documentaires de Lobito et Beira et prolongements maritimes vers Abidjan">
   <title>Autres corridors du dossier · sans prévision</title>
   <desc>Vers Lobito en Angola, la branche ouest part de Lubumbashi et passe par Kolwezi et Dilolo. Vers Beira au Mozambique, le trajet suit le corridor de Durban jusqu’à Harare puis bifurque vers Mutare et Machipanda. Les traits repèrent les liaisons terrestres entre villes.</desc>
   <!-- Raccordement via Likasi et Tenke : Banque mondiale/SNCC, https://documents1.worldbank.org/curated/en/751691468244522905/pdf/530530PAD0P092101Official0Use0Only1.pdf#page=49
@@ -11,6 +11,10 @@
     <path id="documentaire-beira" d="__DOC_BEIRA__">
       <title>Depuis Harare → Mutare / Machipanda → Chimoio → Inchope → Beira</title>
     </path>
+  </g>
+  <g fill="none" stroke="#75477e" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round">
+    <path id="documentaire-lobito-abidjan" d="__PROLONGEMENT_LOBITO__"><title>Lobito → Abidjan · parcours maritime indicatif</title></path>
+    <path id="documentaire-beira-abidjan" d="__PROLONGEMENT_BEIRA__"><title>Beira → Abidjan · parcours maritime indicatif</title></path>
   </g>
   <g fill="#fffafc" stroke="#75477e" stroke-width="2.7">
     <path id="point-lobito" d="M375.2 282.8 l4.7 4.7 -4.7 4.7 -4.7 -4.7 Z"/>
