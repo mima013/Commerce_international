@@ -39,7 +39,11 @@ def lire_tables(source: Path) -> dict[str, pd.DataFrame]:
 
 
 def charger(source: Path) -> pd.DataFrame:
-    tables = lire_tables(source)
+    return charger_tables(lire_tables(source))
+
+
+def charger_tables(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Valide et joint les tables d'une même lecture du dossier, de l'archive ou du classeur."""
     resultat = pd.DataFrame()
     for nom, table in tables.items():
         requises = [CLE, "statut_donnee", *COLONNES[nom]]

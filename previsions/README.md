@@ -8,6 +8,20 @@ Choisir **Prévisions en chaîne** dans l’explorateur ou ouvrir directement la
 
 La fiche indique l’entrée reçue, la prévision et le prochain modèle. Le **Journal des prévisions** conserve les résultats du lot en cours. Le déplacement du conteneur illustre le corridor à vitesse de lecture. L’enveloppe représente les échanges du contrat et du paiement. Avec l’option de mouvement réduit du navigateur, la carte présente les positions d’étape sans déplacement continu. Le volet **Évaluation des modèles** donne les erreurs sur les lots de test.
 
+## Outils de décision et de suivi
+
+La barre d’outils de la carte donne accès à cinq usages complémentaires.
+
+| Outil | Utilisation |
+|---|---|
+| [Comparer les ports](../carte.html#comparateur) | Comparer les trois dates de chargement, d’arrivée à Abidjan et de paiement, à lot et contrat identiques. Sélectionner un port lance le trajet correspondant. |
+| [Simuler un incident](../carte.html#incident) | Ajouter un retard ou saisir une date constatée de A3 à A6. Les dates précédentes et la projection initiale restent consultables. La valeur corrigée devient l’entrée des modèles suivants. |
+| [Registre](../carte.html#registre) | Filtrer les lots à une date de situation et surveiller leurs échéances. Les variantes et modifications d’échéance sont enregistrées dans le navigateur utilisé. |
+| [Coûts par tonne](../carte.html#couts) | Comparer cinq postes des lots historiques par port ou par produit. Les USD/t correspondent à la somme des coûts divisée par la masse nette totale des lots retenus. |
+| [Prévu et observé](../carte.html#ecarts) | Examiner les sept résultats d’un lot réservé au test chronologique. Pour les jalons en jours, la vue distingue l’écart cumulé et la variation de cet écart depuis le jalon précédent. |
+
+Pour reproduire un exemple, sélectionner **Cobalt** puis comparer les deux ports. Via Dar es Salaam, l’arrivée à Abidjan est prévue le 25 octobre 2026. Un retard de trois jours à la sortie de RDC déplace cette date au 28 octobre et le paiement du 9 au 12 novembre. Les mouvements du registre et les coûts associés proviennent des expéditions simulées.
+
 ## Exécuter les modèles en Python
 
 Depuis le dossier contenant ce README, avec Python 3.12 et un environnement virtuel activé, exécuter les commandes suivantes.

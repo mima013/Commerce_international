@@ -15,7 +15,8 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
 from chaine import AXES, COBALT, RACINE, caracteristiques, cascade
-from donnees import charger, matrices
+from donnees import charger_tables, lire_tables, matrices
+from tableau_de_bord import construire_registre
 
 
 N_PLIS = 7
@@ -129,18 +130,26 @@ def ecrire(chemin, texte):
     Path(tmp.name).replace(chemin)
 
 
-def exporter(sortie, modeles, rapport, details):
+def exporter(sortie, modeles, rapport, details, registre):
     exemples = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((RACINE / "exemples").glob("*.json"))}
     version = hashlib.sha256(texte_json([modeles, rapport]).encode()).hexdigest()[:16]
     for modele in modeles:
         modele["serie"] = version
-    integration = {"modeles": modeles, "validation": rapport, "exemples": exemples}
+    integration = {"modeles": modeles, "validation": rapport, "exemples": exemples,
+                   "registre": registre, "tests": details.to_dict(orient="records")}
     web = RACINE / "web"
     page = (web / "carte.template.html").read_text(encoding="utf-8")
     identite = (RACINE.parent / "visuels" / "identite.css").read_text(encoding="utf-8")
     # Les ressources de cette feuille deviennent relatives à carte.html une fois intégrées.
     page = page.replace("/*IDENTITE*/", identite.replace('url("./', 'url("visuels/'))
     page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
+    outils = ["scenarios", "registre", "analyses"]
+    for outil in outils:
+        fragment = (web / f"{outil}.html").read_text(encoding="utf-8")
+        page = page.replace(f"<!--{outil.upper()}-->", fragment)
+    styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
+    scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in [*outils, "navigation"])
+    page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
     page = page.replace("<!--CARTE-->", (web / "corridor.svg").read_text(encoding="utf-8"))
     page = page.replace("<!--DONNEES-->", texte_json(integration).replace("<", "\\u003c"))
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
@@ -162,11 +171,12 @@ def main():
     parser.add_argument("--sortie", type=Path, default=RACINE.parent, help="Racine du site de destination.")
     parser.add_argument("--test", type=int, default=10, help="Nombre minimal des lots les plus récents réservés au test.")
     args = parser.parse_args()
-    dossiers = charger(args.donnees)
+    tables = lire_tables(args.donnees)
+    dossiers = charger_tables(tables)
     x, y = matrices(dossiers)
     rapport, details = evaluer(dossiers, x, y, args.test)
     modeles = entrainer_cascade(x, y)
-    exporter(args.sortie, modeles, rapport, details)
+    exporter(args.sortie, modeles, rapport, details, construire_registre(dossiers, tables))
     print(f"{len(modeles)} modèles réajustés sur {len(y)} dossiers. Page disponible dans {args.sortie / 'carte.html'}.")
     for axe, mesure in zip(AXES, rapport["mesures"], strict=True):
         print(f"A{axe['axe']} {axe['libelle']} : MAE {mesure['mae']:.3f} {axe['unite']} ; "
