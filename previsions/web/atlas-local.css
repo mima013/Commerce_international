@@ -1,0 +1,54 @@
+.atlas-modes {display:inline-flex;gap:3px;padding:3px;margin:0 0 11px;background:#edf1e9;border:1px solid #ccd7ca;border-radius:10px}
+.atlas-modes button {border:0;background:transparent;color:#3e5048;font:650 .85rem var(--sans);border-radius:7px;padding:8px 12px;min-height:36px}
+.atlas-modes button[aria-pressed="true"] {background:var(--ci-ink,#103b30);color:#fff}
+.atlas.mode-detail > .atlas-commandes,.atlas.mode-detail > .atlas-lecture-pays,.atlas.mode-detail > .dessin,.atlas.mode-detail > #atlas-aide,.atlas.mode-detail > figcaption {display:none}
+.atlas-local [hidden],.atlas-local[hidden],#atlas-local-tout[hidden] {display:none}
+.atlas-local {color:#183c31}
+#atlas-local-statut {color:#653e69;background:#f2eaf3;border-radius:5px;padding:4px 7px;margin:0 0 8px;font:650 .8rem var(--sans)}
+.atlas-local-barre,.atlas-local-options,.atlas-local-direction,.atlas-local-sous-titre,.atlas-local-legende {display:flex;align-items:center}
+.atlas-local-barre {gap:8px;align-items:end}
+.atlas-local-select {min-width:0;flex:1}
+.atlas-local-select select {margin-top:5px;width:100%;color:#173d31;border:1px solid #afc0b4;border-radius:8px;background:white;padding:7px 5px;font:700 .94rem var(--sans);min-height:40px}
+.atlas-local-direction {gap:4px}
+.atlas-local-direction button,#atlas-local-tout {border:1px solid #a7bcae;background:#fff;color:#174131;border-radius:7px;min-height:39px;min-width:39px;font:700 1rem var(--sans)}
+.atlas-local-direction button:disabled {opacity:.36}
+.atlas-local-options {gap:5px 9px;justify-content:space-between;flex-wrap:wrap;margin:8px 1px;color:#344d43;font-size:.78rem}
+#atlas-local-route {font-weight:700}
+.atlas-local-options label {display:flex;align-items:center;gap:5px}
+.atlas-local-options input {accent-color:#16644a}
+.atlas-local-plan {position:relative;overflow:hidden;background:#deebe8;border:1px solid #bdcdc1;border-radius:10px}
+#atlas-local-carte {width:100%;height:clamp(275px,31vw,375px);display:block;color:#244236;background:#dcece9;touch-action:pan-y}
+#atlas-local-tout {position:absolute;right:6px;bottom:6px;font-size:.72rem;min-width:0;min-height:30px;padding:3px 7px;box-shadow:0 1px 5px #25423624}
+.atlas-local-legende {gap:4px 12px;flex-wrap:wrap;padding:5px 2px 4px;font-size:.72rem;color:#42584b}
+.atlas-local-legende span {display:inline-flex;gap:5px;align-items:center}
+.atlas-local-legende i {display:inline-block;width:8px;height:8px;background:white;border:1.6px solid #40594c}
+.atlas-local-legende .sym-ville,.atlas-local-legende .sym-cargo {border-radius:50%}
+.atlas-local-legende .sym-frontiere {transform:rotate(45deg)}
+.atlas-local-legende .sym-port {background:#286583}
+.atlas-local-legende .sym-cargo {background:#e6a649;border-color:#664526}
+.atlas-local-arrets {margin:7px 0 0;border-top:1px solid #cedbd1;padding:9px 0 0}
+.atlas-local-sous-titre {gap:.65rem;justify-content:space-between}
+.atlas-local-sous-titre h3 {font:750 1rem var(--ci-title,var(--sans));margin:0}
+#atlas-local-nombre {font-size:.74rem;color:#526a5c}
+#atlas-local-points {list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0 8px;padding:0}
+#atlas-local-points button {color:#264539;background:#fff;border:1px solid #c6d2c9;border-radius:6px;padding:4px 7px;font:650 .77rem/1.2 var(--sans);min-height:32px}
+#atlas-local-points button[aria-pressed="true"] {background:#254d3f;color:white;border-color:#254d3f}
+#atlas-local-points button span {opacity:.77;font-variant-numeric:tabular-nums;margin-right:.32em}
+#atlas-local-description {border-left:3px solid #829b79;padding:3px 10px;color:#3e5548;font-size:.85rem;line-height:1.4}
+#atlas-local-description small {display:block;margin-top:2px;color:#516a5a;font-size:.75rem;font-variant-numeric:tabular-nums}
+#atlas-local-description strong {display:block;color:#183e30}
+.atlas-local-credit {margin:8px 0 0;color:#53685b;font-size:.70rem;line-height:1.35}
+.atlas-local-credit a {color:inherit}
+.atlas-local-sources {margin:8px 0 0;font-size:.73rem;color:#435d4f}
+.atlas-local-sources summary {display:list-item;cursor:pointer;font:600 .74rem var(--sans);padding:2px 0}
+.atlas-local-sources p {margin:4px 0}.atlas-local-sources a {color:#20563f;margin-right:.7rem}
+@media(max-width:560px) {
+ #atlas-local-carte {height:295px}
+ .atlas-local-barre {gap:4px}
+ .atlas-local-select select {font-size:.83rem}
+ .atlas-local-direction {gap:2px}
+ .atlas-local-direction button {min-width:34px}
+ #atlas-local-points button {min-height:35px}
+}
+
+#atlas-local-lieux [data-repere]:not([data-actuel]) .atlas-local-halo {visibility:hidden}

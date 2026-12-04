@@ -5,7 +5,7 @@
   const vues = liens.map(lien => lien.hash.slice(1));
   const parametres = parId("parametres");
   const editeur = parId("parametres-outil");
-  const destination = {parametres: "trajet", journal: "trajet", evaluation: "ecarts"};
+  const destination = {parametres: "trajet", journal: "trajet", evaluation: "ecarts", "details-trajet": "trajet"};
   let active = null;
 
   function afficher(id, defiler) {
@@ -27,6 +27,7 @@
     editeur.hidden = !edition;
     formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
     if (id === "parametres" || id === "journal") parId(id).open = true;
+    if (id === "details-trajet") window.ouvrirAtlasDetail();
     for (const lien of liens) {
       if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
       else lien.removeAttribute("aria-current");

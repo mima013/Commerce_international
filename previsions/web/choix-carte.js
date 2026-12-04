@@ -31,13 +31,26 @@
       portLot.dispatchEvent(new Event("change", {bubbles: true}));
     });
   }
-  document.addEventListener("lot-modifie", e => actualiserCorridor(e.detail.scenario.port_transit));
-  actualiserCorridor(portLot.value);
 
   const documentation = parId("atlas-documentation");
+  const liaisons = parId("atlas-liaisons-documentaires");
+  const retourLot = parId("atlas-revenir-lot");
+  const boutonsReference = [...liaisons.querySelectorAll("[data-detail-documentaire]")];
+  for (const bouton of boutonsReference) {
+    bouton.addEventListener("click", () => window.ouvrirAtlasDocumentaire(bouton.dataset.detailDocumentaire));
+  }
+  retourLot.addEventListener("click", () => window.ouvrirAtlasDetail());
+  document.addEventListener("atlas-mode-local", e => {
+    const reference = e.detail.documentaire;
+    parId("atlas-vitesse-label").hidden = Boolean(reference);
+    for (const bouton of boutonsReference) bouton.setAttribute("aria-pressed", String(reference === bouton.dataset.detailDocumentaire));
+    retourLot.hidden = !reference;
+  });
   function afficherDocumentation() {
     parId("corridors-documentaires").style.display = documentation.checked ? "inline" : "none";
     parId("atlas-documentation-detail").hidden = !documentation.checked;
+    liaisons.hidden = !documentation.checked;
+    if (!documentation.checked && !retourLot.hidden) window.ouvrirAtlasDetail();
     for (const option of document.querySelectorAll("[data-port-documentaire]")) {
       option.hidden = !documentation.checked;
       option.disabled = !documentation.checked;
@@ -51,6 +64,65 @@
   const cadrage = parId("atlas-cadrage");
   const echelles = [1, 1.5, 2, 3, 4];
   let niveau = 0;
+  const routes = JSON.parse(parId("routes-detail").textContent);
+  const espaceSVG = "http://www.w3.org/2000/svg";
+  const reperes = document.createElementNS(espaceSVG, "g");
+  reperes.setAttribute("class", "villes-corridor");
+  reperes.setAttribute("aria-label", "Points de passage du corridor sélectionné");
+  carte.insertBefore(reperes, carte.querySelector(".atlas-lieux"));
+  const lieuxExistants = new Set(["lubumbashi", "kasumbalesa", "dar", "durban", "abidjan"]);
+  const grandesVilles = new Set(["kapiri", "lusaka", "harare", "johannesburg", "mpika", "mbeya", "morogoro"]);
+
+  function dessinerReperes(port) {
+    const zoom = echelles[niveau];
+    const points = new Set(routes.corridors[port].filter(t => t.mode === "route").flatMap(t => t.points));
+    reperes.replaceChildren();
+    const etiquettes = [];
+    for (const id of points) {
+      if (lieuxExistants.has(id) || (niveau === 0 && !grandesVilles.has(id))) continue;
+      const p = routes.points[id];
+      const x = 199 + 13 * p.lon;
+      const y = 164 - 10 * p.lat;
+      const lien = document.createElementNS(espaceSVG, "a");
+      lien.setAttribute("href", "#details-trajet");
+      lien.setAttribute("aria-label", p.nom + " · voir le tronçon");
+      lien.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + 1 / zoom + ")");
+      lien.dataset.repere = id;
+      const titre = document.createElementNS(espaceSVG, "title");
+      titre.textContent = p.nom + " · voir le tronçon";
+      const cible = document.createElementNS(espaceSVG, "circle");
+      cible.setAttribute("r", "5.5");
+      const centre = document.createElementNS(espaceSVG, "circle");
+      centre.setAttribute("r", p.type === "frontiere" ? "3.3" : "2.6");
+      centre.setAttribute("class", "point-ville");
+      lien.append(titre, cible, centre);
+      // À proximité de plusieurs villes, garder le repère et réserver le nom au zoom suivant.
+      const largeur = 7 * p.nom.length + 10;
+      const gauche = zoom * x + 6, haut = zoom * y - 16;
+      if (niveau > 0 && etiquettes.every(b => haut + 15 < b.haut || haut > b.haut + 15 || gauche + largeur < b.gauche || gauche > b.droite)) {
+        const nom = document.createElementNS(espaceSVG, "text");
+        nom.setAttribute("x", "6");
+        nom.setAttribute("y", "-4");
+        nom.textContent = p.nom;
+        lien.append(nom);
+        etiquettes.push({haut, gauche, droite: gauche + largeur});
+      }
+      reperes.append(lien);
+    }
+  }
+  reperes.addEventListener("click", e => {
+    const lien = e.target.closest("[data-repere]");
+    if (!lien || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    window.ouvrirOutilCarte("details-trajet");
+    window.ouvrirAtlasDetail(lien.dataset.repere);
+  });
+  function mettreAJour(port) {
+    actualiserCorridor(port);
+    dessinerReperes(port);
+  }
+  document.addEventListener("lot-modifie", e => mettreAJour(e.detail.scenario.port_transit));
+  mettreAJour(portLot.value);
 
   // Conserver le centre courant lors du zoom, y compris après un déplacement manuel.
   function cadrer(indice, centre) {
@@ -66,6 +138,7 @@
     parId("atlas-echelle").textContent = valeur + " %";
     parId("atlas-moins").disabled = niveau === 0;
     parId("atlas-plus").disabled = niveau === echelles.length - 1;
+    dessinerReperes(portLot.value);
   }
   parId("atlas-moins").addEventListener("click", () => cadrer(niveau - 1));
   parId("atlas-plus").addEventListener("click", () => cadrer(niveau + 1));

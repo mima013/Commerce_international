@@ -1,0 +1,42 @@
+<div class="atlas-modes" role="group" aria-label="Affichage de la carte">
+  <button id="atlas-mode-ensemble" type="button" aria-pressed="true" aria-controls="atlas-fenetre">Vue d’ensemble</button>
+  <button id="atlas-mode-detail" type="button" aria-pressed="false" aria-controls="atlas-local">Détail du trajet</button>
+</div>
+<section id="atlas-local" class="atlas-local" aria-label="Carnet de route détaillé" hidden>
+  <p id="atlas-local-statut" hidden></p>
+  <div class="atlas-local-barre">
+    <label class="atlas-local-select"><span class="atlas-label">Tronçon du trajet</span><select id="atlas-local-section"></select></label>
+    <div class="atlas-local-direction" role="group" aria-label="Parcourir les tronçons">
+      <button type="button" id="atlas-local-precedent" aria-label="Tronçon précédent" title="Tronçon précédent">←</button>
+      <button type="button" id="atlas-local-suivant" aria-label="Tronçon suivant" title="Tronçon suivant">→</button>
+    </div>
+  </div>
+  <div class="atlas-local-options">
+    <span id="atlas-local-route"></span>
+    <label><input type="checkbox" id="atlas-local-suivre" checked> Suivre le conteneur</label>
+    <label id="atlas-vitesse-label">Vitesse du déplacement
+      <select id="atlas-vitesse"><option value=".25">¼ ×</option><option value=".5" selected>½ ×</option><option value="1">1 ×</option><option value="2">2 ×</option></select>
+    </label>
+  </div>
+  <div class="atlas-local-plan">
+    <svg id="atlas-local-carte" role="img" aria-labelledby="atlas-local-titre-svg atlas-local-desc-svg" xmlns="http://www.w3.org/2000/svg">
+      <title id="atlas-local-titre-svg">Carte du tronçon</title>
+      <desc id="atlas-local-desc-svg"></desc>
+      <g id="atlas-local-fond"></g>
+      <g id="atlas-local-trace"></g>
+      <g id="atlas-local-lieux"></g>
+      <g id="atlas-local-position" aria-hidden="true"></g>
+      <g id="atlas-local-echelle" aria-hidden="true"></g>
+    </svg>
+    <button type="button" id="atlas-local-tout" hidden>↗ Voir tout le tronçon</button>
+  </div>
+  <div class="atlas-local-legende" aria-label="Légende"><span><i class="sym-ville"></i>Ville</span><span><i class="sym-frontiere"></i>Frontière</span><span><i class="sym-port"></i>Port</span><span id="atlas-local-legende-cargo"><i class="sym-cargo"></i>Conteneur</span></div>
+  <div class="atlas-local-arrets">
+    <div class="atlas-local-sous-titre"><h3>Points de passage</h3><span id="atlas-local-nombre"></span></div>
+    <ol id="atlas-local-points" aria-label="Points de passage dans l’ordre du trajet"></ol>
+    <div id="atlas-local-description" aria-live="polite" aria-atomic="true"></div>
+    <!--RUES-->
+  </div>
+  <p class="atlas-local-credit">Fond régional · Natural Earth et geoBoundaries. Données routières · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© contributeurs OpenStreetMap</a>.</p>
+  <details class="atlas-local-sources"><summary>Sources et précision du tracé</summary><p id="atlas-local-precision"></p><div id="atlas-local-sources"></div></details>
+</section>

@@ -58,7 +58,7 @@
   <div id="parametres-outil" hidden></div>
   <div id="trajet">
   <section class="panel parcours" aria-label="Parcours prédictif du conteneur">
-    <div class="barre">
+    <div class="barre" id="details-trajet">
       <div><h2>Lubumbashi <span>→</span> <b id="port-titre"></b> <span>→</span> Abidjan</h2>
         <p><span id="lot-resume"></span> <button type="button" class="lien" id="modifier">Modifier le lot</button></p>
         <p class="contexte-expedition" id="contexte-expedition" hidden></p>
@@ -81,8 +81,15 @@
               <button type="button" data-port-carte="Dar es Salaam" aria-pressed="false"><i class="atlas-trait est" aria-hidden="true"></i>Est · Dar es Salaam</button>
             </div>
           </div>
-          <label class="atlas-autres"><input type="checkbox" id="atlas-documentation" aria-controls="corridors-documentaires atlas-documentation-detail"><span>Afficher Lobito et Beira<small>Corridors sans prévision</small></span></label>
+          <label class="atlas-autres"><input type="checkbox" id="atlas-documentation" aria-controls="corridors-documentaires atlas-documentation-detail atlas-liaisons-documentaires"><span>Afficher Lobito et Beira<small>Corridors sans prévision</small></span></label>
         </div>
+        <div id="atlas-liaisons-documentaires" class="atlas-liaisons-documentaires" role="group" aria-label="Explorer les corridors documentaires" hidden>
+          <span>Parcours sans prévision</span>
+          <button type="button" data-detail-documentaire="Lobito" aria-pressed="false">Vers Lobito</button>
+          <button type="button" data-detail-documentaire="Beira" aria-pressed="false">Vers Beira</button>
+          <button type="button" id="atlas-revenir-lot" hidden>Revenir au trajet du lot</button>
+        </div>
+        <!--ATLAS-LOCAL-->
         <div class="atlas-commandes">
           <label><span class="sr">Cadrer la carte sur un lieu</span><select id="atlas-cadrage">
             <option value="" disabled selected>Cadrer sur…</option><option value="ensemble">Vue d’ensemble</option>
@@ -112,7 +119,7 @@
             </dl>
           </details>
           <p class="atlas-notes" id="atlas-documentation-detail" hidden><i class="atlas-trait documentaire" aria-hidden="true"></i><strong>Autres trajets terrestres.</strong> Lobito (Angola) via Kolwezi et Dilolo. Beira (Mozambique) via Harare et Mutare.</p>
-          <p class="atlas-source">S · Sud via Durban. E · Est via Dar es Salaam. Trajets indicatifs. <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener">Frontières · Natural Earth</a></p>
+          <p class="atlas-source">S · Sud via Durban. E · Est via Dar es Salaam. Routes calculées avec OSRM. Parcours maritimes indicatifs. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a> · <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener">Frontières · Natural Earth</a></p>
         </figcaption>
       </figure>
       <aside class="fiche" aria-labelledby="titre-etape">
@@ -166,6 +173,8 @@
 <script>
 /*INTERFACE*/
 </script>
+<script type="application/json" id="routes-detail"><!--ROUTES_DETAIL--></script>
+<script type="application/json" id="fond-detail"><!--FOND_DETAIL--></script>
 <script>
 /*OUTILS*/
 </script>

@@ -261,6 +261,17 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
 .atlas-lecture-pays {display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin: 0; padding: 5px 8px; border-inline: 1px solid #c6d4ce; background: #f7f9f4}
 .atlas-lecture-pays select {min-height: 36px; max-width: 100%; border: 1px solid var(--line, #c6d4ce); border-radius: .5rem; background: white; color: var(--ci-ink); padding: .25rem .45rem; font: 650 .84rem var(--sans)}
 .atlas-lecture-pays p {margin: 0; color: #384e45; font-size: .83rem; line-height: 1.35}
+.villes-corridor a {cursor: pointer; color: #243f38}
+.villes-corridor circle {fill: transparent}
+.villes-corridor .point-ville {fill: #fff9e9; stroke: #233a37; stroke-width: 1.4}
+.villes-corridor text {font: 650 12px var(--sans); fill: #203f36; stroke: white; stroke-width: 3; paint-order: stroke; stroke-linejoin: round}
+.villes-corridor a:hover .point-ville, .villes-corridor a:focus .point-ville {fill: #b6e868}
+.atlas-liaisons-documentaires:not([hidden]) {display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .6rem}
+.atlas-liaisons-documentaires span {font-size: .8rem; font-weight: 650; color: #5d4264}
+.atlas-liaisons-documentaires button {border: 1px solid #bcabc0; border-radius: 7px; background: white; padding: .35rem .6rem; color: #53345d; font: 650 .82rem var(--sans)}
+.atlas-liaisons-documentaires button[aria-pressed="true"] {background: #60426a; color: white}
+#atlas-vitesse-label[hidden] {display: none}
+#atlas-vitesse {color: #234737; background: white; border: 1px solid #b7c8b9; border-radius: 5px; padding: .15rem .3rem; font: inherit}
 @media (max-width: 710px) {
   .outils-navigation {width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px}
   .outils-navigation a {padding: 6px; min-height: 38px; font-size: .825rem}

@@ -265,7 +265,11 @@ function animer(instant) {
   try {
     const i = resultats.length - 1;
     const etape = trajet[i];
-    if (dernierInstant !== null) temps = Math.min(etape.duree, temps + instant - dernierInstant);
+    if (dernierInstant !== null) {
+      const detailEnMouvement = etape.piste && !parId("atlas-local").hidden && !parId("atlas-vitesse-label").hidden;
+      const vitesse = detailEnMouvement ? Number(parId("atlas-vitesse").value) : 1;
+      temps = Math.min(etape.duree, temps + (instant - dernierInstant) * vitesse);
+    }
     dernierInstant = instant;
     const fraction = temps / etape.duree;
     if (!mouvementReduit.matches) {

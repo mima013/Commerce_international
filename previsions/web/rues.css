@@ -1,0 +1,11 @@
+.rues {margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bord)}
+.rues[hidden], #rues-panneau[hidden] {display: none}
+.rues-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px}
+.rues-actions button {min-height: 40px; padding: 6px 11px; border: 1px solid #adc5b9; border-radius: 8px; background: #fff; color: #164c3c; font: 700 .84rem/1.35 var(--sans); text-align: left; cursor: pointer}
+.rues-actions button:hover, .rues-actions button[aria-expanded="true"] {background: #edf5eb; border-color: #648d78}
+.rues-actions a, .rues-credit a {color: #285648; text-decoration: underline; text-underline-offset: .16em}
+.rues-actions a {display: inline-flex; align-items: center; min-height: 36px; font-size: .81rem}
+#rues-repere {margin: 10px 0 7px; color: var(--secondaire); font-size: .85rem}
+#rues-fenetre {background: #e7eee4; overflow: hidden; border-radius: 8px}
+#rues-fenetre iframe {display: block; width: 100%; height: clamp(230px, 37vh, 360px); border: 0}
+.rues-credit {margin: 6px 0 0; font-size: .75rem}

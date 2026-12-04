@@ -94,4 +94,5 @@ function avancerSurCarte(etape, fraction) {
     const {chemin, longueur} = etape.document;
     placer(courrier, chemin.getPointAtLength(longueur * fraction));
   }
+  window.positionAtlasDetail?.(etape.axe, fraction);
 }

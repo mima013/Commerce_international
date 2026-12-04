@@ -30,16 +30,16 @@
     #cargo,#courrier {pointer-events:none}
   </style>
   <defs>
-    <!-- Croquis des corridors sur le fond projeté. Les pistes terrestres relient des jalons géographiques. -->
-    <path id="sortie-rdc" d="M556.2 280.6 L557.5 282.1 558.1 284.5 560.4 286.8"/>
+    <!-- Les tracés routiers calculés et les lignes maritimes indicatives proviennent de routes-detail.json. -->
+    <path id="sortie-rdc" d="__ROUTE_RDC__"/>
     <!-- Kasumbalesa, Chingola, Kitwe, Ndola, Kapiri Mposhi, Lusaka, Chirundu, Harare,
          Masvingo, Beitbridge, Polokwane, Pretoria, Johannesburg, Harrismith, Pietermaritzburg, Durban. -->
-    <path id="terre-durban" d="M560.4 286.8 L561.2 289.3 565.7 292.1 571.2 293.6 571.8 303.7 566.8 317.9 574 324.4 579.8 329.5 591.1 333.6 602.7 342.3 599.8 364.8 588.9 386.3 582 402.8 566 421.5 563.5 426 577.7 446.7 594.2 460.1 602.5 462.7"/>
+    <path id="terre-durban" d="__ROUTE_DURBAN__"/>
     <!-- Branche orientale via Kapiri Mposhi, Serenje, Mpika, Nakonde/Tunduma, Mbeya, Iringa, Morogoro. -->
-    <path id="terre-dar" d="M560.4 286.8 L561.2 289.3 565.7 292.1 571.2 293.6 571.8 303.7 582.2 298.8 592 296.3 607.8 282.4 616 274.2 624.8 257.5 626 255.8 633.9 253.1 643.4 252.7 662.8 241.7 673.4 239.9 688.7 232.2 709.8 232.2"/>
+    <path id="terre-dar" d="__ROUTE_DAR__"/>
     <!-- Deux tracés maritimes indicatifs, espacés au large pour rester lisibles. -->
-    <path id="mer-durban" d="M602.5 462.7 Q612 473 595 487 C570 507 528 522 478 521 C433 521 399 501 382 475 C366 451 358 424 352 397 C343 359 330 320 311 287 C290 250 261 222 219 192 C177 162 151 141 147 111.2"/>
-    <path id="mer-dar" d="M709.8 232.2 Q731 235 741 267 C754 300 744 333 731 357 C715 390 690 435 661 465 C625 504 546 536 478 535 C424 534 385 513 364 482 C345 453 339 423 333 398 C323 356 310 323 292 293 C274 262 251 238 206 204 C165 174 138 148 147 111.2"/>
+    <path id="mer-durban" d="__MER_DURBAN__"/>
+    <path id="mer-dar" d="__MER_DAR__"/>
     <path id="contrat-doc" d="M556.2 269 Q550 250 535 247"/>
     <path id="paiement-doc" d="M147 100 Q156 86 175 85"/>
   </defs>
@@ -73,26 +73,26 @@
       <text class="role" fill="#e2f78b" x="393" y="228">DÉPART · RDC</text>
       <text class="ville" fill="#fff" x="393" y="249">Lubumbashi</text>
       <circle class="halo" cx="556.2" cy="280.6" r="12"/>
-      <circle id="point-lubumbashi" cx="556.2" cy="280.6" r="7.3" fill="#ddf26c" stroke="#163f31" stroke-width="2.7"/>
+      <circle id="point-lubumbashi" cx="__X_LUBUMBASHI__" cy="__Y_LUBUMBASHI__" r="7.3" fill="#ddf26c" stroke="#163f31" stroke-width="2.7"/>
     </a>
     <a class="lieu" data-lieu="kasumbalesa" href="index.html#axe-3" target="_blank" rel="noopener" aria-label="Kasumbalesa, frontière entre la RDC et la Zambie. Ouvrir l’axe 3 dans un nouvel onglet.">
       <title>Kasumbalesa · Formalités de sortie</title>
       <path class="trait" d="M560.4 286.8 L578 238 H585"/>
       <circle class="halo" cx="560.4" cy="286.8" r="8"/>
-      <circle id="point-kasumbalesa" class="cible" cx="560.4" cy="286.8" r="3.3"/>
+      <circle id="point-kasumbalesa" class="cible" cx="__X_KASUMBALESA__" cy="__Y_KASUMBALESA__" r="3.3"/>
       <text class="etiquette-port" x="587" y="242" style="font-size:12px">Kasumbalesa</text>
     </a>
     <a class="lieu atlas-durban" data-lieu="durban" href="index.html#axe-4" target="_blank" rel="noopener" aria-label="Port de Durban en Afrique du Sud. Ouvrir le dossier de l’axe 4 dans un nouvel onglet.">
       <title>Durban · Port de chargement du corridor Sud</title>
       <circle class="halo" cx="602.5" cy="462.7" r="11"/>
-      <circle class="repere" id="point-durban" cx="602.5" cy="462.7" r="5.3"/>
+      <circle class="repere" id="point-durban" cx="__X_DURBAN__" cy="__Y_DURBAN__" r="5.3"/>
       <path class="trait" d="M608 459 L618 431 H625"/>
       <text class="etiquette-port" x="629" y="435">Durban</text>
     </a>
     <a class="lieu atlas-dar" data-lieu="dar" href="index.html#axe-4" target="_blank" rel="noopener" aria-label="Port de Dar es Salaam en Tanzanie. Ouvrir le dossier de l’axe 4 dans un nouvel onglet.">
       <title>Dar es Salaam · Port de chargement du corridor Est</title>
       <circle class="halo" cx="709.8" cy="232.2" r="11"/>
-      <circle class="repere" id="point-dar" cx="709.8" cy="232.2" r="5.3"/>
+      <circle class="repere" id="point-dar" cx="__X_DAR__" cy="__Y_DAR__" r="5.3"/>
       <path class="trait" d="M715 230 L724 221 H732"/>
       <text class="etiquette-port" x="736" y="226">Dar es Salaam</text>
     </a>
@@ -103,7 +103,7 @@
       <text class="role" fill="#476457" x="32" y="150">ARRIVÉE</text>
       <text class="ville" fill="#183d31" x="32" y="170">Abidjan</text>
       <circle class="halo" cx="147" cy="111.2" r="12"/>
-      <circle id="point-abidjan" cx="147" cy="111.2" r="7.3" fill="white" stroke="#183d31" stroke-width="2.6"/>
+      <circle id="point-abidjan" cx="__X_ABIDJAN__" cy="__Y_ABIDJAN__" r="7.3" fill="white" stroke="#183d31" stroke-width="2.6"/>
       <path d="M143.3 111.1 l2.5 2.6 4.7 -5.2" fill="none" stroke="#183d31" stroke-width="1.9"/>
     </a>
   </g>

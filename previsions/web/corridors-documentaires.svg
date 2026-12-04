@@ -5,10 +5,10 @@
        Kolwezi–Dilolo/Luau–Lobito : Lobito Atlantic Railway, https://www.lobitoatlantic.com/
        Harare–Mutare/Machipanda–Chimoio–Beira : Banque mondiale/SSATP, https://documents1.worldbank.org/curated/en/099062624065590055/pdf/P1747631502efe01918fc51d71b34b63f01.pdf#page=19 -->
   <g fill="none" stroke="#75477e" stroke-width="2.8" stroke-dasharray="1.4 5" stroke-linecap="round" stroke-linejoin="round">
-    <path id="documentaire-lobito" d="M556.2 280.6 L546.6 273.8 541 270.2 538.6 270.2 530.1 271.2 516.7 270.3 503.7 267.7 489.4 270.9 487.9 271 479.8 272.7 457.8 281.8 433.9 285.5 419.2 287.8 403.6 291.8 401.3 292.5 384.3 294.3 373.2 289.8 375.2 287.5">
+    <path id="documentaire-lobito" d="__DOC_LOBITO__">
       <title>Lubumbashi → Likasi → Tenke → Kolwezi → Dilolo / Luau → Luena → Huambo → Lobito</title>
     </path>
-    <path id="documentaire-beira" d="M602.7 342.3 L609.2 345.9 616.7 349.3 623.5 353.7 624.5 353.8 626.4 353.3 634.2 355.3 639.7 355.8 643.9 356.7 650.6 360.1 651.9 362.2">
+    <path id="documentaire-beira" d="__DOC_BEIRA__">
       <title>Depuis Harare → Mutare / Machipanda → Chimoio → Inchope → Beira</title>
     </path>
   </g>
