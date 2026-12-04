@@ -3,28 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f4eb">
+<meta name="theme-color" content="#102b27">
 <meta name="description" content="Suivez le conteneur sur la carte et les prévisions des sept modèles, de la RDC jusqu’au paiement à Abidjan.">
 <title>Le trajet du conteneur | Cuivre &amp; cobalt</title>
 <style>
+/*IDENTITE*/
 /*STYLES*/
 </style>
 </head>
-<body>
-<header class="entete"><div class="wrap top">
-  <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Cuivre &amp; cobalt</a>
-  <nav aria-label="Pages du dossier"><a href="index.html">Explorateur</a><a href="#previsions" aria-current="page">Prévisions en chaîne</a><a href="editorial.html">Version éditoriale</a></nav>
-</div></header>
-<main class="wrap" id="previsions">
-  <div class="intro">
-    <div><p class="surtitre">RDC → Côte d’Ivoire · <span id="serie-visible"></span></p>
-      <h1>Le trajet du conteneur</h1>
-      <p>Du lot au paiement, suis le conteneur sur la carte et la prévision que chaque modèle transmet au suivant.</p>
+<body class="ci-site ci-carte">
+<header class="ci-nav">
+  <a class="ci-nav__brand" href="index.html" aria-label="Cuivre et cobalt, accueil">
+    <span class="ci-nav__mark" aria-hidden="true">C</span>
+    <span class="ci-nav__name">Cuivre &amp; cobalt<small>Commerce international</small></span>
+  </a>
+  <nav class="ci-nav__wide" aria-label="Navigation principale">
+    <a href="index.html">Explorateur</a>
+    <a href="editorial.html">Dossier éditorial</a>
+    <a class="ci-nav__cta" href="carte.html" aria-current="page">Carte prédictive</a>
+  </nav>
+  <details class="ci-nav__menu">
+    <summary>Menu <span class="ci-nav__bars" aria-hidden="true"></span></summary>
+    <nav aria-label="Navigation mobile">
+      <a href="index.html">Explorateur</a>
+      <a href="editorial.html">Dossier éditorial</a>
+      <a href="carte.html" aria-current="page">Carte prédictive</a>
+    </nav>
+  </details>
+</header>
+<main id="previsions">
+  <section class="entete-parcours" aria-labelledby="titre-parcours">
+    <div class="wrap intro">
+      <div class="intro-texte">
+        <p class="surtitre">RDC → Côte d’Ivoire <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
+        <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
+        <p>Du lot au paiement, suis le conteneur sur la carte et la prévision que chaque modèle transmet au suivant.</p>
+      </div>
+      <div class="exemples" role="group" aria-label="Charger un exemple de lot">
+        <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
+      </div>
     </div>
-    <div class="exemples" role="group" aria-label="Charger un exemple de lot">
-      <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
-    </div>
-  </div>
+  </section>
+  <div class="wrap espace-parcours">
   <noscript><p>Active JavaScript pour suivre le trajet et calculer les sept prévisions.</p></noscript>
   <section class="panel parcours" aria-label="Parcours prédictif du conteneur">
     <div class="barre">
@@ -49,7 +69,7 @@
         <div class="entree" id="bloc-entree" hidden><span id="libelle-entree"></span><b id="valeur-entree"></b></div>
         <p class="detail" id="description-etape"></p>
         <div class="transmission" id="transmission"></div>
-        <a class="dossier" id="lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier <span aria-hidden="true">↗</span></a>
+        <a class="dossier" id="lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier</a>
       </aside>
     </div>
     <ol id="etapes" class="etapes" aria-label="Progression des sept modèles"></ol>
@@ -79,6 +99,7 @@
     <p id="protocole"></p><div class="table-wrap"><table><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
     <p class="fine">La référence utilise la médiane historique par produit pour A1–A3, par port pour A4–A6 et par port et mode de paiement pour A7. Les jalons en jours partent de la date du lot.</p>
   </details>
+  </div>
 </main>
 <footer><div class="wrap">Cuivre &amp; cobalt · Commerce extérieur · Corridors vers Abidjan</div></footer>
 <script id="parametres-appris" type="application/json"><!--DONNEES--></script>
