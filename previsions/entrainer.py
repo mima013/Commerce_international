@@ -137,6 +137,9 @@ def exporter(sortie, modeles, rapport, details):
     integration = {"modeles": modeles, "validation": rapport, "exemples": exemples}
     web = RACINE / "web"
     page = (web / "carte.template.html").read_text(encoding="utf-8")
+    identite = (RACINE.parent / "visuels" / "identite.css").read_text(encoding="utf-8")
+    # Les ressources de cette feuille deviennent relatives à carte.html une fois intégrées.
+    page = page.replace("/*IDENTITE*/", identite.replace('url("./', 'url("visuels/'))
     page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
     page = page.replace("<!--CARTE-->", (web / "corridor.svg").read_text(encoding="utf-8"))
     page = page.replace("<!--DONNEES-->", texte_json(integration).replace("<", "\\u003c"))
