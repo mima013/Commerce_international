@@ -366,6 +366,172 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   .champs {grid-template-columns: 1fr}
 }
 
+/* Navigation entre la lecture du lot, les simulations et les données historiques. */
+.outils-navigation {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin: 0 0 14px; padding: 5px; width: fit-content; max-width: 100%;
+  border: 1px solid var(--bord); border-radius: 15px; background: #f0f5ee;
+  scroll-margin-top: 12px;
+}
+.outils-navigation a {
+  display: grid; place-items: center; min-height: 40px; padding: 7px 15px;
+  border-radius: 10px; color: #31584b; text-align: center; line-height: 1.25;
+  font: 650 .9rem/1.25 var(--ci-sans); text-decoration: none;
+}
+.outils-navigation a:hover {background: #dae9dc}
+.outils-navigation a[aria-current] {background: var(--ci-ink); color: var(--ci-lime)}
+#parametres-outil:not([hidden]) {margin-bottom: 12px}
+#parametres-outil .volet {margin-top: 0}
+#trajet #lot-outil {display: none}
+.ci-carte .barre .contexte-expedition {color: var(--vert); font-weight: 650}
+#restaurer-initial {font-size: .83rem}
+@media (max-width: 710px) {
+  .outils-navigation {width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px}
+  .outils-navigation a {padding: 6px; min-height: 38px; font-size: .825rem}
+}
+
+.outil-scenario .scenario-champs {grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px}
+.scenario-outils {display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px}
+.scenario-secondaire {
+  min-height: 42px; padding: 9px 16px; border: 1px solid #87a89a; border-radius: 999px;
+  font: 650 .875rem/1.35 var(--sans); background: #f3f8f1; color: var(--vert);
+}
+.scenario-secondaire:hover {background: #e2eee2}
+.outil-scenario .scenario-repere {margin: 8px 0 0; color: var(--secondaire); font-size: .875rem}
+.outil-scenario .scenario-message:not(:empty) {
+  padding: 10px 14px; background: #edf5eb; color: var(--encre); border-left: 3px solid var(--vert);
+}
+.outil-scenario .scenario-message[data-erreur="true"] {background: #fff0dd; border-color: #965020; color: #763917}
+.outil-scenario tbody th {color: var(--encre); font-size: .9rem}
+.outil-scenario [data-jalon-saisi] {background: #eef6e9}
+.outil-scenario td small {font-size: .78rem}
+@media(max-width: 630px) {
+  .outil-scenario .scenario-champs {grid-template-columns: 1fr}
+  .outil-scenario td, .outil-scenario th {padding: 7px 3px; font-size: .8rem; hyphens: auto}
+  .outil-scenario td small {font-size: .74rem}
+}
+
+#registre .registre-filtres {margin: 12px 0}
+#registre .registre-actions, #registre .registre-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+#registre .registre-actions {justify-content: space-between}
+#registre .registre-case {display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; cursor: pointer}
+#registre .registre-case input {accent-color: var(--vert)}
+#registre .registre-bouton, #registre .registre-lien {
+  color: var(--vert);
+  font: 700 .875rem/1.3 var(--sans);
+  cursor: pointer;
+}
+#registre .registre-bouton {min-height: 38px; background: white; border: 1px solid #a4baae; border-radius: 30px; padding: 7px 13px}
+#registre .registre-bouton:hover:not(:disabled) {background: #e9f3e7}
+#registre .registre-bouton:disabled {opacity: .45; cursor: default}
+#registre .registre-lien {background: transparent; padding: 6px 0; border: 0; text-decoration: underline; text-underline-offset: 3px}
+#registre .registre-table .registre-lien {display: block}
+#registre-formulaire {padding: 14px; background: #edf4eb; border-radius: 12px; margin-bottom: 12px}
+#registre-formulaire .champs {grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 560px}
+#registre-formulaire .registre-actions {justify-content: flex-start; margin-bottom: 0}
+#registre-info:empty {display: none}
+#registre #registre-bilan {font-weight: 650; margin: 15px 0 4px}
+#registre .registre-table table {min-width: 760px}
+#registre .registre-table th[scope=row] {font-size: .95rem; color: var(--encre); font-weight: 700; overflow-wrap: anywhere}
+#registre .registre-table small {display: block; font: 400 .79rem/1.45 var(--sans); color: var(--secondaire); margin-top: 2px}
+#registre .registre-table td {font-size: .875rem}
+#registre .registre-table input {width: 9.2rem; max-width: 100%; font: inherit; color: var(--encre); border-radius: 8px; border: 1px solid #abc1b3; padding: 6px; background: white}
+#registre .registre-alerte {color: #893c14; font-weight: 700}
+#registre .registre-pages {justify-content: center; margin-top: 6px}
+#registre-page {font-size: .88rem; color: var(--secondaire)}
+@media (max-width: 650px) {
+  #registre .registre-table table {display: block; min-width: 0}
+  #registre .registre-table thead {position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden}
+  #registre .registre-table tbody {display: grid; gap: 10px}
+  #registre .registre-table tr {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 9px; padding: 12px; border: 1px solid var(--bord); border-radius: 12px}
+  #registre .registre-table th, #registre .registre-table td {border: 0; padding: 0; min-width: 0}
+  #registre .registre-table th[scope=row] {grid-column: 1/-1}
+  #registre .registre-table td[data-libelle]::before {content: attr(data-libelle); display: block; font-size: .73rem; font-weight: 650; color: var(--secondaire)}
+}
+@media (max-width: 420px) {
+  #registre-formulaire .champs {grid-template-columns: 1fr}
+}
+
+.analyse-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+.analyse-filtres label {
+  display: grid;
+  gap: .3rem;
+  min-width: min(100%, 14rem);
+  max-width: 100%;
+  color: var(--secondaire);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.analyse-filtres select {
+  min-height: 42px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 11px;
+  border: 1px solid #a4baae;
+  border-radius: 8px;
+  background-color: white;
+  color: var(--encre);
+  font: 400 .9375rem var(--sans);
+}
+.analyse-corridors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.analyse-corridor {
+  display: grid;
+  align-content: start;
+  gap: .15rem;
+  padding: 13px 16px;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: #eff5ec;
+  color: var(--encre);
+  font-variant-numeric: tabular-nums;
+}
+.analyse-corridor b {font: 750 .9375rem/1.3 var(--ci-title)}
+.analyse-corridor strong {font: 750 1.35rem/1.3 var(--ci-title); color: var(--vert)}
+.analyse-corridor small {color: var(--secondaire); font-size: .8125rem}
+.analyse .analyse-resume {font-weight: 650; color: var(--encre)}
+.analyse-table {margin-bottom: .5rem}
+.analyse-table th[scope="row"] {color: var(--encre); font-weight: 650}
+.analyse-table :is(td, th):not(:first-child) {text-align: right}
+.analyse-table td {white-space: nowrap}
+.analyse-table td small {font-size: .75rem}
+.analyse-table tfoot th, .analyse-table tfoot td {font-weight: 750; color: var(--vert)}
+.analyse-part {
+  display: inline-block;
+  width: min(5vw, 50px);
+  height: 5px;
+  margin-right: .45rem;
+  vertical-align: middle;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e4ebe2;
+}
+.analyse-part i {display: block; height: 100%; background: var(--vert)}
+@media(max-width: 600px) {
+  .analyse-filtres label {flex: 1}
+  .analyse .analyse-table {max-width: 100%}
+  .analyse-table :is(th, td) {padding: 7px 5px}
+  .analyse-part {display: none}
+  .analyse-corridor {padding: 10px}
+  .analyse-corridors {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+
 </style>
 </head>
 <body class="ci-site ci-carte">
@@ -394,7 +560,7 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
       <div class="intro-texte">
         <p class="surtitre">RDC → Côte d’Ivoire <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
         <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
-        <p>Du lot au paiement, suis le conteneur sur la carte et la prévision que chaque modèle transmet au suivant.</p>
+        <p>Suis un lot sur la carte, compare les ports et mesure l’effet d’un retard jusqu’au paiement.</p>
       </div>
       <div class="exemples" role="group" aria-label="Charger un exemple de lot">
         <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
@@ -402,11 +568,23 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
     </div>
   </section>
   <div class="wrap espace-parcours">
-  <noscript><p>Active JavaScript pour suivre le trajet et calculer les sept prévisions.</p></noscript>
+  <noscript><p>Active JavaScript pour suivre le trajet et utiliser les outils du dossier.</p></noscript>
+  <nav class="outils-navigation" aria-label="Outils des expéditions">
+    <a href="#trajet" aria-current="location">Trajet du lot</a>
+    <a href="#comparateur">Comparer les ports</a>
+    <a href="#incident">Simuler un incident</a>
+    <a href="#registre">Registre</a>
+    <a href="#couts">Coûts par tonne</a>
+    <a href="#ecarts">Prévu et observé</a>
+  </nav>
+  <div id="parametres-outil" hidden></div>
+  <div id="trajet">
   <section class="panel parcours" aria-label="Parcours prédictif du conteneur">
     <div class="barre">
       <div><h2>Lubumbashi <span>→</span> <b id="port-titre"></b> <span>→</span> Abidjan</h2>
         <p><span id="lot-resume"></span> <button type="button" class="lien" id="modifier">Modifier le lot</button></p>
+        <p class="contexte-expedition" id="contexte-expedition" hidden></p>
+        <button type="button" class="lien" id="restaurer-initial" hidden>Revenir à la prévision initiale</button>
       </div>
       <div class="commandes" role="group" aria-label="Lecture du parcours">
         <button class="principal" id="lecture" type="button"><span aria-hidden="true" id="icone-lecture">▶</span><span id="texte-lecture">Lancer le parcours</span></button>
@@ -624,7 +802,7 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   </section>
 
   <details class="panel volet" id="parametres">
-    <summary>Paramètres du lot</summary>
+    <summary>Paramètres du lot <span id="lot-outil"></span></summary>
     <form id="scenario"><div class="champs">
       <label>Produit<select name="produit"><option value="cathode_cuivre">Cathodes de cuivre</option><option value="hydroxyde_cobalt">Hydroxyde de cobalt</option></select></label>
       <label>Masse nette (t)<input name="masse_nette_t" type="number" step="any" required></label>
@@ -634,13 +812,137 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
       <label>Prime ou décote (USD/t)<input name="prime_usd_t" type="number" step="any" required></label>
       <label>Payabilité (%)<input name="payabilite_pct" type="number" step="any" max="100" required></label>
       <label>Mode de paiement convenu<select name="mode_paiement"><option>Lettre de crédit à paiement différé</option><option>Virement à échéance</option></select></label>
-    </div><button type="submit" class="principal">Lancer avec ces paramètres</button></form>
+    </div><p class="alerte" role="alert" id="parametres-erreur"></p><button type="submit" class="principal">Lancer avec ces paramètres</button></form>
   </details>
   <details class="panel volet" id="journal">
     <summary>Journal des prévisions <span id="compteur">0 / 7</span></summary>
     <p id="attente">La première ligne apparaîtra au lancement du modèle A1.</p>
     <div class="table-wrap" id="table-resultats" hidden><table><thead><tr><th scope="col">Axe</th><th scope="col">Entrée reçue</th><th scope="col">Prévision</th></tr></thead><tbody id="sorties"></tbody></table></div>
   </details>
+  </div>
+  <details class="panel volet outil-scenario" id="comparateur">
+  <summary>Comparer les corridors</summary>
+  <p>Compare les dates des deux itinéraires en gardant le même produit, la même masse et les mêmes conditions de paiement.</p>
+  <div class="scenario-outils">
+    <button type="button" class="principal" id="comparer-corridors">Comparer Durban et Dar es Salaam</button>
+  </div>
+  <p class="scenario-message" id="comparateur-message" role="status"></p>
+  <div id="comparateur-resultat" hidden>
+    <div class="table-wrap"><table>
+      <caption class="sr">Dates prévues pour le même lot par port de chargement</caption>
+      <thead><tr><th scope="col">Jalon</th><th scope="col">Durban</th><th scope="col">Dar es Salaam</th><th scope="col">Dar par rapport à Durban</th></tr></thead>
+      <tbody id="comparateur-lignes"></tbody>
+    </table></div>
+    <div class="scenario-outils" role="group" aria-label="Lire le trajet par le port choisi">
+      <button type="button" class="scenario-secondaire" data-lire-port="Durban">Suivre via Durban</button>
+      <button type="button" class="scenario-secondaire" data-lire-port="Dar es Salaam">Suivre via Dar es Salaam</button>
+    </div>
+  </div>
+</details>
+
+<details class="panel volet outil-scenario" id="incident">
+  <summary>Simuler un retard ou saisir un jalon constaté</summary>
+  <p>Choisis l’étape concernée. Le jalon saisi devient l’entrée des modèles suivants et la prévision initiale reste visible.</p>
+  <form id="incident-formulaire">
+    <div class="champs scenario-champs">
+      <label>Étape concernée<select name="axe">
+        <option value="3">A3 · Sortie autorisée de RDC</option>
+        <option value="4">A4 · Arrivée au port de chargement</option>
+        <option value="5">A5 · Arrivée à Abidjan</option>
+        <option value="6">A6 · Mainlevée ivoirienne</option>
+      </select></label>
+      <label>Type de saisie<select name="type">
+        <option value="retard">Retard simulé</option>
+        <option value="constat">Date constatée</option>
+      </select></label>
+      <label id="incident-champ-jours">Retard (jours)<input name="jours" type="number" min="0" step="1" value="3" required></label>
+      <label id="incident-champ-date" hidden>Date constatée<input name="date" type="date" disabled required></label>
+    </div>
+    <p class="scenario-repere" id="incident-repere"></p>
+    <button type="submit" class="principal">Recalculer les jalons suivants</button>
+  </form>
+  <p class="scenario-message" id="incident-message" role="status"></p>
+  <div id="incident-resultat" hidden>
+    <div class="table-wrap"><table>
+      <caption class="sr">Dates du lot avant et après la saisie</caption>
+      <thead><tr><th scope="col">Jalon</th><th scope="col">Prévision initiale</th><th scope="col">Après saisie</th><th scope="col">Écart</th></tr></thead>
+      <tbody id="incident-lignes"></tbody>
+    </table></div>
+    <div class="scenario-outils"><button type="button" class="scenario-secondaire" id="incident-lire">Lire le parcours révisé sur la carte</button></div>
+  </div>
+</details>
+
+  <details class="panel volet" id="registre">
+  <summary>Registre des expéditions <span id="registre-total"></span></summary>
+  <p>Choisis une date de situation pour retrouver le dernier jalon consigné de chaque lot. Les dossiers du jeu de données contiennent des événements simulés.</p>
+  <div class="champs registre-filtres">
+    <label>Date de situation<input type="date" id="registre-date" required></label>
+    <label>Produit<select id="registre-produit">
+      <option value="">Tous les produits</option><option value="cathode_cuivre">Cuivre</option><option value="hydroxyde_cobalt">Cobalt</option>
+    </select></label>
+    <label>Port de chargement<select id="registre-port">
+      <option value="">Tous les ports</option><option>Durban</option><option>Dar es Salaam</option>
+    </select></label>
+    <label>Dernier jalon<select id="registre-axe">
+      <option value="">Tous les jalons</option><option value="0">Sans jalon à cette date</option>
+    </select></label>
+  </div>
+  <div class="registre-actions">
+    <label class="registre-case"><input type="checkbox" id="registre-alertes"> Uniquement les alertes de paiement</label>
+    <button type="button" class="registre-bouton" id="registre-ajouter" aria-expanded="false" aria-controls="registre-formulaire">Enregistrer le lot de la carte</button>
+  </div>
+  <form id="registre-formulaire" hidden>
+    <p id="registre-description-lot"></p>
+    <div class="champs">
+      <label>Nom du lot<input type="text" id="registre-nom" required maxlength="64" autocomplete="off"></label>
+      <label>Échéance de paiement (facultative)<input type="date" id="registre-nouvelle-echeance"></label>
+    </div>
+    <div class="registre-actions">
+      <button type="submit" class="registre-bouton">Enregistrer dans ce navigateur</button>
+      <button type="button" class="registre-lien" id="registre-annuler">Annuler</button>
+    </div>
+  </form>
+  <p id="registre-info" class="fine" role="status"></p>
+  <p id="registre-bilan" aria-live="polite"></p>
+  <div class="table-wrap registre-table" role="region" aria-label="Liste des expéditions">
+    <table><thead><tr><th scope="col">Expédition</th><th scope="col">Dernier jalon</th><th scope="col">Paiement prévu (A7)</th><th scope="col">Échéance de paiement</th><th scope="col">Suivi du paiement</th><th scope="col">Carte</th></tr></thead><tbody id="registre-lignes"></tbody></table>
+  </div>
+  <div class="registre-pages" id="registre-pages">
+    <button type="button" class="registre-bouton" id="registre-avant">Précédent</button>
+    <span id="registre-page"></span>
+    <button type="button" class="registre-bouton" id="registre-apres">Suivant</button>
+  </div>
+  <p class="fine">À partir de la constitution du lot, une alerte signale un règlement en attente dont la prévision dépasse l’échéance, ou une échéance déjà passée à la date de situation. Tu peux modifier l’échéance dans le tableau. Les dates prévues sont recalculées avec les modèles de cette page.</p>
+</details>
+
+  <details class="panel volet analyse" id="couts">
+  <summary>Coût par tonne <span>Historique par corridor et par lot</span></summary>
+  <p id="couts-origine"></p>
+  <div class="analyse-filtres">
+    <label>Produit<select id="couts-produit"><option value="">Tous les produits</option></select></label>
+    <label>Détail des coûts<select id="couts-perimetre"></select></label>
+  </div>
+  <div class="analyse-corridors" id="couts-corridors" aria-label="Coût par tonne des corridors"></div>
+  <p id="couts-resume" class="analyse-resume" role="status"></p>
+  <div id="couts-table" class="table-wrap analyse-table" tabindex="0" role="region" aria-label="Ventilation des coûts">
+    <table><thead><tr><th scope="col">Poste</th><th scope="col">Montant (USD)</th><th scope="col">Coût (USD/t)</th><th scope="col">Part du total</th></tr></thead><tbody id="couts-lignes"></tbody><tfoot id="couts-total"></tfoot></table>
+  </div>
+  <p class="fine">Chaque coût par tonne divise le montant total des postes retenus par la masse nette du produit expédié. Les lots et les masses transportées peuvent différer entre les deux corridors, même pour un produit identique.</p>
+</details>
+
+<details class="panel volet analyse" id="ecarts">
+  <summary>Prévu et observé par expédition <span id="ecarts-effectif"></span></summary>
+  <p id="ecarts-origine"></p>
+  <div class="analyse-filtres">
+    <label>Expédition de test<select id="ecarts-expedition"></select></label>
+  </div>
+  <p id="ecarts-resume" class="analyse-resume" role="status"></p>
+  <div id="ecarts-table" class="table-wrap analyse-table" tabindex="0" role="region" aria-label="Comparaison des sept modèles pour le lot sélectionné">
+    <table><thead><tr><th scope="col">Axe</th><th scope="col">Prévu</th><th scope="col">Observé</th><th scope="col">Écart de sortie</th><th scope="col">Écart de durée de l’étape</th></tr></thead><tbody id="ecarts-lignes"></tbody></table>
+  </div>
+  <p class="fine">L’écart de sortie se calcule par soustraction de l’observation à la prévision. Pour une date, un signe positif indique une prévision plus tardive. La dernière colonne compare les durées prévues et observées depuis le lot pour A3, puis depuis le jalon précédent pour A4 à A7. La somme de ces cinq écarts redonne l’écart au paiement avant arrondi.</p>
+</details>
+
   <details class="panel volet" id="evaluation">
     <summary>Évaluation des modèles <span id="origine-donnees"></span></summary>
     <p id="protocole"></p><div class="table-wrap"><table><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
@@ -939,7 +1241,2081 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
       "mode_paiement": "Lettre de crédit à paiement différé",
       "date_lot": "2026-09-01"
     }
-  }
+  },
+  "registre": [
+    {
+      "id": "SIM-001",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 22.079,
+        "prix_ref_usd_t": 8896,
+        "prime_usd_t": 9,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-01-02"
+      },
+      "echeance": "2026-03-04",
+      "jalons": [
+        "2026-01-02",
+        "2025-12-09",
+        "2026-01-09",
+        "2026-01-27",
+        "2026-02-19",
+        "2026-02-23",
+        "2026-03-04"
+      ],
+      "couts": {
+        "redevances_usd": 551.96,
+        "cout_terrestre_usd": 2864.03,
+        "fret_usd": 1687.28,
+        "assurance_usd": 550.5,
+        "droits_taxes_usd": 463.26
+      }
+    },
+    {
+      "id": "SIM-002",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 17.788,
+        "prix_ref_usd_t": 30321,
+        "prime_usd_t": 35,
+        "taux_payabilite": 0.847,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-01-06"
+      },
+      "echeance": "2026-02-23",
+      "jalons": [
+        "2026-01-06",
+        "2025-12-22",
+        "2026-01-09",
+        "2026-01-31",
+        "2026-02-19",
+        "2026-02-20",
+        "2026-02-26"
+      ],
+      "couts": {
+        "redevances_usd": 246.43,
+        "cout_terrestre_usd": 2853.78,
+        "fret_usd": 1477.83,
+        "assurance_usd": 253.44,
+        "droits_taxes_usd": 394.61
+      }
+    },
+    {
+      "id": "SIM-003",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 23.302,
+        "prix_ref_usd_t": 9063,
+        "prime_usd_t": 67,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-01-09"
+      },
+      "echeance": "2026-03-19",
+      "jalons": [
+        "2026-01-09",
+        "2025-12-25",
+        "2026-01-16",
+        "2026-02-05",
+        "2026-03-01",
+        "2026-03-05",
+        "2026-03-22"
+      ],
+      "couts": {
+        "redevances_usd": 582.53,
+        "cout_terrestre_usd": 2756.62,
+        "fret_usd": 2350.24,
+        "assurance_usd": 595.67,
+        "droits_taxes_usd": 482.83
+      }
+    },
+    {
+      "id": "SIM-004",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 22.767,
+        "prix_ref_usd_t": 31032,
+        "prime_usd_t": -443,
+        "taux_payabilite": 0.802,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-01-12"
+      },
+      "echeance": "2026-03-24",
+      "jalons": [
+        "2026-01-12",
+        "2025-12-16",
+        "2026-01-18",
+        "2026-02-08",
+        "2026-03-08",
+        "2026-03-14",
+        "2026-03-24"
+      ],
+      "couts": {
+        "redevances_usd": 338.82,
+        "cout_terrestre_usd": 3090.78,
+        "fret_usd": 2233.44,
+        "assurance_usd": 332.48,
+        "droits_taxes_usd": 474.27
+      }
+    },
+    {
+      "id": "SIM-005",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 18.682,
+        "prix_ref_usd_t": 8887,
+        "prime_usd_t": 42,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-01-14"
+      },
+      "echeance": "2026-03-18",
+      "jalons": [
+        "2026-01-14",
+        "2026-01-01",
+        "2026-01-18",
+        "2026-02-06",
+        "2026-03-08",
+        "2026-03-15",
+        "2026-03-17"
+      ],
+      "couts": {
+        "redevances_usd": 467.02,
+        "cout_terrestre_usd": 3109.12,
+        "fret_usd": 1458.32,
+        "assurance_usd": 467.04,
+        "droits_taxes_usd": 408.91
+      }
+    },
+    {
+      "id": "SIM-006",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 16.821,
+        "prix_ref_usd_t": 31020,
+        "prime_usd_t": 3,
+        "taux_payabilite": 0.764,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-01-17"
+      },
+      "echeance": "2026-03-21",
+      "jalons": [
+        "2026-01-17",
+        "2026-01-02",
+        "2026-01-23",
+        "2026-02-13",
+        "2026-03-10",
+        "2026-03-16",
+        "2026-03-21"
+      ],
+      "couts": {
+        "redevances_usd": 240.5,
+        "cout_terrestre_usd": 2562.69,
+        "fret_usd": 1435.67,
+        "assurance_usd": 228.01,
+        "droits_taxes_usd": 379.14
+      }
+    },
+    {
+      "id": "SIM-007",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 19.257,
+        "prix_ref_usd_t": 8883,
+        "prime_usd_t": 52,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-01-20"
+      },
+      "echeance": "2026-03-18",
+      "jalons": [
+        "2026-01-20",
+        "2025-12-27",
+        "2026-01-22",
+        "2026-02-17",
+        "2026-03-10",
+        "2026-03-12",
+        "2026-03-20"
+      ],
+      "couts": {
+        "redevances_usd": 481.4,
+        "cout_terrestre_usd": 3158.55,
+        "fret_usd": 1274.43,
+        "assurance_usd": 481.74,
+        "droits_taxes_usd": 418.11
+      }
+    },
+    {
+      "id": "SIM-008",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 18.311,
+        "prix_ref_usd_t": 30815,
+        "prime_usd_t": -324,
+        "taux_payabilite": 0.799,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-01-23"
+      },
+      "echeance": "2026-03-31",
+      "jalons": [
+        "2026-01-23",
+        "2025-12-30",
+        "2026-01-24",
+        "2026-02-17",
+        "2026-03-16",
+        "2026-03-20",
+        "2026-03-31"
+      ],
+      "couts": {
+        "redevances_usd": 340.36,
+        "cout_terrestre_usd": 2573.67,
+        "fret_usd": 1277.92,
+        "assurance_usd": 331.68,
+        "droits_taxes_usd": 402.98
+      }
+    },
+    {
+      "id": "SIM-009",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 24.232,
+        "prix_ref_usd_t": 9001,
+        "prime_usd_t": 31,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-02-03"
+      },
+      "echeance": "2026-04-19",
+      "jalons": [
+        "2026-02-03",
+        "2026-01-15",
+        "2026-02-07",
+        "2026-02-28",
+        "2026-04-06",
+        "2026-04-08",
+        "2026-04-22"
+      ],
+      "couts": {
+        "redevances_usd": 605.76,
+        "cout_terrestre_usd": 3735.18,
+        "fret_usd": 2017.56,
+        "assurance_usd": 612.78,
+        "droits_taxes_usd": 497.71
+      }
+    },
+    {
+      "id": "SIM-010",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 18.169,
+        "prix_ref_usd_t": 30926,
+        "prime_usd_t": -174,
+        "taux_payabilite": 0.775,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-02-05"
+      },
+      "echeance": "2026-04-05",
+      "jalons": [
+        "2026-02-05",
+        "2026-01-23",
+        "2026-02-07",
+        "2026-02-25",
+        "2026-03-30",
+        "2026-04-01",
+        "2026-04-11"
+      ],
+      "couts": {
+        "redevances_usd": 273.01,
+        "cout_terrestre_usd": 1947.75,
+        "fret_usd": 1824.53,
+        "assurance_usd": 260.27,
+        "droits_taxes_usd": 400.7
+      }
+    },
+    {
+      "id": "SIM-011",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 24.334,
+        "prix_ref_usd_t": 9004,
+        "prime_usd_t": 9,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-02-08"
+      },
+      "echeance": "2026-04-10",
+      "jalons": [
+        "2026-02-08",
+        "2026-01-23",
+        "2026-02-11",
+        "2026-03-03",
+        "2026-03-24",
+        "2026-03-27",
+        "2026-04-09"
+      ],
+      "couts": {
+        "redevances_usd": 608.33,
+        "cout_terrestre_usd": 3502.43,
+        "fret_usd": 1465.64,
+        "assurance_usd": 614.08,
+        "droits_taxes_usd": 499.34
+      }
+    },
+    {
+      "id": "SIM-012",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 16.796,
+        "prix_ref_usd_t": 31250,
+        "prime_usd_t": 32,
+        "taux_payabilite": 0.791,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-02-12"
+      },
+      "echeance": "2026-04-19",
+      "jalons": [
+        "2026-02-12",
+        "2026-01-22",
+        "2026-02-21",
+        "2026-03-14",
+        "2026-04-06",
+        "2026-04-07",
+        "2026-04-19"
+      ],
+      "couts": {
+        "redevances_usd": 243.35,
+        "cout_terrestre_usd": 2843.38,
+        "fret_usd": 1223.08,
+        "assurance_usd": 240.85,
+        "droits_taxes_usd": 378.74
+      }
+    },
+    {
+      "id": "SIM-013",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 24.893,
+        "prix_ref_usd_t": 8949,
+        "prime_usd_t": 73,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-02-14"
+      },
+      "echeance": "2026-04-09",
+      "jalons": [
+        "2026-02-14",
+        "2026-01-19",
+        "2026-02-17",
+        "2026-03-09",
+        "2026-03-27",
+        "2026-03-31",
+        "2026-04-09"
+      ],
+      "couts": {
+        "redevances_usd": 622.3,
+        "cout_terrestre_usd": 3456.3,
+        "fret_usd": 1548.1,
+        "assurance_usd": 628.81,
+        "droits_taxes_usd": 508.29
+      }
+    },
+    {
+      "id": "SIM-014",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 16.973,
+        "prix_ref_usd_t": 31100,
+        "prime_usd_t": -177,
+        "taux_payabilite": 0.829,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-02-18"
+      },
+      "echeance": "2026-04-19",
+      "jalons": [
+        "2026-02-18",
+        "2026-02-01",
+        "2026-02-25",
+        "2026-03-16",
+        "2026-04-09",
+        "2026-04-11",
+        "2026-04-18"
+      ],
+      "couts": {
+        "redevances_usd": 244.98,
+        "cout_terrestre_usd": 2215.57,
+        "fret_usd": 1027.04,
+        "assurance_usd": 251.2,
+        "droits_taxes_usd": 381.57
+      }
+    },
+    {
+      "id": "SIM-015",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 18.905,
+        "prix_ref_usd_t": 8983,
+        "prime_usd_t": -4,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-02-20"
+      },
+      "echeance": "2026-05-08",
+      "jalons": [
+        "2026-02-20",
+        "2026-01-27",
+        "2026-02-25",
+        "2026-03-11",
+        "2026-04-18",
+        "2026-04-25",
+        "2026-05-08"
+      ],
+      "couts": {
+        "redevances_usd": 472.61,
+        "cout_terrestre_usd": 2252.98,
+        "fret_usd": 1886.53,
+        "assurance_usd": 475.28,
+        "droits_taxes_usd": 412.48
+      }
+    },
+    {
+      "id": "SIM-016",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 23.143,
+        "prix_ref_usd_t": 30760,
+        "prime_usd_t": 74,
+        "taux_payabilite": 0.859,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-02-23"
+      },
+      "echeance": "2026-04-29",
+      "jalons": [
+        "2026-02-23",
+        "2026-02-01",
+        "2026-02-28",
+        "2026-03-18",
+        "2026-04-13",
+        "2026-04-19",
+        "2026-04-29"
+      ],
+      "couts": {
+        "redevances_usd": 331.58,
+        "cout_terrestre_usd": 2867.16,
+        "fret_usd": 2243.25,
+        "assurance_usd": 351.29,
+        "droits_taxes_usd": 480.29
+      }
+    },
+    {
+      "id": "SIM-017",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 22.738,
+        "prix_ref_usd_t": 9079,
+        "prime_usd_t": -3,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-03-03"
+      },
+      "echeance": "2026-05-06",
+      "jalons": [
+        "2026-03-03",
+        "2026-02-04",
+        "2026-03-05",
+        "2026-03-25",
+        "2026-04-20",
+        "2026-04-24",
+        "2026-05-06"
+      ],
+      "couts": {
+        "redevances_usd": 568.42,
+        "cout_terrestre_usd": 3174.15,
+        "fret_usd": 1862.47,
+        "assurance_usd": 577.8,
+        "droits_taxes_usd": 473.81
+      }
+    },
+    {
+      "id": "SIM-018",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 23.915,
+        "prix_ref_usd_t": 30243,
+        "prime_usd_t": -205,
+        "taux_payabilite": 0.79,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-03-06"
+      },
+      "echeance": "2026-04-28",
+      "jalons": [
+        "2026-03-06",
+        "2026-02-12",
+        "2026-03-10",
+        "2026-03-27",
+        "2026-04-21",
+        "2026-04-23",
+        "2026-04-30"
+      ],
+      "couts": {
+        "redevances_usd": 407.7,
+        "cout_terrestre_usd": 3641.16,
+        "fret_usd": 1874.46,
+        "assurance_usd": 386.99,
+        "droits_taxes_usd": 492.64
+      }
+    },
+    {
+      "id": "SIM-019",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 22.654,
+        "prix_ref_usd_t": 9213,
+        "prime_usd_t": 66,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-03-09"
+      },
+      "echeance": "2026-05-14",
+      "jalons": [
+        "2026-03-09",
+        "2026-02-22",
+        "2026-03-15",
+        "2026-04-08",
+        "2026-04-29",
+        "2026-05-01",
+        "2026-05-20"
+      ],
+      "couts": {
+        "redevances_usd": 566.32,
+        "cout_terrestre_usd": 3758.72,
+        "fret_usd": 1704.94,
+        "assurance_usd": 588.54,
+        "droits_taxes_usd": 472.46
+      }
+    },
+    {
+      "id": "SIM-020",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 17.025,
+        "prix_ref_usd_t": 30548,
+        "prime_usd_t": 193,
+        "taux_payabilite": 0.783,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-03-12"
+      },
+      "echeance": "2026-05-16",
+      "jalons": [
+        "2026-03-12",
+        "2026-02-23",
+        "2026-03-16",
+        "2026-04-07",
+        "2026-05-02",
+        "2026-05-05",
+        "2026-05-18"
+      ],
+      "couts": {
+        "redevances_usd": 229.77,
+        "cout_terrestre_usd": 2426.47,
+        "fret_usd": 1224.44,
+        "assurance_usd": 221.22,
+        "droits_taxes_usd": 382.4
+      }
+    },
+    {
+      "id": "SIM-021",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 23.561,
+        "prix_ref_usd_t": 8981,
+        "prime_usd_t": 43,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-03-14"
+      },
+      "echeance": "2026-05-19",
+      "jalons": [
+        "2026-03-14",
+        "2026-02-19",
+        "2026-03-20",
+        "2026-04-09",
+        "2026-05-10",
+        "2026-05-12",
+        "2026-05-19"
+      ],
+      "couts": {
+        "redevances_usd": 589.01,
+        "cout_terrestre_usd": 3236.49,
+        "fret_usd": 1955.8,
+        "assurance_usd": 595.3,
+        "droits_taxes_usd": 486.98
+      }
+    },
+    {
+      "id": "SIM-022",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 20.869,
+        "prix_ref_usd_t": 30824,
+        "prime_usd_t": 194,
+        "taux_payabilite": 0.847,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-03-18"
+      },
+      "echeance": "2026-05-24",
+      "jalons": [
+        "2026-03-18",
+        "2026-02-21",
+        "2026-03-21",
+        "2026-04-10",
+        "2026-05-17",
+        "2026-05-21",
+        "2026-05-26"
+      ],
+      "couts": {
+        "redevances_usd": 363.0,
+        "cout_terrestre_usd": 2459.93,
+        "fret_usd": 1960.02,
+        "assurance_usd": 381.47,
+        "droits_taxes_usd": 443.9
+      }
+    },
+    {
+      "id": "SIM-023",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 21.502,
+        "prix_ref_usd_t": 9200,
+        "prime_usd_t": 29,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-03-21"
+      },
+      "echeance": "2026-05-11",
+      "jalons": [
+        "2026-03-21",
+        "2026-03-05",
+        "2026-03-24",
+        "2026-04-09",
+        "2026-04-30",
+        "2026-05-03",
+        "2026-05-10"
+      ],
+      "couts": {
+        "redevances_usd": 537.52,
+        "cout_terrestre_usd": 3315.3,
+        "fret_usd": 1711.34,
+        "assurance_usd": 555.61,
+        "droits_taxes_usd": 454.03
+      }
+    },
+    {
+      "id": "SIM-024",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 22.657,
+        "prix_ref_usd_t": 30741,
+        "prime_usd_t": -172,
+        "taux_payabilite": 0.772,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-03-24"
+      },
+      "echeance": "2026-05-22",
+      "jalons": [
+        "2026-03-24",
+        "2026-03-11",
+        "2026-03-25",
+        "2026-04-12",
+        "2026-05-03",
+        "2026-05-09",
+        "2026-05-22"
+      ],
+      "couts": {
+        "redevances_usd": 304.53,
+        "cout_terrestre_usd": 3166.67,
+        "fret_usd": 1487.66,
+        "assurance_usd": 287.47,
+        "droits_taxes_usd": 472.51
+      }
+    },
+    {
+      "id": "SIM-025",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 18.586,
+        "prix_ref_usd_t": 9017,
+        "prime_usd_t": 54,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-04-02"
+      },
+      "echeance": "2026-06-03",
+      "jalons": [
+        "2026-04-02",
+        "2026-03-06",
+        "2026-04-06",
+        "2026-04-30",
+        "2026-05-20",
+        "2026-05-25",
+        "2026-06-02"
+      ],
+      "couts": {
+        "redevances_usd": 464.62,
+        "cout_terrestre_usd": 2983.56,
+        "fret_usd": 1252.88,
+        "assurance_usd": 472.03,
+        "droits_taxes_usd": 407.38
+      }
+    },
+    {
+      "id": "SIM-026",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 17.035,
+        "prix_ref_usd_t": 31370,
+        "prime_usd_t": -346,
+        "taux_payabilite": 0.865,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-04-05"
+      },
+      "echeance": "2026-06-01",
+      "jalons": [
+        "2026-04-05",
+        "2026-03-11",
+        "2026-04-08",
+        "2026-04-26",
+        "2026-05-21",
+        "2026-05-24",
+        "2026-06-01"
+      ],
+      "couts": {
+        "redevances_usd": 326.93,
+        "cout_terrestre_usd": 2680.43,
+        "fret_usd": 1353.77,
+        "assurance_usd": 350.94,
+        "droits_taxes_usd": 382.56
+      }
+    },
+    {
+      "id": "SIM-027",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 21.919,
+        "prix_ref_usd_t": 9101,
+        "prime_usd_t": 82,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-04-08"
+      },
+      "echeance": "2026-06-10",
+      "jalons": [
+        "2026-04-08",
+        "2026-03-15",
+        "2026-04-13",
+        "2026-04-28",
+        "2026-05-30",
+        "2026-06-01",
+        "2026-06-10"
+      ],
+      "couts": {
+        "redevances_usd": 547.96,
+        "cout_terrestre_usd": 2618.77,
+        "fret_usd": 1864.21,
+        "assurance_usd": 563.57,
+        "droits_taxes_usd": 460.7
+      }
+    },
+    {
+      "id": "SIM-028",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 20.057,
+        "prix_ref_usd_t": 31261,
+        "prime_usd_t": -376,
+        "taux_payabilite": 0.799,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-04-11"
+      },
+      "echeance": "2026-06-14",
+      "jalons": [
+        "2026-04-11",
+        "2026-03-18",
+        "2026-04-17",
+        "2026-05-06",
+        "2026-06-05",
+        "2026-06-10",
+        "2026-06-14"
+      ],
+      "couts": {
+        "redevances_usd": 346.71,
+        "cout_terrestre_usd": 2165.98,
+        "fret_usd": 1739.94,
+        "assurance_usd": 342.23,
+        "droits_taxes_usd": 430.91
+      }
+    },
+    {
+      "id": "SIM-029",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 18.071,
+        "prix_ref_usd_t": 9214,
+        "prime_usd_t": 90,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-04-15"
+      },
+      "echeance": "2026-06-10",
+      "jalons": [
+        "2026-04-15",
+        "2026-03-20",
+        "2026-04-21",
+        "2026-05-12",
+        "2026-06-01",
+        "2026-06-07",
+        "2026-06-11"
+      ],
+      "couts": {
+        "redevances_usd": 451.77,
+        "cout_terrestre_usd": 2516.95,
+        "fret_usd": 1468.45,
+        "assurance_usd": 470.76,
+        "droits_taxes_usd": 399.14
+      }
+    },
+    {
+      "id": "SIM-030",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 19.789,
+        "prix_ref_usd_t": 31296,
+        "prime_usd_t": 66,
+        "taux_payabilite": 0.792,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-04-18"
+      },
+      "echeance": "2026-06-13",
+      "jalons": [
+        "2026-04-18",
+        "2026-04-01",
+        "2026-04-21",
+        "2026-05-12",
+        "2026-06-01",
+        "2026-06-06",
+        "2026-06-19"
+      ],
+      "couts": {
+        "redevances_usd": 359.07,
+        "cout_terrestre_usd": 2880.25,
+        "fret_usd": 1520.78,
+        "assurance_usd": 356.75,
+        "droits_taxes_usd": 426.62
+      }
+    },
+    {
+      "id": "SIM-031",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 20.324,
+        "prix_ref_usd_t": 9159,
+        "prime_usd_t": -12,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-04-20"
+      },
+      "echeance": "2026-06-03",
+      "jalons": [
+        "2026-04-20",
+        "2026-03-30",
+        "2026-04-24",
+        "2026-05-11",
+        "2026-05-29",
+        "2026-05-31",
+        "2026-06-03"
+      ],
+      "couts": {
+        "redevances_usd": 508.09,
+        "cout_terrestre_usd": 3007.63,
+        "fret_usd": 1296.06,
+        "assurance_usd": 520.52,
+        "droits_taxes_usd": 435.18
+      }
+    },
+    {
+      "id": "SIM-032",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 17.507,
+        "prix_ref_usd_t": 30537,
+        "prime_usd_t": 31,
+        "taux_payabilite": 0.836,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-04-23"
+      },
+      "echeance": "2026-06-22",
+      "jalons": [
+        "2026-04-23",
+        "2026-04-01",
+        "2026-04-26",
+        "2026-05-16",
+        "2026-06-11",
+        "2026-06-12",
+        "2026-06-22"
+      ],
+      "couts": {
+        "redevances_usd": 319.67,
+        "cout_terrestre_usd": 3018.6,
+        "fret_usd": 1417.72,
+        "assurance_usd": 326.77,
+        "droits_taxes_usd": 390.11
+      }
+    },
+    {
+      "id": "SIM-033",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 21.101,
+        "prix_ref_usd_t": 9104,
+        "prime_usd_t": -27,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-05-03"
+      },
+      "echeance": "2026-07-08",
+      "jalons": [
+        "2026-05-03",
+        "2026-04-04",
+        "2026-05-09",
+        "2026-05-25",
+        "2026-06-26",
+        "2026-07-02",
+        "2026-07-07"
+      ],
+      "couts": {
+        "redevances_usd": 527.5,
+        "cout_terrestre_usd": 3176.34,
+        "fret_usd": 2086.26,
+        "assurance_usd": 536.27,
+        "droits_taxes_usd": 447.62
+      }
+    },
+    {
+      "id": "SIM-034",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 18.293,
+        "prix_ref_usd_t": 30912,
+        "prime_usd_t": -355,
+        "taux_payabilite": 0.773,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-05-06"
+      },
+      "echeance": "2026-07-12",
+      "jalons": [
+        "2026-05-06",
+        "2026-04-19",
+        "2026-05-11",
+        "2026-05-29",
+        "2026-06-30",
+        "2026-07-02",
+        "2026-07-12"
+      ],
+      "couts": {
+        "redevances_usd": 318.62,
+        "cout_terrestre_usd": 2687.61,
+        "fret_usd": 1814.67,
+        "assurance_usd": 301.04,
+        "droits_taxes_usd": 402.69
+      }
+    },
+    {
+      "id": "SIM-035",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 20.626,
+        "prix_ref_usd_t": 9186,
+        "prime_usd_t": 22,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-05-09"
+      },
+      "echeance": "2026-07-03",
+      "jalons": [
+        "2026-05-09",
+        "2026-04-14",
+        "2026-05-13",
+        "2026-06-02",
+        "2026-06-28",
+        "2026-06-29",
+        "2026-07-03"
+      ],
+      "couts": {
+        "redevances_usd": 515.62,
+        "cout_terrestre_usd": 3232.65,
+        "fret_usd": 1449.6,
+        "assurance_usd": 531.76,
+        "droits_taxes_usd": 440.02
+      }
+    },
+    {
+      "id": "SIM-036",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 16.784,
+        "prix_ref_usd_t": 31590,
+        "prime_usd_t": -311,
+        "taux_payabilite": 0.787,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-05-11"
+      },
+      "echeance": "2026-07-17",
+      "jalons": [
+        "2026-05-11",
+        "2026-04-20",
+        "2026-05-17",
+        "2026-06-09",
+        "2026-07-05",
+        "2026-07-08",
+        "2026-07-17"
+      ],
+      "couts": {
+        "redevances_usd": 209.84,
+        "cout_terrestre_usd": 2564.38,
+        "fret_usd": 1208.45,
+        "assurance_usd": 206.62,
+        "droits_taxes_usd": 378.54
+      }
+    },
+    {
+      "id": "SIM-037",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 18.038,
+        "prix_ref_usd_t": 9200,
+        "prime_usd_t": 61,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-05-15"
+      },
+      "echeance": "2026-07-13",
+      "jalons": [
+        "2026-05-15",
+        "2026-04-28",
+        "2026-05-18",
+        "2026-06-12",
+        "2026-07-04",
+        "2026-07-08",
+        "2026-07-14"
+      ],
+      "couts": {
+        "redevances_usd": 450.94,
+        "cout_terrestre_usd": 2741.21,
+        "fret_usd": 1576.7,
+        "assurance_usd": 467.73,
+        "droits_taxes_usd": 398.61
+      }
+    },
+    {
+      "id": "SIM-038",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 22.64,
+        "prix_ref_usd_t": 30942,
+        "prime_usd_t": -54,
+        "taux_payabilite": 0.803,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-05-17"
+      },
+      "echeance": "2026-07-23",
+      "jalons": [
+        "2026-05-17",
+        "2026-05-02",
+        "2026-05-23",
+        "2026-06-13",
+        "2026-07-04",
+        "2026-07-10",
+        "2026-07-22"
+      ],
+      "couts": {
+        "redevances_usd": 339.89,
+        "cout_terrestre_usd": 3345.44,
+        "fret_usd": 1380.81,
+        "assurance_usd": 337.21,
+        "droits_taxes_usd": 472.24
+      }
+    },
+    {
+      "id": "SIM-039",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 21.361,
+        "prix_ref_usd_t": 9306,
+        "prime_usd_t": -33,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-05-21"
+      },
+      "echeance": "2026-08-01",
+      "jalons": [
+        "2026-05-21",
+        "2026-05-03",
+        "2026-05-28",
+        "2026-06-16",
+        "2026-07-16",
+        "2026-07-19",
+        "2026-07-31"
+      ],
+      "couts": {
+        "redevances_usd": 534.01,
+        "cout_terrestre_usd": 2653.79,
+        "fret_usd": 2103.63,
+        "assurance_usd": 554.61,
+        "droits_taxes_usd": 451.78
+      }
+    },
+    {
+      "id": "SIM-040",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 20.9,
+        "prix_ref_usd_t": 31104,
+        "prime_usd_t": -418,
+        "taux_payabilite": 0.875,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-05-23"
+      },
+      "echeance": "2026-07-28",
+      "jalons": [
+        "2026-05-23",
+        "2026-05-09",
+        "2026-05-25",
+        "2026-06-10",
+        "2026-07-16",
+        "2026-07-21",
+        "2026-08-03"
+      ],
+      "couts": {
+        "redevances_usd": 350.31,
+        "cout_terrestre_usd": 2673.4,
+        "fret_usd": 1711.08,
+        "assurance_usd": 376.23,
+        "droits_taxes_usd": 444.4
+      }
+    },
+    {
+      "id": "SIM-041",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 21.402,
+        "prix_ref_usd_t": 9259,
+        "prime_usd_t": 44,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-06-03"
+      },
+      "echeance": "2026-07-29",
+      "jalons": [
+        "2026-06-03",
+        "2026-05-13",
+        "2026-06-07",
+        "2026-06-26",
+        "2026-07-16",
+        "2026-07-18",
+        "2026-07-29"
+      ],
+      "couts": {
+        "redevances_usd": 535.04,
+        "cout_terrestre_usd": 2833.66,
+        "fret_usd": 1290.54,
+        "assurance_usd": 557.48,
+        "droits_taxes_usd": 452.43
+      }
+    },
+    {
+      "id": "SIM-042",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 24.784,
+        "prix_ref_usd_t": 31047,
+        "prime_usd_t": -158,
+        "taux_payabilite": 0.868,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-06-06"
+      },
+      "echeance": "2026-08-06",
+      "jalons": [
+        "2026-06-06",
+        "2026-05-20",
+        "2026-06-13",
+        "2026-07-03",
+        "2026-07-24",
+        "2026-08-01",
+        "2026-08-06"
+      ],
+      "couts": {
+        "redevances_usd": 322.18,
+        "cout_terrestre_usd": 3936.74,
+        "fret_usd": 1673.42,
+        "assurance_usd": 345.53,
+        "droits_taxes_usd": 506.54
+      }
+    },
+    {
+      "id": "SIM-043",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 19.744,
+        "prix_ref_usd_t": 9169,
+        "prime_usd_t": -11,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-06-08"
+      },
+      "echeance": "2026-08-02",
+      "jalons": [
+        "2026-06-08",
+        "2026-05-11",
+        "2026-06-10",
+        "2026-06-30",
+        "2026-07-18",
+        "2026-07-25",
+        "2026-08-03"
+      ],
+      "couts": {
+        "redevances_usd": 493.57,
+        "cout_terrestre_usd": 3161.34,
+        "fret_usd": 1496.2,
+        "assurance_usd": 506.25,
+        "droits_taxes_usd": 425.9
+      }
+    },
+    {
+      "id": "SIM-044",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 17.319,
+        "prix_ref_usd_t": 30779,
+        "prime_usd_t": -172,
+        "taux_payabilite": 0.76,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-06-11"
+      },
+      "echeance": "2026-08-02",
+      "jalons": [
+        "2026-06-11",
+        "2026-05-29",
+        "2026-06-14",
+        "2026-07-07",
+        "2026-07-25",
+        "2026-07-27",
+        "2026-08-04"
+      ],
+      "couts": {
+        "redevances_usd": 234.01,
+        "cout_terrestre_usd": 2705.17,
+        "fret_usd": 1252.16,
+        "assurance_usd": 217.73,
+        "droits_taxes_usd": 387.1
+      }
+    },
+    {
+      "id": "SIM-045",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 18.009,
+        "prix_ref_usd_t": 9392,
+        "prime_usd_t": 18,
+        "taux_payabilite": 1.0,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-06-14"
+      },
+      "echeance": "2026-08-10",
+      "jalons": [
+        "2026-06-14",
+        "2026-06-01",
+        "2026-06-19",
+        "2026-07-05",
+        "2026-08-04",
+        "2026-08-06",
+        "2026-08-10"
+      ],
+      "couts": {
+        "redevances_usd": 450.2,
+        "cout_terrestre_usd": 2545.24,
+        "fret_usd": 1412.63,
+        "assurance_usd": 474.48,
+        "droits_taxes_usd": 398.14
+      }
+    },
+    {
+      "id": "SIM-046",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 22.665,
+        "prix_ref_usd_t": 31047,
+        "prime_usd_t": 207,
+        "taux_payabilite": 0.829,
+        "port_transit": "Dar es Salaam",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-06-18"
+      },
+      "echeance": "2026-08-20",
+      "jalons": [
+        "2026-06-18",
+        "2026-06-03",
+        "2026-06-23",
+        "2026-07-09",
+        "2026-08-10",
+        "2026-08-13",
+        "2026-08-23"
+      ],
+      "couts": {
+        "redevances_usd": 387.26,
+        "cout_terrestre_usd": 2687.82,
+        "fret_usd": 1952.36,
+        "assurance_usd": 401.35,
+        "droits_taxes_usd": 472.64
+      }
+    },
+    {
+      "id": "SIM-047",
+      "scenario": {
+        "produit": "cathode_cuivre",
+        "masse_nette_t": 25.473,
+        "prix_ref_usd_t": 9207,
+        "prime_usd_t": 28,
+        "taux_payabilite": 1.0,
+        "port_transit": "Durban",
+        "mode_paiement": "Lettre de crédit à paiement différé",
+        "date_lot": "2026-06-21"
+      },
+      "echeance": "2026-08-25",
+      "jalons": [
+        "2026-06-21",
+        "2026-05-31",
+        "2026-06-27",
+        "2026-07-19",
+        "2026-08-10",
+        "2026-08-13",
+        "2026-08-26"
+      ],
+      "couts": {
+        "redevances_usd": 636.79,
+        "cout_terrestre_usd": 3864.53,
+        "fret_usd": 1663.9,
+        "assurance_usd": 658.65,
+        "droits_taxes_usd": 517.57
+      }
+    },
+    {
+      "id": "SIM-048",
+      "scenario": {
+        "produit": "hydroxyde_cobalt",
+        "masse_nette_t": 23.855,
+        "prix_ref_usd_t": 31545,
+        "prime_usd_t": -265,
+        "taux_payabilite": 0.817,
+        "port_transit": "Durban",
+        "mode_paiement": "Virement à échéance",
+        "date_lot": "2026-06-23"
+      },
+      "echeance": "2026-08-23",
+      "jalons": [
+        "2026-06-23",
+        "2026-06-03",
+        "2026-06-27",
+        "2026-07-18",
+        "2026-08-09",
+        "2026-08-14",
+        "2026-08-23"
+      ],
+      "couts": {
+        "redevances_usd": 337.8,
+        "cout_terrestre_usd": 3525.12,
+        "fret_usd": 1715.89,
+        "assurance_usd": 345.31,
+        "droits_taxes_usd": 491.68
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id_expedition": "SIM-039",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 21.360573,
+      "predit": 21.360011607633957,
+      "reference": 22.6946385
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 5.004401,
+      "predit": 4.530826562681626,
+      "reference": 3.7103085
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 21.401572,
+      "predit": 21.40100971052769,
+      "reference": 22.6946385
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 4.602637,
+      "predit": 5.372823231076623,
+      "reference": 3.7103085
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 19.742815,
+      "predit": 19.74308642765436,
+      "reference": 22.6946385
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 3.342983,
+      "predit": 3.754516040147516,
+      "reference": 3.7103085
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 18.0081,
+      "predit": 18.008166707639152,
+      "reference": 22.6946385
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 5.5323,
+      "predit": 4.91345378197029,
+      "reference": 3.7103085
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 25.471726,
+      "predit": 25.47182134175646,
+      "reference": 22.6946385
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 1,
+      "cible": "metal_contenu_t",
+      "unite": "t",
+      "observe": 4.8257,
+      "predit": 5.171429074295225,
+      "reference": 3.7103085
+    },
+    {
+      "id_expedition": "SIM-039",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 198076.59,
+      "predit": 198071.33496131698,
+      "reference": 208275.78499999997
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 134369.42,
+      "predit": 121321.1016632915,
+      "reference": 91733.995
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 199098.82,
+      "predit": 199093.540388915,
+      "reference": 208275.78499999997
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 123404.3,
+      "predit": 143660.27708113063,
+      "reference": 91733.995
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 180804.7,
+      "predit": 180807.13741952967,
+      "reference": 208275.78499999997
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 77762.19,
+      "predit": 87096.1370877884,
+      "reference": 91733.995
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 169456.22,
+      "predit": 169456.80365253094,
+      "reference": 208275.78499999997
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 143339.5,
+      "predit": 126957.27354667,
+      "reference": 91733.995
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 235231.39,
+      "predit": 235232.20753206403,
+      "reference": 208275.78499999997
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 2,
+      "cible": "valeur_facture_usd",
+      "unite": "USD",
+      "observe": 123324.43,
+      "predit": 131798.34209887576,
+      "reference": 91733.995
+    },
+    {
+      "id_expedition": "SIM-039",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 7.0,
+      "predit": 4.373351566814616,
+      "reference": 4.0
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 2.0,
+      "predit": 4.644404621083247,
+      "reference": 4.5
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 4.0,
+      "predit": 4.372865848949975,
+      "reference": 4.0
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 7.0,
+      "predit": 4.633789791334894,
+      "reference": 4.5
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 2.0,
+      "predit": 4.3815549366445365,
+      "reference": 4.0
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 3.0,
+      "predit": 4.660667180704058,
+      "reference": 4.5
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 5.0,
+      "predit": 4.386948236006314,
+      "reference": 4.0
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 5.0,
+      "predit": 4.6417265005234905,
+      "reference": 4.5
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 6.0,
+      "predit": 4.35569396181082,
+      "reference": 4.0
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 3,
+      "cible": "sortie_depuis_lot_j",
+      "unite": "j",
+      "observe": 4.0,
+      "predit": 4.639426186500228,
+      "reference": 4.5
+    },
+    {
+      "id_expedition": "SIM-039",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 26.0,
+      "predit": 23.968385766695885,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 18.0,
+      "predit": 24.239438820964516,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 23.0,
+      "predit": 24.6220122466543,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 27.0,
+      "predit": 24.88293618903922,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 22.0,
+      "predit": 24.630701334348863,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 26.0,
+      "predit": 24.909813578408382,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 21.0,
+      "predit": 23.981982435887584,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 21.0,
+      "predit": 24.23676070040476,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 28.0,
+      "predit": 24.604840359515144,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 4,
+      "cible": "port_depuis_lot_j",
+      "unite": "j",
+      "observe": 25.0,
+      "predit": 24.888572584204553,
+      "reference": 25.0
+    },
+    {
+      "id_expedition": "SIM-039",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 56.0,
+      "predit": 53.37025025085812,
+      "reference": 55.0
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 54.0,
+      "predit": 53.641303305126755,
+      "reference": 55.0
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 43.0,
+      "predit": 48.6837903871151,
+      "reference": 49.0
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 48.0,
+      "predit": 48.94471432950002,
+      "reference": 49.0
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 40.0,
+      "predit": 48.692479474809666,
+      "reference": 49.0
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 44.0,
+      "predit": 48.971591718869185,
+      "reference": 49.0
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 51.0,
+      "predit": 53.38384692004982,
+      "reference": 55.0
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 53.0,
+      "predit": 53.63862518456699,
+      "reference": 55.0
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 50.0,
+      "predit": 48.66661849997595,
+      "reference": 49.0
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 5,
+      "cible": "abidjan_depuis_lot_j",
+      "unite": "j",
+      "observe": 47.0,
+      "predit": 48.950350724665356,
+      "reference": 49.0
+    },
+    {
+      "id_expedition": "SIM-039",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 59.0,
+      "predit": 56.96734202172433,
+      "reference": 59.0
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 59.0,
+      "predit": 56.80618504217239,
+      "reference": 59.0
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 45.0,
+      "predit": 52.28088215798131,
+      "reference": 52.0
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 56.0,
+      "predit": 52.109596066545656,
+      "reference": 52.0
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 47.0,
+      "predit": 52.28957124567587,
+      "reference": 52.0
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 46.0,
+      "predit": 52.13647345591482,
+      "reference": 52.0
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 53.0,
+      "predit": 56.98093869091603,
+      "reference": 59.0
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 56.0,
+      "predit": 56.80350692161262,
+      "reference": 59.0
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 53.0,
+      "predit": 52.263710270842154,
+      "reference": 52.0
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 6,
+      "cible": "mainlevee_depuis_lot_j",
+      "unite": "j",
+      "observe": 52.0,
+      "predit": 52.11523246171099,
+      "reference": 52.0
+    },
+    {
+      "id_expedition": "SIM-039",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 71.0,
+      "predit": 70.92891949768324,
+      "reference": 74.5
+    },
+    {
+      "id_expedition": "SIM-040",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 72.0,
+      "predit": 67.663662389007,
+      "reference": 65.0
+    },
+    {
+      "id_expedition": "SIM-041",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 56.0,
+      "predit": 60.54618557194192,
+      "reference": 60.5
+    },
+    {
+      "id_expedition": "SIM-042",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 61.0,
+      "predit": 63.63502354722057,
+      "reference": 63.0
+    },
+    {
+      "id_expedition": "SIM-043",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 56.0,
+      "predit": 60.550796651115675,
+      "reference": 60.5
+    },
+    {
+      "id_expedition": "SIM-044",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 54.0,
+      "predit": 60.469551524500474,
+      "reference": 60.5
+    },
+    {
+      "id_expedition": "SIM-045",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 57.0,
+      "predit": 70.9361349062907,
+      "reference": 74.5
+    },
+    {
+      "id_expedition": "SIM-046",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 66.0,
+      "predit": 67.66224117813056,
+      "reference": 65.0
+    },
+    {
+      "id_expedition": "SIM-047",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 66.0,
+      "predit": 60.53707288555357,
+      "reference": 60.5
+    },
+    {
+      "id_expedition": "SIM-048",
+      "axe": 7,
+      "cible": "paiement_depuis_lot_j",
+      "unite": "j",
+      "observe": 61.0,
+      "predit": 63.6380146396431,
+      "reference": 63.0
+    }
+  ]
 }
 </script>
 <script>
@@ -982,38 +3358,109 @@ function traitsPour(axe, x, precedent) {
   return [precedent, x.dar, x.virement];
 }
 
+function dateDuJalon(origine, jours) {
+  const date = new Date(origine);
+  date.setUTCDate(date.getUTCDate() + Math.round(jours));
+  if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw new Error("Date estimée hors limites.");
+  return date.toISOString().slice(0, 10);
+}
+
+function predireUnAxe(modele, axe, x, precedent) {
+  const traits = traitsPour(axe, x, precedent);
+  if (modele.axe !== axe || traits.length !== modele.coefficients.length) {
+    throw new Error("Les paramètres du modèle A" + axe + " sont incohérents.");
+  }
+  const ajustement = traits.reduce((somme, v, j) => somme + v * modele.coefficients[j], modele.interception);
+  let valeur;
+  if (axe === 1) valeur = Math.min(x.masse, Math.max(0, ajustement));
+  else if (axe >= 4 && axe <= 6) valeur = precedent + Math.max(0, ajustement);
+  else if (axe === 7) valeur = Math.max(0, precedent + ajustement);
+  else valeur = Math.max(0, ajustement);
+  if (!Number.isFinite(valeur)) throw new Error("Résultat hors limites à l’axe " + axe + ".");
+  const etape = {axe, cible: modele.cible, entree_amont: precedent, prevision: valeur, unite: modele.unite};
+  if (modele.unite === "j") etape.date_estimee = dateDuJalon(x.origine, valeur);
+  return etape;
+}
+
+function verifierIncident(intervention) {
+  if (!intervention || !Number.isInteger(intervention.axe) || intervention.axe < 3 || intervention.axe > 6) {
+    throw new Error("Choisis un jalon physique entre A3 et A6.");
+  }
+  if (intervention.type === "retard") {
+    if (!Number.isSafeInteger(intervention.jours) || intervention.jours < 0) {
+      throw new Error("Saisis un retard en jours entiers, supérieur ou égal à zéro.");
+    }
+  } else if (intervention.type === "constat") {
+    const iso = intervention.date;
+    const date = new Date(iso + "T00:00:00Z");
+    if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso.startsWith("0000") ||
+        !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) {
+      throw new Error("Saisis une date constatée valide.");
+    }
+  } else {
+    throw new Error("Choisis un retard ou une date constatée.");
+  }
+}
+
+function ecartJoursCalendaires(debut, fin) {
+  return (Date.parse(fin + "T00:00:00Z") - Date.parse(debut + "T00:00:00Z")) / 86400000;
+}
+
+function corrigerJalon(initial, origine, intervention) {
+  const ecart = intervention.type === "retard" ? intervention.jours :
+    ecartJoursCalendaires(initial.date_estimee, intervention.date);
+  const precedent = initial.axe === 3 ? 0 : initial.entree_amont;
+  const cible = initial.prevision + ecart;
+  if (Math.round(cible) < Math.round(precedent)) {
+    throw new Error("La date constatée doit être le " + dateDuJalon(origine, precedent) +
+      " ou plus tard pour respecter l’ordre des jalons.");
+  }
+  // L’observation donne le jour civil. Sur un même jour, respecter aussi l’ordre des valeurs non arrondies.
+  const valeur = Math.max(precedent, cible);
+  return {...initial, prevision: valeur, date_estimee: dateDuJalon(origine, valeur),
+    statut_jalon: intervention.type === "retard" ? "simule" : "constate",
+    prevision_initiale: initial.prevision, date_initiale: initial.date_estimee};
+}
+
 // Chaque appel à next() évalue un seul axe avec la sortie brute du précédent.
-function* predireParEtapes(modeles, scenario) {
+function* predireParEtapes(modeles, scenario, intervention = null) {
   if (modeles.length !== 7) throw new Error("La série doit contenir sept modèles.");
   const x = preparerScenario(scenario);
+  if (intervention !== null) verifierIncident(intervention);
   let precedent = null;
   for (const [i, modele] of modeles.entries()) {
     const axe = i + 1;
-    const traits = traitsPour(axe, x, precedent);
-    if (modele.axe !== axe || traits.length !== modele.coefficients.length) {
-      throw new Error("Les paramètres du modèle A" + axe + " sont incohérents.");
-    }
-    const ajustement = traits.reduce((somme, v, j) => somme + v * modele.coefficients[j], modele.interception);
-    let valeur;
-    if (axe === 1) valeur = Math.min(x.masse, Math.max(0, ajustement));
-    else if (axe >= 4 && axe <= 6) valeur = precedent + Math.max(0, ajustement);
-    else if (axe === 7) valeur = Math.max(0, precedent + ajustement);
-    else valeur = Math.max(0, ajustement);
-    if (!Number.isFinite(valeur)) throw new Error("Résultat hors limites à l’axe " + axe + ".");
-    const etape = {axe, cible: modele.cible, entree_amont: precedent, prevision: valeur, unite: modele.unite};
-    if (modele.unite === "j") {
-      const date = new Date(x.origine);
-      date.setUTCDate(date.getUTCDate() + Math.round(valeur));
-      if (!Number.isFinite(date.getTime()) || date.getUTCFullYear() > 9999) throw new Error("Date estimée hors limites.");
-      etape.date_estimee = date.toISOString().slice(0, 10);
-    }
-    precedent = valeur;
+    let etape = predireUnAxe(modele, axe, x, precedent);
+    if (intervention && intervention.axe === axe) etape = corrigerJalon(etape, x.origine, intervention);
+    precedent = etape.prevision;
     yield etape;
   }
 }
 
 function predireCascade(modeles, scenario) {
   return Array.from(predireParEtapes(modeles, scenario));
+}
+
+function comparerCorridors(modeles, scenario) {
+  return {
+    durban: predireCascade(modeles, {...scenario, port_transit: "Durban"}),
+    dar: predireCascade(modeles, {...scenario, port_transit: "Dar es Salaam"})
+  };
+}
+
+// Conserve la prévision initiale et ne sollicite que les modèles situés après le jalon saisi.
+function reviserJalons(modeles, scenario, initial, intervention) {
+  verifierIncident(intervention);
+  if (initial.length !== 7 || modeles.length !== 7) throw new Error("La chaîne initiale doit compter sept jalons.");
+  const x = preparerScenario(scenario);
+  const apres = initial.slice(0, intervention.axe - 1);
+  let etape = corrigerJalon(initial[intervention.axe - 1], x.origine, intervention);
+  apres.push(etape);
+  for (let i = intervention.axe; i < modeles.length; i++) {
+    etape = predireUnAxe(modeles[i], i + 1, x, etape.prevision);
+    apres.push(etape);
+  }
+  return apres;
 }
 
 </script>
@@ -1152,6 +3599,11 @@ let automatique = false;
 let temps = 0;
 let image = null;
 let dernierInstant = null;
+let contexteLot = {};
+
+function contexteLotCarte() {
+  return {...contexteLot};
+}
 
 function arreterHorloge() {
   if (image !== null) cancelAnimationFrame(image);
@@ -1200,6 +3652,18 @@ function reinitialiser() {
   parId("port-titre").textContent = s.port_transit;
   parId("lot-resume").textContent = [formulaire.elements.produit.selectedOptions[0].textContent, masse,
     /^\d{4}-\d{2}-\d{2}$/.test(s.date_lot) ? dateLisible(s.date_lot) : ""].filter(Boolean).join(" · ");
+  const intervention = contexteLot.intervention;
+  const note = [contexteLot.nom || contexteLot.id, contexteLot.echeance && "Échéance du " + dateLisible(contexteLot.echeance)];
+  if (intervention) {
+    const precision = intervention.type === "retard" ? "+" + intervention.jours + " j simulés" :
+      "date constatée le " + dateLisible(intervention.date);
+    note.push("Parcours révisé à A" + intervention.axe + " · " + precision);
+  }
+  const contexte = parId("contexte-expedition");
+  contexte.textContent = note.filter(Boolean).join(" · ");
+  contexte.hidden = !contexte.textContent;
+  parId("restaurer-initial").hidden = !intervention;
+  parId("lot-outil").textContent = [contexteLot.nom || contexteLot.id, masse, s.port_transit].filter(Boolean).join(" · ");
   for (const b of document.querySelectorAll("[data-exemple]")) {
     const identique = Object.entries(paquet.exemples[b.dataset.exemple]).every(([k, v]) => s[k] === v);
     b.setAttribute("aria-pressed", String(identique));
@@ -1217,6 +3681,7 @@ function reinitialiser() {
   parId("transmission").textContent = "Premier modèle · A1 Production et lot";
   parId("lien-axe").hidden = true;
   parId("erreur").textContent = "";
+  parId("parametres-erreur").textContent = "";
   parId("annonce").textContent = "";
   parId("sorties").replaceChildren();
   parId("compteur").textContent = "0 / 7";
@@ -1224,14 +3689,35 @@ function reinitialiser() {
   parId("attente").hidden = false;
   mettreAJourRail();
   commandes();
+  document.dispatchEvent(new CustomEvent("lot-modifie", {detail: {scenario: s, contexte: contexteLotCarte()}}));
 }
 
-function chargerExemple(nom) {
-  for (const [champ, v] of Object.entries(paquet.exemples[nom])) {
+function remplirParametres(s) {
+  for (const champ of Object.keys(paquet.exemples.cuivre)) {
+    const v = s[champ];
     if (champ === "taux_payabilite") formulaire.elements.payabilite_pct.value = v * 100;
     else formulaire.elements[champ].value = v;
   }
+}
+
+function chargerExemple(nom) {
+  contexteLot = {};
+  remplirParametres(paquet.exemples[nom]);
   reinitialiser();
+}
+
+function chargerLotCarte(s, choix = {}) {
+  const nouveau = {...s, port_transit: choix.port ?? s.port_transit};
+  preparerScenario(nouveau);
+  const actuel = lireFormulaire();
+  const identique = Object.keys(actuel).every(champ => actuel[champ] === nouveau[champ]);
+  const precedent = identique && !choix.id ? contexteLot : {};
+  contexteLot = {id: choix.id ?? precedent.id, nom: choix.nom ?? precedent.nom, echeance: choix.echeance ?? precedent.echeance,
+    intervention: choix.intervention ?? null};
+  remplirParametres(nouveau);
+  reinitialiser();
+  window.ouvrirOutilCarte("trajet");
+  if (jouer(true)) parId("lecture").focus({preventScroll: true});
 }
 
 function afficherEtape(r, modele, surCarte) {
@@ -1244,13 +3730,18 @@ function afficherEtape(r, modele, surCarte) {
   parId("numero-etape").textContent = "Modèle A" + axe + " sur 7";
   parId("titre-etape").textContent = modele.nom;
   parId("lieu-etape").textContent = surCarte.lieu;
-  parId("libelle-sortie").textContent = modele.libelle + " · prévision";
+  const intervention = contexteLot.intervention;
+  let nature = "prévision";
+  if (r.statut_jalon) nature = r.statut_jalon === "constate" ? "date constatée" : "retard simulé";
+  else if (intervention && axe > intervention.axe) nature = "prévision révisée";
+  parId("libelle-sortie").textContent = modele.libelle + " · " + nature;
   parId("valeur-sortie").textContent = sortie;
   parId("precision-sortie").textContent = precision;
   parId("bloc-entree").hidden = false;
   parId("libelle-entree").textContent = source;
   parId("valeur-entree").textContent = entree;
-  parId("description-etape").textContent = axe === 7 ?
+  parId("description-etape").textContent = r.statut_jalon ? "Le jalon était initialement prévu le " +
+    dateLisible(r.date_initiale) + ". Le jalon révisé alimente le modèle suivant." : axe === 7 ?
     "Le règlement peut intervenir avant la mainlevée. L’enveloppe représente l’instruction de paiement." : modele.definition;
   parId("transmission").textContent = axe < 7 ? "Prochaine entrée → A" + (axe + 1) + " · " + paquet.modeles[axe].nom :
     "Fin de la chaîne · Paiement estimé";
@@ -1267,6 +3758,7 @@ function afficherEtape(r, modele, surCarte) {
   const cellule = ligne.insertCell();
   cellule.append(element("strong", sortie));
   if (precision) cellule.append(element("small", precision));
+  if (nature !== "prévision") cellule.append(element("small", nature));
   parId("compteur").textContent = axe + " / 7";
   parId("table-resultats").hidden = false;
   parId("attente").hidden = true;
@@ -1341,7 +3833,7 @@ function jouer(enContinu) {
         return false;
       }
       scenario = lireFormulaire();
-      chaine = predireParEtapes(paquet.modeles, scenario);
+      chaine = predireParEtapes(paquet.modeles, scenario, contexteLot.intervention ?? null);
       parId("erreur").textContent = verifierPlages(scenario);
     }
     automatique = enContinu;
@@ -1383,11 +3875,6 @@ function afficherEvaluation() {
   parId("scores").replaceChildren(...lignes);
 }
 
-function ouvrirEvaluationCiblee() {
-  if (location.hash === "#evaluation") parId("evaluation").open = true;
-}
-window.addEventListener("hashchange", ouvrirEvaluationCiblee);
-ouvrirEvaluationCiblee();
 for (const bouton of document.querySelectorAll("[data-exemple]")) {
   bouton.addEventListener("click", () => chargerExemple(bouton.dataset.exemple));
 }
@@ -1396,6 +3883,11 @@ parId("suivante").addEventListener("click", () => jouer(false));
 parId("depart").addEventListener("click", () => {
   reinitialiser();
   parId("lecture").focus();
+});
+parId("restaurer-initial").addEventListener("click", () => {
+  contexteLot = {...contexteLot, intervention: null};
+  reinitialiser();
+  parId("lecture").focus({preventScroll: true});
 });
 parId("modifier").addEventListener("click", () => {
   if (etat === "lecture") mettreEnPause();
@@ -1412,10 +3904,26 @@ mouvementReduit.addEventListener("change", () => {
   avancerSurCarte(trajet[i], fraction);
   rail[i].style.setProperty("--avance", String(fraction));
 });
-formulaire.addEventListener("input", reinitialiser);
-formulaire.addEventListener("change", reinitialiser);
+function lotEdite() {
+  contexteLot = {};
+  reinitialiser();
+}
+formulaire.addEventListener("input", lotEdite);
+formulaire.addEventListener("change", lotEdite);
 formulaire.addEventListener("submit", e => {
   e.preventDefault();
+  if (parId("parametres-outil").contains(formulaire)) {
+    try {
+      preparerScenario(lireFormulaire());
+    } catch (err) {
+      parId("parametres-erreur").textContent = err.message;
+      return;
+    }
+    parId("parametres-erreur").textContent = "";
+    parId("parametres").open = false;
+    parId("parametres").querySelector("summary").focus();
+    return;
+  }
   reinitialiser();
   if (jouer(true)) {
     parId("parametres").open = false;
@@ -1424,6 +3932,774 @@ formulaire.addEventListener("submit", e => {
 });
 afficherEvaluation();
 chargerExemple("cuivre");
+
+</script>
+<script>
+// Comparaison et révision utilisent les poids de la carte et les paramètres du formulaire principal.
+(() => {
+  const saisie = parId("incident-formulaire");
+  const jalons = new Map([
+    [3, "Sortie de RDC"], [4, "Port de chargement"], [5, "Arrivée à Abidjan"],
+    [6, "Mainlevée ivoirienne"], [7, "Paiement"]
+  ]);
+  let cleLot = null;
+  let cleComparaison = null;
+  let initial = null;
+  let revision = null;
+
+  function message(id, texte = "", erreur = false) {
+    const zone = parId(id + "-message");
+    zone.textContent = texte;
+    zone.dataset.erreur = String(erreur);
+  }
+
+  function masquerRevision() {
+    revision = null;
+    parId("incident-resultat").hidden = true;
+    parId("incident-lignes").replaceChildren();
+    message("incident");
+  }
+
+  function scenarioDuLot() {
+    const s = lireFormulaire();
+    preparerScenario(s);
+    return s;
+  }
+
+  function sortieInitiale(s) {
+    if (!initial) initial = predireCascade(paquet.modeles, s);
+    return initial;
+  }
+
+  function reglerSaisie() {
+    const constat = saisie.elements.type.value === "constat";
+    parId("incident-champ-jours").hidden = constat;
+    parId("incident-champ-date").hidden = !constat;
+    saisie.elements.jours.disabled = constat;
+    saisie.elements.date.disabled = !constat;
+    if (!parId("incident").open) return;
+    try {
+      const s = scenarioDuLot();
+      const base = sortieInitiale(s);
+      const axe = Number(saisie.elements.axe.value);
+      saisie.elements.date.min = axe === 3 ? s.date_lot : base[axe - 2].date_estimee;
+      parId("incident-repere").textContent = s.port_transit + " · Date prévue à ce jalon le " +
+        dateLisible(base[axe - 1].date_estimee) + ".";
+    } catch (err) {
+      saisie.elements.date.removeAttribute("min");
+      parId("incident-repere").textContent = "";
+      message("incident", err.message, true);
+    }
+  }
+
+  function actualiserScenarios() {
+    const s = lireFormulaire();
+    const comparaison = JSON.stringify({...s, port_transit: null});
+    if (cleComparaison !== comparaison) {
+      cleComparaison = comparaison;
+      parId("comparateur-resultat").hidden = true;
+      parId("comparateur-lignes").replaceChildren();
+      message("comparateur");
+    }
+    const signature = JSON.stringify(s);
+    if (cleLot !== signature) {
+      cleLot = signature;
+      initial = null;
+      masquerRevision();
+      saisie.elements.date.value = "";
+      reglerSaisie();
+    }
+  }
+
+  function ajouterJalon(corps, axe) {
+    const ligne = corps.insertRow();
+    const titre = element("th", "A" + axe + " · " + jalons.get(axe));
+    titre.scope = "row";
+    ligne.append(titre);
+    return ligne;
+  }
+
+  function contexte(s) {
+    const produit = s.produit === "cathode_cuivre" ? "Cathodes de cuivre" : "Hydroxyde de cobalt";
+    return produit + " · " + valeurLisible(s.masse_nette_t, "t") + " · Lot du " + dateLisible(s.date_lot);
+  }
+
+  parId("comparer-corridors").addEventListener("click", () => {
+    const corps = parId("comparateur-lignes");
+    corps.replaceChildren();
+    parId("comparateur-resultat").hidden = true;
+    try {
+      const s = scenarioDuLot();
+      const {durban, dar} = comparerCorridors(paquet.modeles, s);
+      for (const axe of [4, 5, 7]) {
+        const a = durban[axe - 1].date_estimee;
+        const b = dar[axe - 1].date_estimee;
+        const ecart = ecartJoursCalendaires(a, b);
+        const ligne = ajouterJalon(corps, axe);
+        ligne.insertCell().textContent = dateLisible(a);
+        ligne.insertCell().textContent = dateLisible(b);
+        ligne.insertCell().textContent = ecart === 0 ? "Même date" :
+          nombre(Math.abs(ecart)) + " j plus " + (ecart < 0 ? "tôt" : "tard");
+      }
+      message("comparateur", [contexte(s), verifierPlages(s)].filter(Boolean).join(" · "));
+      parId("comparateur-resultat").hidden = false;
+    } catch (err) {
+      message("comparateur", err.message, true);
+    }
+  });
+
+  for (const bouton of document.querySelectorAll("[data-lire-port]")) {
+    bouton.addEventListener("click", () => {
+      try {
+        window.chargerLotCarte(scenarioDuLot(), {port: bouton.dataset.lirePort});
+      } catch (err) {
+        message("comparateur", err.message, true);
+      }
+    });
+  }
+
+  saisie.addEventListener("input", masquerRevision);
+  saisie.addEventListener("change", ev => {
+    masquerRevision();
+    if (ev.target === saisie.elements.axe || ev.target === saisie.elements.type) {
+      saisie.elements.date.value = "";
+      reglerSaisie();
+    }
+  });
+  parId("incident").addEventListener("toggle", reglerSaisie);
+  saisie.addEventListener("submit", ev => {
+    ev.preventDefault();
+    masquerRevision();
+    try {
+      const s = scenarioDuLot();
+      const axe = Number(saisie.elements.axe.value);
+      const type = saisie.elements.type.value;
+      const intervention = type === "retard" ? {axe, type, jours: saisie.elements.jours.valueAsNumber} :
+        {axe, type, date: saisie.elements.date.value};
+      const base = sortieInitiale(s);
+      const apres = reviserJalons(paquet.modeles, s, base, intervention);
+      for (const [numero] of jalons) {
+        const a = base[numero - 1].date_estimee;
+        const b = apres[numero - 1].date_estimee;
+        const ligne = ajouterJalon(parId("incident-lignes"), numero);
+        ligne.insertCell().textContent = dateLisible(a);
+        const cellule = ligne.insertCell();
+        cellule.textContent = dateLisible(b);
+        if (numero === axe) {
+          cellule.append(element("small", type === "retard" ? "Retard simulé" : "Date constatée"));
+          ligne.dataset.jalonSaisi = "true";
+        } else {
+          cellule.append(element("small", numero < axe ? "Initiale conservée" : "Prévision recalculée"));
+        }
+        const ecart = ecartJoursCalendaires(a, b);
+        ligne.insertCell().textContent = (ecart > 0 ? "+" : "") + nombre(ecart) + " j";
+      }
+      revision = {scenario: s, axe, intervention, initial: base, revise: apres};
+      message("incident", [contexte(s) + " · Via " + s.port_transit, verifierPlages(s)].filter(Boolean).join(" · "));
+      parId("incident-resultat").hidden = false;
+      document.dispatchEvent(new CustomEvent("revision-lot", {detail: revision}));
+    } catch (err) {
+      message("incident", err.message, true);
+    }
+  });
+
+  parId("incident-lire").addEventListener("click", () => {
+    if (revision) window.chargerLotCarte(revision.scenario, {intervention: revision.intervention});
+  });
+  function ouvrirOutilCible() {
+    if (location.hash === "#comparateur" || location.hash === "#incident") {
+      parId(location.hash.slice(1)).open = true;
+    }
+  }
+  document.addEventListener("lot-modifie", actualiserScenarios);
+  window.addEventListener("hashchange", ouvrirOutilCible);
+  window.actualiserScenarios = actualiserScenarios;
+  actualiserScenarios();
+  ouvrirOutilCible();
+})();
+
+(() => {
+  const registre = parId("registre");
+  const donnees = paquet.registre;
+  const personnels = new Map();
+  const echeances = new Map();
+  const previsions = new WeakMap();
+  const prefixe = "mima013.commerce-international.registre.v1.";
+  const jalons = ["Sans jalon à cette date", "Lot constitué", "Contrat signé", "Sortie de RDC", "Port de chargement", "Arrivée à Abidjan", "Mainlevée", "Paiement"];
+  const produits = {cathode_cuivre: "Cuivre", hydroxyde_cobalt: "Cobalt"};
+  const taillePage = 8;
+  let page = 0;
+  let brouillon = null;
+
+  function dateValide(iso) {
+    if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso.startsWith("0000")) return false;
+    const date = new Date(iso + "T00:00:00Z");
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === iso;
+  }
+
+  function lireStockage(cle, brut) {
+    if (cle.startsWith("echeance/")) {
+      const valeur = brut === null ? null : JSON.parse(brut);
+      const id = cle.slice("echeance/".length);
+      if (brut === null) echeances.delete(id);
+      else if (valeur === "" || dateValide(valeur)) echeances.set(id, valeur);
+      return;
+    }
+    if (!cle.startsWith("lot/")) return;
+    const id = cle.slice(4);
+    if (brut === null) {
+      personnels.delete(id);
+      return;
+    }
+    const lot = JSON.parse(brut);
+    if (lot.id !== id || !id.startsWith("LOCAL-") || typeof lot.nom !== "string" || !lot.nom.trim()) return;
+    preparerScenario(lot.scenario);
+    if (lot.echeance && !dateValide(lot.echeance)) return;
+    if (lot.intervention) verifierIncident(lot.intervention);
+    personnels.set(id, lot);
+  }
+
+  function enregistrer(cle, valeur) {
+    try {
+      localStorage.setItem(prefixe + cle, JSON.stringify(valeur));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function importerStockage() {
+    personnels.clear();
+    echeances.clear();
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const cle = localStorage.key(i);
+        if (cle && cle.startsWith(prefixe)) {
+          try { lireStockage(cle.slice(prefixe.length), localStorage.getItem(cle)); } catch { /* Ignorer uniquement l’entrée illisible. */ }
+        }
+      }
+    } catch {
+      parId("registre-info").textContent = "Le stockage du navigateur est indisponible. Les modifications resteront dans cet onglet.";
+    }
+  }
+
+  function echeanceDu(lot) {
+    return echeances.has(lot.id) ? echeances.get(lot.id) : lot.echeance || "";
+  }
+
+  function previsionDu(lot) {
+    if (!previsions.has(lot)) {
+      const calcul = {initiale: "", retenue: "", erreur: ""};
+      try {
+        calcul.initiale = predireCascade(paquet.modeles, lot.scenario)[6].date_estimee;
+        calcul.retenue = lot.intervention ? Array.from(predireParEtapes(paquet.modeles, lot.scenario, lot.intervention))[6].date_estimee : calcul.initiale;
+      } catch (err) {
+        // Une ancienne variante peut contenir un constat incompatible avec de nouveaux coefficients.
+        calcul.erreur = err.message;
+      }
+      previsions.set(lot, calcul);
+    }
+    return previsions.get(lot);
+  }
+
+  function situationDu(lot, situation) {
+    const dates = lot.jalons || [];
+    let axe = 0;
+    let date = "";
+    const dateConstatee = lot.intervention?.type === "constat" ? lot.intervention.date : null;
+    for (let i = 0; i < 7; i++) {
+      const d = dateConstatee && lot.intervention.axe === i + 1 ? dateConstatee : dates[i];
+      if (d && d <= situation && d >= date) {
+        axe = i + 1;
+        date = d;
+      }
+    }
+    const regle = dates[6] && dates[6] <= situation ? dates[6] : "";
+    const echeance = echeanceDu(lot);
+    const aVenir = lot.scenario.date_lot > situation;
+    const revisionConnue = Boolean(lot.intervention && !aVenir && (!dateConstatee || dateConstatee <= situation));
+    const prevision = aVenir ? null : previsionDu(lot);
+    const initiale = prevision?.initiale || "";
+    const retenue = revisionConnue ? prevision.retenue : initiale;
+    const ecart = echeance && (regle || retenue) ? ecartJoursCalendaires(echeance, regle || retenue) : 0;
+    const depassee = Boolean(!aVenir && echeance && echeance < situation && !regle);
+    const alerte = Boolean(!aVenir && !regle && echeance && (ecart > 0 || depassee));
+    return {lot, axe, date, regle, echeance, initiale, retenue, revisionConnue, aVenir, ecart, depassee, alerte,
+      erreur: prevision?.erreur || ""};
+  }
+
+  function suivi(s) {
+    if (s.aVenir) return ["Lot à venir", ""];
+    if (s.regle) {
+      const precision = !s.echeance ? "" : s.ecart > 0 ? s.ecart + " j après l’échéance" : "Dans les délais";
+      return ["Réglé le " + dateLisible(s.regle), precision];
+    }
+    if (!s.echeance) return ["Sans échéance", ""];
+    if (s.depassee) return ["Échéance dépassée", "Aucun règlement consigné à cette date"];
+    if (!s.retenue) return ["Prévision à vérifier", ""];
+    if (s.ecart > 0) return ["Retard prévu", "+" + s.ecart + " j sur l’échéance"];
+    return ["Prévu dans les délais", ""];
+  }
+
+  function cellule(ligne, libelle) {
+    const td = ligne.insertCell();
+    td.dataset.libelle = libelle;
+    return td;
+  }
+
+  function ajouterLigne(s) {
+    const lot = s.lot;
+    const nom = lot.nom || lot.id;
+    const ligne = parId("registre-lignes").insertRow();
+    const titre = element("th", nom);
+    titre.scope = "row";
+    titre.append(element("small", produits[lot.scenario.produit] + " · " + lot.scenario.port_transit),
+      element("small", dateLisible(lot.scenario.date_lot) + (lot.nom ? " · Personnel" : " · Simulé")));
+    ligne.append(titre);
+    const etape = cellule(ligne, "Dernier jalon");
+    etape.textContent = (s.axe ? "A" + s.axe + " · " : "") + jalons[s.axe];
+    if (s.date) etape.append(element("small", dateLisible(s.date)));
+
+    const estimation = cellule(ligne, "Paiement prévu (A7)");
+    estimation.textContent = s.aVenir ? "À la constitution du lot" : s.retenue ? dateLisible(s.retenue) : "Indisponible";
+    if (s.erreur && !s.retenue) estimation.append(element("small", s.erreur));
+    else if (s.revisionConnue) estimation.append(element("small", "Révisé · Initialement le " + dateLisible(s.initiale)));
+    const champ = element("input");
+    champ.type = "date";
+    champ.value = s.echeance;
+    champ.setAttribute("aria-label", "Échéance de paiement de " + nom);
+    champ.dataset.lot = lot.id;
+    champ.addEventListener("change", () => {
+      if (!champ.validity.valid || (champ.value && !dateValide(champ.value))) { champ.reportValidity(); return; }
+      const valeur = champ.value;
+      echeances.set(lot.id, valeur);
+      const persiste = enregistrer("echeance/" + lot.id, valeur);
+      parId("registre-info").textContent = "Échéance de " + nom + " mise à jour" + (persiste ? "." : " pour cet onglet uniquement.");
+      afficherRegistre();
+      const autre = Array.from(parId("registre-lignes").querySelectorAll("input")).find(c => c.dataset.lot === lot.id);
+      (autre || parId("registre-alertes")).focus({preventScroll: true});
+    });
+    cellule(ligne, "Échéance de paiement").append(champ);
+    const paiement = cellule(ligne, "Suivi du paiement");
+    const [libelle, precision] = suivi(s);
+    paiement.textContent = libelle;
+    if (precision) paiement.append(element("small", precision));
+    if (s.alerte) paiement.className = "registre-alerte";
+
+    const ouvrir = element("button", "Ouvrir", "registre-lien");
+    ouvrir.type = "button";
+    ouvrir.setAttribute("aria-label", "Ouvrir " + nom + " sur la carte");
+    ouvrir.addEventListener("click", () => {
+      const calcul = previsionDu(lot);
+      window.chargerLotCarte({...lot.scenario}, {
+        id: lot.id, nom, echeance: echeanceDu(lot), intervention: !calcul.erreur && lot.intervention || undefined
+      });
+    });
+    const actions = cellule(ligne, "Carte");
+    actions.append(ouvrir);
+    if (personnels.has(lot.id)) {
+      const retirer = element("button", "Supprimer", "registre-lien");
+      retirer.type = "button";
+      retirer.setAttribute("aria-label", "Supprimer le lot personnel " + nom);
+      actions.append(retirer);
+      retirer.addEventListener("click", () => {
+        const confirmer = element("button", "Confirmer", "registre-lien");
+        const annuler = element("button", "Annuler", "registre-lien");
+        confirmer.type = annuler.type = "button";
+        actions.replaceChildren(element("small", "Supprimer ce lot personnel ?"), confirmer, annuler);
+        annuler.focus();
+        annuler.addEventListener("click", () => { actions.replaceChildren(ouvrir, retirer); retirer.focus(); });
+        confirmer.addEventListener("click", () => {
+          personnels.delete(lot.id);
+          echeances.delete(lot.id);
+          let message = "Lot " + nom + " supprimé.";
+          try {
+            localStorage.removeItem(prefixe + "lot/" + lot.id);
+            localStorage.removeItem(prefixe + "echeance/" + lot.id);
+          } catch {
+            message = nom + " retiré de cet onglet. Le stockage du navigateur est inaccessible.";
+          }
+          parId("registre-info").textContent = message;
+          afficherRegistre();
+          parId("registre-ajouter").focus();
+        });
+      });
+    }
+  }
+
+  function compter() {
+    const total = donnees.length + personnels.size;
+    parId("registre-total").textContent = total + (total > 1 ? " dossiers" : " dossier");
+  }
+
+  function afficherRegistre() {
+    compter();
+    if (!registre.open) return;
+    const situation = parId("registre-date").value;
+    const lignes = parId("registre-lignes");
+    lignes.replaceChildren();
+    if (!dateValide(situation)) {
+      parId("registre-bilan").textContent = "Renseigne une date de situation valide pour afficher le registre.";
+      parId("registre-pages").hidden = true;
+      return;
+    }
+    const produit = parId("registre-produit").value;
+    const port = parId("registre-port").value;
+    const axe = parId("registre-axe").value;
+    const alertes = parId("registre-alertes").checked;
+    const situations = [...personnels.values(), ...donnees]
+      .filter(lot => (!produit || produit === lot.scenario.produit) && (!port || port === lot.scenario.port_transit))
+      .map(lot => situationDu(lot, situation))
+      .filter(s => (!axe || s.axe === Number(axe)) && (!alertes || s.alerte))
+      .sort((a,b) => Number(Boolean(b.lot.nom)) - Number(Boolean(a.lot.nom)) ||
+        (b.lot.cree || 0) - (a.lot.cree || 0) || Number(b.alerte) - Number(a.alerte) ||
+        Number(a.aVenir) - Number(b.aVenir) || b.lot.scenario.date_lot.localeCompare(a.lot.scenario.date_lot) ||
+        a.lot.id.localeCompare(b.lot.id));
+    const total = situations.length;
+    const risques = situations.filter(s => s.alerte).length;
+    const pages = Math.max(1, Math.ceil(total / taillePage));
+    page = Math.min(page, pages - 1);
+    parId("registre-bilan").textContent = total ? total + (total > 1 ? " dossiers" : " dossier") + " · " + risques +
+      (risques > 1 ? " alertes" : " alerte") + " au " + dateLisible(situation) : "Aucune expédition ne correspond aux filtres.";
+    situations.slice(page * taillePage, (page + 1) * taillePage).forEach(ajouterLigne);
+    parId("registre-page").textContent = "Page " + (page + 1) + " sur " + pages;
+    parId("registre-pages").hidden = pages < 2;
+    parId("registre-avant").disabled = page === 0;
+    parId("registre-apres").disabled = page + 1 >= pages;
+  }
+
+  function fermerFormulaire() {
+    brouillon = null;
+    parId("registre-formulaire").hidden = true;
+    parId("registre-ajouter").setAttribute("aria-expanded", "false");
+  }
+
+  parId("registre-ajouter").addEventListener("click", () => {
+    if (brouillon) { fermerFormulaire(); return; }
+    try {
+      const scenario = lireFormulaire();
+      preparerScenario(scenario);
+      const contexte = window.contexteLotCarte?.() || {};
+      brouillon = {scenario, intervention: contexte.intervention || null};
+      parId("registre-description-lot").textContent = produits[scenario.produit] + " · " + valeurLisible(scenario.masse_nette_t, "t") +
+        " · " + scenario.port_transit + " · " + dateLisible(scenario.date_lot) + (brouillon.intervention ? " · Prévision révisée" : "");
+      parId("registre-nom").value = "";
+      parId("registre-nouvelle-echeance").value = contexte.echeance || "";
+      parId("registre-formulaire").hidden = false;
+      parId("registre-ajouter").setAttribute("aria-expanded", "true");
+      parId("registre-nom").focus();
+    } catch (err) {
+      parId("registre-info").textContent = err.message;
+    }
+  });
+
+  parId("registre-annuler").addEventListener("click", () => { fermerFormulaire(); parId("registre-ajouter").focus(); });
+  parId("registre-formulaire").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!brouillon) return;
+    const nom = parId("registre-nom").value.trim();
+    if (!nom) { parId("registre-info").textContent = "Donne un nom au lot."; parId("registre-nom").focus(); return; }
+    const id = "LOCAL-" + Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, "0")).join("");
+    const lot = {id, nom, cree: Date.now(), ...brouillon, echeance: parId("registre-nouvelle-echeance").value};
+    const calcul = previsionDu(lot);
+    if (calcul.erreur) { parId("registre-info").textContent = calcul.erreur; return; }
+    personnels.set(id, lot);
+    const persiste = enregistrer("lot/" + id, lot);
+    fermerFormulaire();
+    for (const champ of ["registre-produit", "registre-port", "registre-axe"]) parId(champ).value = "";
+    parId("registre-alertes").checked = false;
+    page = 0;
+    const dateMinimum = lot.intervention?.type === "constat" ? lot.intervention.date : lot.scenario.date_lot;
+    const ajusterDate = !dateValide(parId("registre-date").value) || parId("registre-date").value < dateMinimum;
+    if (ajusterDate) parId("registre-date").value = dateMinimum;
+    parId("registre-info").textContent = nom + (persiste ? " enregistré dans ce navigateur." : " ajouté pour cet onglet uniquement.") +
+      (ajusterDate ? " Situation affichée au " + dateLisible(dateMinimum) + "." : "");
+    afficherRegistre();
+    parId("registre-ajouter").focus();
+  });
+
+  for (let i = 1; i <= 7; i++) {
+    const option = element("option", "A" + i + " · " + jalons[i]);
+    option.value = String(i);
+    parId("registre-axe").append(option);
+  }
+  for (const champ of ["date", "produit", "port", "axe", "alertes"]) {
+    parId("registre-" + champ).addEventListener("change", () => { page = 0; afficherRegistre(); });
+  }
+  parId("registre-avant").addEventListener("click", () => { page--; afficherRegistre(); });
+  parId("registre-apres").addEventListener("click", () => { page++; afficherRegistre(); });
+  document.addEventListener("lot-modifie", fermerFormulaire);
+  registre.addEventListener("toggle", afficherRegistre);
+  window.addEventListener("storage", e => {
+    if (e.key === null) importerStockage();
+    else if (e.key.startsWith(prefixe)) {
+      try { lireStockage(e.key.slice(prefixe.length), e.newValue); } catch { return; }
+    } else return;
+    afficherRegistre();
+  });
+  parId("registre-date").value = paquet.validation.coupure;
+  importerStockage();
+  afficherRegistre();
+})();
+
+(() => {
+  const postes = [
+    ["redevances_usd", "Redevances en RDC"],
+    ["cout_terrestre_usd", "Transport terrestre"],
+    ["fret_usd", "Fret maritime"],
+    ["assurance_usd", "Assurance"],
+    ["droits_taxes_usd", "Droits et taxes en Côte d’Ivoire"]
+  ];
+  const produits = {cathode_cuivre: "Cathodes de cuivre", hydroxyde_cobalt: "Hydroxyde de cobalt"};
+  const dossiers = new Map(paquet.registre.map(lot => [lot.id, lot]));
+  const ports = [...new Set(paquet.registre.map(lot => lot.scenario.port_transit))].sort();
+  const filtreProduit = parId("couts-produit");
+  const choixCouts = parId("couts-perimetre");
+  const choixTest = parId("ecarts-expedition");
+
+  function option(valeur, texte) {
+    const item = element("option", texte);
+    item.value = valeur;
+    return item;
+  }
+
+  function libelleLot(lot) {
+    return [lot.id, produits[lot.scenario.produit] || lot.scenario.produit,
+      lot.scenario.port_transit].join(" · ");
+  }
+
+  function totaliser(lots) {
+    let masse = 0;
+    let n = 0;
+    const montants = postes.map(() => 0);
+    for (const lot of lots) {
+      const poids = lot.scenario.masse_nette_t;
+      if (!Number.isFinite(poids) || poids <= 0 || !lot.couts ||
+          !postes.every(([cle]) => Number.isFinite(lot.couts[cle]) && lot.couts[cle] >= 0)) continue;
+      masse += poids;
+      n++;
+      postes.forEach(([cle], i) => { montants[i] += lot.couts[cle]; });
+    }
+    return {n, masse, montants, total: montants.reduce((somme, montant) => somme + montant, 0)};
+  }
+
+  function lotsParProduit() {
+    return paquet.registre.filter(lot => !filtreProduit.value || lot.scenario.produit === filtreProduit.value);
+  }
+
+  function mettreAJourPerimetres() {
+    const avant = choixCouts.value;
+    const lots = lotsParProduit();
+    choixCouts.replaceChildren(option("", "Tous les lots"));
+    const parPort = element("optgroup");
+    parPort.label = "Par corridor";
+    for (const port of ports) {
+      if (lots.some(lot => lot.scenario.port_transit === port)) {
+        parPort.append(option("port/" + port, "Via " + port));
+      }
+    }
+    const parLot = element("optgroup");
+    parLot.label = "Par expédition";
+    for (const lot of lots) parLot.append(option("lot/" + lot.id, libelleLot(lot)));
+    choixCouts.append(parPort, parLot);
+    if ([...choixCouts.options].some(o => o.value === avant)) choixCouts.value = avant;
+    afficherCouts();
+  }
+
+  function ligneMontant(nom, montant, masse, total) {
+    const ligne = element("tr");
+    const titre = element("th", nom);
+    titre.scope = "row";
+    ligne.append(titre);
+    ligne.insertCell().textContent = nombre(montant, 2);
+    ligne.insertCell().textContent = nombre(montant / masse, 2);
+    const cellule = ligne.insertCell();
+    if (total === 0) {
+      cellule.textContent = "—";
+    } else {
+      const part = 100 * montant / total;
+      const jauge = element("span", undefined, "analyse-part");
+      jauge.setAttribute("aria-hidden", "true");
+      const barre = element("i");
+      barre.style.width = part.toFixed(2) + "%";
+      jauge.append(barre);
+      cellule.append(jauge, document.createTextNode(nombre(part, 1) + " %"));
+    }
+    return ligne;
+  }
+
+  function afficherCouts() {
+    const lots = lotsParProduit();
+    const cartes = ports.map(port => {
+      const selection = lots.filter(lot => lot.scenario.port_transit === port);
+      const {n, masse, total} = totaliser(selection);
+      const carte = element("div", undefined, "analyse-corridor");
+      const cout = n ? nombre(total / masse, 2) + " USD/t" : "Indisponible";
+      const quantite = n + " lot" + (n > 1 ? "s" : "") + " sur " + selection.length + " · " + nombre(masse, 2) + " t nettes";
+      carte.append(element("b", port), element("strong", cout), element("small", quantite));
+      return carte;
+    });
+    parId("couts-corridors").replaceChildren(...cartes);
+
+    let selection = lots;
+    const perimetre = choixCouts.value;
+    if (perimetre.startsWith("lot/")) selection = lots.filter(l => l.id === perimetre.slice(4));
+    if (perimetre.startsWith("port/")) selection = lots.filter(l => l.scenario.port_transit === perimetre.slice(5));
+    const {n, masse, montants, total} = totaliser(selection);
+    parId("couts-table").hidden = n === 0;
+    if (!n) {
+      parId("couts-resume").textContent = "Aucun lot avec une masse nette et cinq montants renseignés dans cette sélection.";
+      parId("couts-lignes").replaceChildren();
+      parId("couts-total").replaceChildren();
+      return;
+    }
+    const pic = Math.max(...montants);
+    const dominants = postes.filter((p, i) => montants[i] === pic).map(p => p[1]).join(" et ");
+    const resume = n + " lot" + (n > 1 ? "s" : "") + " · " + nombre(total, 2) + " USD pour " + nombre(masse, 2) + " t nettes.";
+    const dominant = total > 0 ? " Poste principal · " + dominants + " (" + nombre(pic / total * 100, 1) + " %)." : "";
+    const exclus = selection.length - n;
+    const lacunes = exclus ? " Dossiers incomplets écartés · " + exclus + "." : "";
+    parId("couts-resume").textContent = resume + dominant + lacunes;
+    parId("couts-lignes").replaceChildren(...postes.map(([, nom], i) => ligneMontant(nom, montants[i], masse, total)));
+    parId("couts-total").replaceChildren(ligneMontant("Total", total, masse, total));
+  }
+
+  function ecartLisible(v, unite) {
+    const precision = unite === "t" ? 5 : 2;
+    if (v === 0) return "0 " + unite;
+    if (Math.abs(v) < 0.5 * 10 ** -precision) return "≈ 0 " + unite;
+    return (v > 0 ? "+" : "−") + nombre(Math.abs(v), precision) + " " + unite;
+  }
+
+  function celluleValeur(ligne, valeur, unite, dateLot) {
+    const cellule = ligne.insertCell();
+    if (unite === "j" && dateLot) {
+      const date = new Date(dateLot + "T00:00:00Z");
+      date.setUTCDate(date.getUTCDate() + Math.round(valeur));
+      cellule.append(document.createTextNode(formatDate.format(date)), element("small", "J+" + nombre(valeur, 2)));
+    } else {
+      cellule.textContent = nombre(valeur, unite === "t" ? 5 : 2) + " " + unite;
+    }
+  }
+
+  const testsParLot = new Map();
+  for (const r of paquet.tests) {
+    if (!testsParLot.has(r.id_expedition)) testsParLot.set(r.id_expedition, []);
+    testsParLot.get(r.id_expedition).push(r);
+  }
+
+  function afficherEcarts() {
+    const id = choixTest.value;
+    const observations = testsParLot.get(id) || [];
+    parId("ecarts-table").hidden = !observations.length;
+    const dateLot = dossiers.get(id)?.scenario.date_lot;
+    let ecartAmont = 0;
+    let plusGrand = null;
+    const lignes = observations.map(r => {
+      const modele = paquet.modeles[r.axe - 1];
+      const ecart = r.predit - r.observe;
+      const ligne = element("tr");
+      const nom = element("th", "A" + r.axe + " · " + modele.libelle);
+      nom.scope = "row";
+      ligne.append(nom);
+      celluleValeur(ligne, r.predit, r.unite, dateLot);
+      celluleValeur(ligne, r.observe, r.unite, dateLot);
+      ligne.insertCell().textContent = ecartLisible(ecart, r.unite);
+      const duree = ligne.insertCell();
+      if (r.unite === "j") {
+        const ajout = ecart - ecartAmont;
+        ecartAmont = ecart;
+        duree.textContent = ecartLisible(ajout, "j");
+        if (!plusGrand || Math.abs(ajout) > Math.abs(plusGrand.valeur)) {
+          plusGrand = {valeur: ajout, axe: r.axe};
+        }
+      } else {
+        duree.textContent = "Sans objet";
+      }
+      return ligne;
+    });
+    parId("ecarts-lignes").replaceChildren(...lignes);
+    const paiement = observations.find(r => r.axe === 7);
+    if (!paiement || !plusGrand) {
+      parId("ecarts-resume").textContent = "Aucun bilan complet de test pour cette sélection.";
+      return;
+    }
+    parId("ecarts-resume").textContent = "Écart au paiement · " + ecartLisible(paiement.predit - paiement.observe, "j") +
+      ". Plus grand écart de durée · A" + plusGrand.axe + " " + paquet.modeles[plusGrand.axe - 1].nom +
+      " (" + ecartLisible(plusGrand.valeur, "j") + ").";
+  }
+
+  const produitsPresents = new Set(paquet.registre.map(l => l.scenario.produit));
+  for (const code of produitsPresents) filtreProduit.append(option(code, produits[code] || code));
+  parId("couts-origine").textContent = "Historique de " + paquet.registre.length + " " + portee +
+    ". Compare les coûts enregistrés pour une tonne nette de produit expédié entre Durban et Dar es Salaam.";
+  for (const [id, observations] of testsParLot) {
+    observations.sort((a, b) => a.axe - b.axe);
+    choixTest.append(option(id, dossiers.has(id) ? libelleLot(dossiers.get(id)) : id));
+  }
+  parId("ecarts-effectif").textContent = testsParLot.size + " lots de test";
+  parId("ecarts-origine").textContent = "Compare les sorties de la chaîne de test aux observations de chaque lot. " +
+    "Les modèles d’évaluation ont été ajustés avec les dossiers clôturés avant le " + dateLisible(paquet.validation.coupure) + ".";
+  filtreProduit.addEventListener("change", mettreAJourPerimetres);
+  choixCouts.addEventListener("change", afficherCouts);
+  choixTest.addEventListener("change", afficherEcarts);
+  mettreAJourPerimetres();
+  afficherEcarts();
+})();
+
+// Un lien direct et les boutons précédent/suivant du navigateur restituent l’outil actif.
+(() => {
+  const nav = document.querySelector(".outils-navigation");
+  const liens = [...nav.querySelectorAll("a")];
+  const vues = liens.map(lien => lien.hash.slice(1));
+  const parametres = parId("parametres");
+  const editeur = parId("parametres-outil");
+  const destination = {parametres: "trajet", journal: "trajet", evaluation: "ecarts"};
+  let active = null;
+
+  function afficher(id, defiler) {
+    const vue = vues.includes(id) ? id : (destination[id] || "trajet");
+    if (active === "trajet" && vue !== active && etat === "lecture") mettreEnPause();
+    for (const cle of vues) {
+      const volet = parId(cle);
+      volet.hidden = cle !== vue;
+      if (volet.tagName === "DETAILS") volet.open = cle === vue;
+    }
+    parId("evaluation").hidden = vue !== "ecarts";
+    if (id === "evaluation") parId("evaluation").open = true;
+    const edition = ["comparateur", "incident", "registre"].includes(vue);
+    if (active !== vue) {
+      parametres.open = false;
+      if (edition) editeur.append(parametres);
+      else parId("trajet").insertBefore(parametres, parId("journal"));
+    }
+    editeur.hidden = !edition;
+    formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
+    if (id === "parametres" || id === "journal") parId(id).open = true;
+    for (const lien of liens) {
+      if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
+      else lien.removeAttribute("aria-current");
+    }
+    active = vue;
+    if (defiler) {
+      const cible = Object.hasOwn(destination, id) ? parId(id) : nav;
+      cible.scrollIntoView({block: "start", behavior: "instant"});
+    }
+  }
+
+  window.ouvrirOutilCarte = id => {
+    if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    afficher(id, true);
+  };
+  nav.addEventListener("click", e => {
+    const lien = e.target.closest("a");
+    if (!lien || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    window.ouvrirOutilCarte(lien.hash.slice(1));
+  });
+  window.addEventListener("hashchange", () => afficher(location.hash.slice(1), true));
+  afficher(location.hash.slice(1), Boolean(location.hash && location.hash !== "#previsions"));
+})();
 
 </script>
 </body>
