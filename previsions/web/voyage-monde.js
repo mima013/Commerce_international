@@ -24,7 +24,11 @@
   let mode = "pret";
   let image = null;
   let instant = null;
-  let mondeEntier = false;
+  let detailActif = location.hash === "#details-trajet";
+  let largeurZoom = 1;
+  let liaison = [];
+  const titresCourts = ["Production", "Contrat", "Douane RDC", "Transport", "Transit", "Douane", "Paiement"];
+  const etatsLecture = {pret: "Prêt", lecture: "En cours", pause: "En pause", termine: "Terminé"};
   let cadre = monde.viewBox;
   let marqueur = null;
 
@@ -43,10 +47,16 @@
     for (const pays of monde.countries) {
       if (!pays.d) continue;
       const forme = svg("path", {d: pays.d, class: "voyage-terre"});
+      forme.dataset.iso = pays.iso3;
+      const titre = svg("title", {});
+      titre.textContent = pays.name;
+      forme.append(titre);
       parId("voyage-terres").append(forme);
       formes.set(pays.iso3, forme);
     }
     formes.get("COD").classList.add("voyage-origine");
+    const paysVisibles = monde.countries.filter(p => formes.has(p.iso3)).sort((a,b) => a.name.localeCompare(b.name,"fr"));
+    for (const pays of paysVisibles) parId("voyage-pays").add(new Option(pays.name, pays.iso3));
   }
 
   function liaisonSchema(debut, fin) {
@@ -63,7 +73,7 @@
     const destination = paysParCode.get(choix.iso3);
     const origine = donneesRoutesCarte.points[choix.origine];
     etapes = [{
-      ...projeter(origine.lon, origine.lat), nom: choix.nomOrigine, role: "Départ du lot",
+      ...projeter(origine.lon, origine.lat), nom: choix.nomOrigine, role: "Départ", pays: "RDC",
       detail: "Ville de départ choisie pour le lot en République démocratique du Congo."
     }];
     troncons = [];
@@ -71,15 +81,17 @@
       const terre = tronconsDepuisDepart(donneesRoutesCarte, choix.port, choix.origine).filter(t => t.mode !== "mer");
       const dernier = terre.at(-1).points.at(-1);
       const escale = donneesRoutesCarte.points[dernier];
-      etapes.push({...projeter(escale.lon, escale.lat), nom: choix.port, role: "Port de transit choisi",
+      etapes.push({...projeter(escale.lon, escale.lat), nom: choix.port, role: "Embarquement", pays: escale.pays,
         detail: "Le corridor terrestre sélectionné rejoint " + choix.port + " (" + escale.pays + "). Le passage de ce lot par ce port relève du scénario."});
       troncons.push(terre.flatMap(t => t.geometrie.map(([lon,lat]) => projeter(lon,lat))));
     }
     const point = choix.pointArrivee ? projeter(choix.pointArrivee.lon, choix.pointArrivee.lat) : destination;
-    const fin = {x: point.x, y: point.y, nom: choix.nom, role: choix.pointArrivee ? "Arrivée du scénario" : "Destination commerciale",
+    const fin = {x: point.x, y: point.y, nom: choix.nom, role: choix.pointArrivee ? "Arrivée maritime" : "Destination", pays: choix.pointArrivee ? "Côte d’Ivoire" : "Partenaire commercial",
       detail: choix.pointArrivee ? "Le point d’arrivée du dossier se trouve au port d’Abidjan." :
         "La RDC déclare des exportations vers ce partenaire. Les valeurs par produit et par année figurent sous la carte."};
-    troncons.push(liaisonSchema(etapes.at(-1), fin));
+    const segmentInternational = liaisonSchema(etapes.at(-1), fin);
+    liaison = segmentInternational.map(p => [p.x / 2.5 - 180, 85 - p.y / 2.5]);
+    troncons.push(segmentInternational);
     etapes.push(fin);
     const traces = parId("voyage-traces");
     traces.replaceChildren();
@@ -112,15 +124,20 @@
     const points = troncons.flatMap(t => t.points);
     const xs = points.map(p => p.x), ys = points.map(p => p.y);
     const gauche = Math.min(...xs), droite = Math.max(...xs), haut = Math.min(...ys), bas = Math.max(...ys);
-    const ratio = mobile.matches ? 1.45 : 1.95;
-    const largeur = Math.max(115, (droite - gauche) * 1.42, (bas - haut) * 1.5 * ratio);
+    const cible = parId("voyage-cadrage").value;
+    const ratio = 900 / 560;
+    let largeur = Math.max(115, (droite - gauche) * 1.38, (bas - haut) * 1.45 * ratio);
+    let centre = {x: (gauche + droite) / 2, y: (haut + bas) / 2};
+    if (cible === "monde") {
+      largeur = monde.viewBox[2];
+      centre = {x: monde.viewBox[0] + largeur / 2, y: monde.viewBox[1] + monde.viewBox[3] / 2};
+    } else if (cible.startsWith("repere-")) {
+      centre = etapes[Number(cible.slice(7))];
+      largeur = 125;
+    }
     const hauteur = largeur / ratio;
-    const x = (gauche + droite - largeur) / 2;
-    const y = (haut + bas - hauteur) / 2;
-    cadre = mondeEntier ? monde.viewBox : [x, y, largeur, hauteur];
+    cadre = [centre.x - largeur / 2, centre.y - hauteur / 2, largeur, hauteur];
     carte.setAttribute("viewBox", cadre.join(" "));
-    parId("voyage-cadrage").textContent = mondeEntier ? "Cadrer sur le parcours" : "Voir le monde entier";
-    parId("voyage-cadrage").setAttribute("aria-pressed", String(mondeEntier));
     dessinerReperes();
   }
 
@@ -166,8 +183,12 @@
       groupe.append(label);
     });
     marqueur = svg("g", {});
-    marqueur.append(svg("circle", {r: rayon * 1.6, fill: "none", stroke: "#183f34", "stroke-width": rayon * .35}),
-      svg("circle", {r: rayon * .54, fill: "#dbef72", stroke: "#1b473a", "stroke-width": rayon * .24}));
+    marqueur.append(svg("circle", {r: rayon * 1.8, fill: "#fff8e8", stroke: "#175849", "stroke-width": rayon * .32}));
+    const type = axeCourant === 4 && choix.port && paquet.international.corridors[choix.origine]?.[choix.port]?.mode === "route" ? "truck" : "crate";
+    const dessin = axeCourant === 7 ? parId("courrier") : document.querySelector('#cargo [data-veh="' + type + '"]');
+    const icone = svg("g", {transform: "scale(" + rayon * .17 + ")"});
+    icone.append(...[...dessin.children].map(noeud => noeud.cloneNode(true)));
+    marqueur.append(icone);
     parId("voyage-position").replaceChildren(marqueur);
     deplacer();
   }
@@ -238,6 +259,7 @@
     const corps = parId("voyage-resultats");
     corps.replaceChildren();
     const nb = resultats.filter(r => Number.isFinite(r.prevision)).length;
+    parId("voyage-compteur").textContent = nb + " / 7";
     parId("voyage-resume-journal").textContent = choix.nomOrigine + " → " + choix.nom + " · " +
       nb + " / 7 sorties calculées. Les dates sont affichées au jour civil le plus proche.";
     for (const [i, nom] of nomsAxes.entries()) {
@@ -262,27 +284,45 @@
     const e = etapes[index];
     const r = resultats[axeCourant - 1];
     const debut = axeCourant === 0;
-    parId("voyage-rang").textContent = debut ? "Avant le départ" : "Axe A" + axeCourant + " / 7 · " + e.role;
+    const rang = debut ? "Avant le départ" : (axeCourant <= 3 ? "Modèle A" : "Axe A") + axeCourant + " sur 7";
+    parId("voyage-rang").textContent = rang;
+    parId("voyage-etat").textContent = etatsLecture[mode];
     parId("voyage-lieu").textContent = debut ? "Lot prêt à " + choix.nomOrigine : nomsAxes[axeCourant - 1];
-    parId("voyage-detail").textContent = debut ? "Choisis un axe ou lance la lecture. Le journal présente les sept sorties de ce lot." :
-      axeCourant === 7 ? "Règlement du lot · " + choix.nom : e.nom;
-    parId("voyage-mesure").hidden = debut;
+    parId("voyage-detail").textContent = debut || axeCourant <= 3 ? choix.nomOrigine + " · RDC" :
+      axeCourant === 4 ? (choix.port ? choix.nomOrigine + " → " + choix.port : "Acheminement · port libre") :
+      axeCourant === 5 ? (choix.port || choix.nomOrigine) + " → " + choix.nom : choix.nom;
+    const masse = lireFormulaire().masse_nette_t;
+    parId("voyage-libelle").textContent = debut ? "Masse du lot" : libelles[axeCourant - 1] + " · " + (axeCourant <= 3 ? "prévision" : "scénario");
+    parId("voyage-sortie").textContent = debut ? (Number.isFinite(masse) ? valeurLisible(masse, "t") : "–") : lireSortie(r);
+    parId("voyage-precision-sortie").textContent = r?.date_estimee ? valeurLisible(r.prevision, "j") + " depuis la date du lot" : "";
     parId("voyage-entree").hidden = debut;
-    if (!debut) {
-      parId("voyage-libelle").textContent = libelles[axeCourant - 1];
-      parId("voyage-sortie").textContent = lireSortie(r);
-      parId("voyage-precision-sortie").textContent = r?.date_estimee ? valeurLisible(r.prevision, "j") + " depuis le lot" : "";
-      parId("voyage-entree").textContent = (axeCourant === 1 ? "Masse nette du lot" : "Entrée de A" + (axeCourant - 1)) +
-        " · " + lireEntree(axeCourant);
-    }
-    parId("voyage-methode").textContent = debut ? "A1 à A3 utilisent les modèles du lot. Les dates suivantes dépendent du corridor et des délais du scénario." : baseCalcul(axeCourant);
+    parId("voyage-source-entree").textContent = axeCourant === 1 ? "Masse du lot" : "Entrée reçue de A" + (axeCourant - 1);
+    parId("voyage-valeur-entree").textContent = debut ? "" : lireEntree(axeCourant);
+    let explication;
+    if (debut) explication = "Lance le parcours pour suivre les sept axes en continu. « Étape suivante » permet de les déclencher un par un.";
+    else if (axeCourant <= 3) explication = paquet.modeles[axeCourant - 1].definition;
+    else if (!Number.isFinite(r?.prevision)) explication = "Renseigne les délais manquants dans « Hypothèses de délai du scénario » pour calculer ce jalon et les suivants.";
+    else explication = baseCalcul(axeCourant) + " · " + (axeCourant === 4 ? "Le délai terrestre s’ajoute à la date de sortie de RDC." :
+      axeCourant === 5 ? "Le délai de transit s’ajoute à la date de fin d’acheminement." :
+      axeCourant === 6 ? "Le délai de dédouanement s’ajoute à la date d’arrivée." : "Le règlement peut intervenir avant ou après la mainlevée.");
+    parId("voyage-methode").textContent = explication;
+    parId("voyage-transmission").textContent = debut ? "Premier modèle · A1 Production et lot" :
+      axeCourant === 7 ? "Fin de la chaîne · Paiement estimé" : "Prochaine entrée → A" + (axeCourant + 1) + " · " + nomsAxes[axeCourant];
+    const lien = parId("voyage-lien-axe");
+    lien.hidden = debut;
+    lien.href = "index.html#axe-" + (axeCourant || 1);
+    parId("voyage-annonce").textContent = [rang, parId("voyage-lieu").textContent, parId("voyage-sortie").textContent].join(" · ");
     for (const [i, item] of [...parId("voyage-reperes").children].entries()) {
       if (i === index) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     }
-    for (const [i, bouton] of [...parId("voyage-axes").children].entries()) {
+    for (const [i, li] of [...parId("voyage-axes").children].entries()) {
       const ligne = parId("voyage-resultats").rows[i];
-      bouton.classList.toggle("fait", i + 1 < axeCourant);
+      const bouton = li.querySelector("button");
+      const fait = i + 1 < axeCourant || mode === "termine";
+      li.classList.toggle("fait", fait);
+      li.classList.toggle("actif", i + 1 === axeCourant && !fait);
+      bouton.firstChild.textContent = "A" + (i + 1) + (fait ? " ✓" : "");
       if (i + 1 === axeCourant) {
         bouton.setAttribute("aria-current", "step");
         ligne.setAttribute("aria-current", "step");
@@ -291,9 +331,10 @@
         ligne.removeAttribute("aria-current");
       }
     }
+    parId("voyage-axes").style.setProperty("--avance", fraction);
     dessinerReperes();
     document.dispatchEvent(new CustomEvent("voyage-monde-etat", {detail: {etat: mode, derniere: axeCourant === 7}}));
-    document.dispatchEvent(new CustomEvent("voyage-monde-axe", {detail: {axe: axeCourant, choix}}));
+    document.dispatchEvent(new CustomEvent("voyage-monde-axe", {detail: contexteCarte()}));
   }
 
   function arreter() {
@@ -317,6 +358,8 @@
     instant = maintenant;
     fraction = Math.min(1, fraction + delta * Number(parId("atlas-vitesse").value) / dureeTroncon);
     deplacer();
+    parId("voyage-axes").style.setProperty("--avance", fraction);
+    if (detailActif) document.dispatchEvent(new CustomEvent("voyage-monde-progression", {detail: contexteCarte()}));
     if (fraction >= 1) allerA(axeCourant + 1, "lecture");
     if (mode === "lecture") image = requestAnimationFrame(animer);
   }
@@ -374,18 +417,25 @@
     definirParcours();
     const liste = parId("voyage-reperes");
     liste.replaceChildren(...etapes.map((e, i) => {
-      const li = element("li"), bouton = element("button", e.nom);
+      const groupe = element("div"), bouton = element("button");
       bouton.type = "button";
-      bouton.append(element("small", e.role));
+      const poste = element("span", e.role);
+      poste.className = "atlas-label";
+      bouton.append(poste, element("strong", e.nom), element("small", e.pays));
       const axe = i === 0 ? 1 : i === etapes.length - 1 ? 5 : 4;
       bouton.addEventListener("click", () => allerA(axe, "pause"));
-      li.append(bouton);
-      return li;
+      groupe.append(bouton);
+      return groupe;
     }));
+    const selecteur = parId("voyage-cadrage");
+    while (selecteur.options.length > 2) selecteur.remove(2);
+    etapes.forEach((e, i) => selecteur.add(new Option(e.role + " · " + e.nom, "repere-" + i)));
+    selecteur.value = "parcours";
+    zoomer(1);
+    identifier("");
     index = 0;
     axeCourant = 0;
     fraction = 1;
-    mondeEntier = false;
     const cle = [choix.iso3, choix.origine, choix.port, choix.metal].join("/");
     if (cle !== cleHypotheses) {
       cleHypotheses = cle;
@@ -395,14 +445,18 @@
     cadrer();
     afficherDeclarations();
     allerA(0, "pret");
+    window.choisirVueVoyageMonde(detailActif);
   };
 
   for (const [i, nom] of nomsAxes.entries()) {
     const bouton = element("button");
     bouton.type = "button";
-    bouton.append(element("b", "A" + (i + 1)), element("span", nom));
+    const li = element("li");
+    bouton.setAttribute("aria-label", "A" + (i + 1) + " · " + nom);
+    bouton.append(element("span", "A" + (i + 1)), document.createTextNode(titresCourts[i]));
+    li.append(bouton);
     bouton.addEventListener("click", () => allerA(i + 1, "pause"));
-    parId("voyage-axes").append(bouton);
+    parId("voyage-axes").append(li);
   }
   function recalculer() {
     if (!choix) return;
@@ -418,9 +472,46 @@
     remplirHypotheses();
     recalculer();
   });
-  parId("voyage-cadrage").addEventListener("click", () => {
-    mondeEntier = !mondeEntier;
-    cadrer();
-  });
+  function contexteCarte() {
+    return {axe: axeCourant, choix, etat: mode, fraction, liaison};
+  }
+  window.choisirVueVoyageMonde = detail => {
+    detailActif = Boolean(detail);
+    const ensemble = parId("voyage-ensemble");
+    const carnet = parId("detail-monde");
+    if (ensemble.hidden === detailActif && carnet.hidden === !detailActif) return;
+    ensemble.hidden = detailActif;
+    carnet.hidden = !detailActif;
+    parId("voyage-vue-ensemble").setAttribute("aria-pressed", String(!detailActif));
+    parId("voyage-ouvrir-detail").setAttribute("aria-pressed", String(detailActif));
+    document.dispatchEvent(new CustomEvent("voyage-monde-vue", {detail: {...contexteCarte(), detail: detailActif}}));
+  };
+  parId("voyage-vue-ensemble").addEventListener("click", () => window.choisirVueVoyageMonde(false));
+  parId("voyage-ouvrir-detail").addEventListener("click", () => window.choisirVueVoyageMonde(true));
+
+  function identifier(code) {
+    parId("voyage-terres").querySelector("[data-selectionne]")?.removeAttribute("data-selectionne");
+    formes.get(code)?.setAttribute("data-selectionne", "");
+    parId("voyage-pays").value = code;
+    const pays = paysParCode.get(code);
+    const role = code === "COD" ? "Départ du lot" : code === choix?.iso3 ? "Destination du lot" : "";
+    parId("voyage-identification").textContent = pays ? [pays.name,role].filter(Boolean).join(" · ") : "Tu peux aussi toucher un pays sur la carte.";
+  }
+  parId("voyage-terres").addEventListener("click", e => {if (e.target.dataset.iso) identifier(e.target.dataset.iso);});
+  parId("voyage-pays").addEventListener("change", e => identifier(e.target.value));
+  function zoomer(facteur) {
+    const fenetre = parId("voyage-fenetre");
+    const x = (fenetre.scrollLeft + fenetre.clientWidth / 2) / largeurZoom;
+    const y = (fenetre.scrollTop + fenetre.clientHeight / 2) / largeurZoom;
+    largeurZoom = Math.min(3, Math.max(1,facteur));
+    fenetre.style.setProperty("--largeur-atlas", largeurZoom * 100 + "%");
+    parId("voyage-echelle").textContent = largeurZoom * 100 + " %";
+    parId("voyage-moins").disabled = largeurZoom === 1;
+    parId("voyage-plus").disabled = largeurZoom === 3;
+    fenetre.scrollTo(x * largeurZoom - fenetre.clientWidth / 2, y * largeurZoom - fenetre.clientHeight / 2);
+  }
+  parId("voyage-cadrage").addEventListener("change", () => {zoomer(1); cadrer();});
+  parId("voyage-moins").addEventListener("click", () => zoomer(largeurZoom - .5));
+  parId("voyage-plus").addEventListener("click", () => zoomer(largeurZoom + .5));
   mobile.addEventListener?.("change", cadrer);
 })();

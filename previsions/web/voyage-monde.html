@@ -1,39 +1,51 @@
 <section id="voyage-monde" aria-label="Parcours vers le pays de destination" hidden>
-  <div class="voyage-scene">
-    <figure class="voyage-figure">
-      <div class="voyage-carte-outils">
-        <strong>Carte du parcours</strong>
-        <button type="button" id="voyage-ouvrir-detail" aria-controls="detail-monde">Détail du trajet</button>
-        <button type="button" id="voyage-cadrage" aria-pressed="false">Voir le monde entier</button>
+  <div class="scene voyage-scene">
+    <div class="voyage-colonne">
+      <div class="atlas-modes" role="group" aria-label="Affichage de la carte">
+        <button id="voyage-vue-ensemble" type="button" aria-pressed="true" aria-controls="voyage-ensemble">Vue d’ensemble</button>
+        <button id="voyage-ouvrir-detail" type="button" aria-pressed="false" aria-controls="detail-monde">Détail du trajet</button>
       </div>
-      <svg id="voyage-carte" role="img" aria-labelledby="voyage-carte-titre voyage-carte-description">
-        <title id="voyage-carte-titre"></title><desc id="voyage-carte-description"></desc>
-        <g id="voyage-terres"></g><g id="voyage-traces"></g><g id="voyage-points"></g><g id="voyage-position"></g>
-      </svg>
-      <figcaption>
-        <div class="voyage-legende">
-          <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i><span id="voyage-type-corridor">Corridor choisi</span></span>
-          <span><i class="voyage-trait-flux"></i><span id="voyage-type-flux">Liaison commerciale schématique</span></span>
+      <figure id="voyage-ensemble" class="atlas voyage-figure">
+        <div class="atlas-commandes">
+          <label><span class="sr">Cadrer la carte sur un lieu</span><select id="voyage-cadrage" aria-controls="voyage-carte">
+            <option value="parcours">Vue du parcours</option><option value="monde">Monde entier</option>
+          </select></label>
+          <div class="atlas-zoom" role="group" aria-label="Zoom de la carte"><button type="button" id="voyage-moins" aria-label="Réduire le zoom" disabled>−</button><output id="voyage-echelle" aria-label="Niveau de zoom">100 %</output><button type="button" id="voyage-plus" aria-label="Augmenter le zoom">+</button></div>
         </div>
-        <p id="voyage-carte-note">Le repère situe le pays ou territoire déclaré. Le lieu de livraison et le trajet international précis restent inconnus.</p>
-        <p class="voyage-sources">Fond de carte · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="voyage-source-route" hidden> · Tracés terrestres · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a></span></p>
-      </figcaption>
-    </figure>
-    <aside class="voyage-fiche" aria-labelledby="voyage-lieu">
-      <div id="voyage-annonce" aria-live="polite" aria-atomic="true">
-        <p class="voyage-rubrique" id="voyage-rang"></p>
-        <h3 id="voyage-lieu"></h3>
-        <p id="voyage-detail"></p>
-      </div>
-      <div id="voyage-mesure" class="mesure" hidden><span id="voyage-libelle"></span><strong id="voyage-sortie"></strong><span id="voyage-precision-sortie"></span></div>
-      <p id="voyage-entree" class="voyage-entree" hidden></p>
-      <ol id="voyage-reperes" aria-label="Étapes du parcours"></ol>
-      <p id="voyage-methode" class="voyage-precision"></p>
+        <div class="atlas-lecture-pays">
+          <label><span class="sr">Identifier un pays</span><select id="voyage-pays"><option value="">Identifier un pays…</option></select></label>
+          <p id="voyage-identification" role="status">Tu peux aussi toucher un pays sur la carte.</p>
+        </div>
+        <div class="dessin" id="voyage-fenetre" tabindex="0" role="region" aria-label="Carte du trajet et de la destination">
+          <svg id="voyage-carte" class="carte" role="img" aria-labelledby="voyage-carte-titre voyage-carte-description">
+            <title id="voyage-carte-titre"></title><desc id="voyage-carte-description"></desc>
+            <g id="voyage-terres"></g><g id="voyage-traces"></g><g id="voyage-points"></g><g id="voyage-position"></g>
+          </svg>
+        </div>
+        <figcaption>
+          <div class="atlas-itineraire" id="voyage-reperes"></div>
+          <p class="atlas-lecture" id="voyage-carte-note"></p>
+          <div class="voyage-legende">
+            <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i><span id="voyage-type-corridor">Corridor choisi</span></span>
+            <span><i class="voyage-trait-flux"></i><span id="voyage-type-flux">Liaison commerciale schématique</span></span>
+          </div>
+          <p class="atlas-source">Fond de carte · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="voyage-source-route" hidden> · Tracés terrestres · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a></span></p>
+        </figcaption>
+      </figure>
+      <!--DETAIL-MONDE-->
+    </div>
+    <aside class="fiche" aria-labelledby="voyage-lieu">
+      <div class="rubrique"><span id="voyage-rang"></span><span class="voyage-etat" id="voyage-etat"></span></div>
+      <h2 id="voyage-lieu"></h2><p class="localite" id="voyage-detail"></p>
+      <div id="voyage-mesure" class="mesure"><span id="voyage-libelle"></span><strong id="voyage-sortie"></strong><span id="voyage-precision-sortie"></span></div>
+      <div id="voyage-entree" class="entree" hidden><span id="voyage-source-entree"></span><b id="voyage-valeur-entree"></b></div>
+      <p id="voyage-methode" class="detail"></p><div class="transmission" id="voyage-transmission"></div>
+      <a class="dossier" id="voyage-lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier</a>
+      <span id="voyage-annonce" class="sr" aria-live="polite" aria-atomic="true"></span>
     </aside>
   </div>
-  <nav class="voyage-axes" id="voyage-axes" aria-label="Choisir un axe du scénario"></nav>
-  <!--DETAIL-MONDE-->
-  <details id="voyage-hypotheses" class="voyage-outil" open>
+  <ol class="etapes" id="voyage-axes" aria-label="Choisir un axe du scénario"></ol>
+  <details id="voyage-hypotheses" class="voyage-outil volet">
     <summary>Hypothèses de délai du scénario</summary>
     <p id="voyage-basis"></p>
     <div class="voyage-delais">
@@ -46,13 +58,13 @@
     <button id="voyage-reference" type="button" hidden>Utiliser le délai terrestre de référence</button>
     <button id="voyage-reinitialiser-delais" type="button">Rétablir les hypothèses initiales</button>
   </details>
-  <details id="voyage-journal" class="voyage-outil" open>
-    <summary>Journal des prévisions par axe</summary>
+  <details id="voyage-journal" class="voyage-outil volet">
+    <summary>Journal des prévisions par axe <span id="voyage-compteur"></span></summary>
     <p id="voyage-resume-journal"></p>
     <p class="alerte" id="voyage-erreur" role="alert"></p>
     <div class="table-wrap"><table><thead><tr><th scope="col">Axe du scénario</th><th scope="col">Entrée reçue</th><th scope="col">Sortie estimée</th><th scope="col">Base du calcul</th></tr></thead><tbody id="voyage-resultats"></tbody></table></div>
   </details>
-  <details class="voyage-commerce">
+  <details class="voyage-commerce voyage-outil volet">
     <summary id="voyage-intitule-commerce">Exportations déclarées vers cette destination</summary>
     <p>Le choix du pays repose sur le métal du lot. Les lignes ci-dessous précisent sous quelles formes la RDC l’a exporté vers ce partenaire. Les montants et les masses portent sur toutes les expéditions de l’année.</p>
     <ul id="voyage-produits"></ul>

@@ -7,13 +7,14 @@
   const fond = id("atlas-local-fond"), ligne = id("atlas-local-trace"), lieux = id("atlas-local-lieux");
   const repereCargo = id("atlas-local-position");
   const menu = id("atlas-local-section"), suivi = id("atlas-local-suivre");
-  const types = {ville:"Ville", frontiere:"Poste-frontière", port:"Port", jonction:"Bifurcation", mer:"Repère maritime"};
+  const types = {ville:"Ville", frontiere:"Poste-frontière", port:"Port", jonction:"Bifurcation", mer:"Repère maritime", partenaire:"Destination commerciale"};
   const couleurs = {COD:"#d6e5ba", ZMB:"#f1dfb6", ZWE:"#ecd4c9", TZA:"#dedcec", ZAF:"#cde0d3", CIV:"#f0d4a9"};
   const mer = "#d5e9e8";
   let donnees, fondGeo, parcours, section, index = 0, pointActif, zoomPoint = false, projection;
   let depart = departSelectionne();
   let port = formulaire.elements.port_transit.value, actif = false, axeCourant = 1, fractionCourante = 0;
   let position = null, dernierLieuAnnonce, documentaire = null;
+  let international = null, memoireLocale = null;
   let etatDoc = "pret", tempsDoc = 0, profilDoc = null, imageDoc = null, dernierInstantDoc = null;
   const lireJSON = nom => JSON.parse(id(nom).textContent);
   const svg = (parent, nom, attrs, libelle) => {
@@ -40,9 +41,19 @@
   }
   function preparer(indexInitial = 0) {
     charger();
-    parcours = tronconsDepuisDepart(donnees, documentaire || port, depart).map(s => {
+    const troncons = international?.sections || tronconsDepuisDepart(donnees, documentaire || port, depart);
+    parcours = troncons.map(s => {
       const mesures = mesurerTroncon(s, donnees.points);
       const {coords, indicesPassage} = mesures;
+      if (international) {
+        // La vue mondiale est équirectangulaire. Utiliser sa mesure garantit
+        // que les deux vues situent le même conteneur à la même fraction.
+        const cumul = [0];
+        for (let i = 1; i < coords.length; i++) {
+          cumul.push(cumul[i-1] + Math.hypot(coords[i][0]-coords[i-1][0], coords[i][1]-coords[i-1][1]));
+        }
+        Object.assign(mesures, {cumul, longueur:cumul.at(-1), passages:indicesPassage.map(i => cumul[i])});
+      }
       let distancesReperes;
       if(Number.isFinite(s.distance_km)) {
         const distances=[0];
@@ -69,7 +80,7 @@
     const lon = coords.map(p=>p[0]), lat=coords.map(p=>p[1]);
     let minLon=Math.min(...lon), maxLon=Math.max(...lon), minLat=Math.min(...lat), maxLat=Math.max(...lat);
     let centreX=(minLon+maxLon)/2, centreY=(minLat+maxLat)/2;
-    const meritime=section.mode==="mer";
+    const meritime=section.mode==="mer" || section.mode==="commerce";
     const cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
     const echelleNormale=Math.min((largeur-86)/Math.max(.075,(maxLon-minLon)*cos),(hauteur-73)/Math.max(.075,maxLat-minLat));
     let echelle=echelleNormale;
@@ -136,28 +147,39 @@
     }
     svg(fond,"rect",{width:w,height:h,fill:mer});
     const paysVisibles=[];
-    for (const p of fondGeo.pays) {
+    const commerce=section.mode==="commerce";
+    if (commerce) {
+      const [x,y]=projection.proj([-180,85]), [u,v]=projection.proj([-179.6,84.6]);
+      const groupe=svg(fond,"g",{transform:"matrix("+[u-x,0,0,v-y,x,y].join(" ")+")"});
+      for (const p of international.fond.countries) {
+        if (!p.d) continue;
+        svg(groupe,"path",{d:p.d,fill:p.iso3===international.choix.iso3?"#f2d6a3":p.iso3==="COD"?"#d6e5ba":"#e5e7d7",
+          stroke:"#909a8a","stroke-width":.85,"vector-effect":"non-scaling-stroke","stroke-linejoin":"round"});
+      }
+    }
+    const geo = commerce ? {} : fondGeo;
+    for (const p of geo.pays || []) {
       if(couche(p,{fill:couleurs[p.code] || "#e5e7d7",stroke:"#7b8579","stroke-width":1.3})) paysVisibles.push(p);
     }
-    for(const p of fondGeo.provinces||[]) couche(p,{fill:"none",stroke:"#aaa990","stroke-width":.85,"stroke-dasharray":"3 3"});
+    for(const p of geo.provinces||[]) couche(p,{fill:"none",stroke:"#aaa990","stroke-width":.85,"stroke-dasharray":"3 3"});
     const vuePortuaire=fen[2]-fen[0]<2;
-    if(vuePortuaire) for(const terre of fondGeo.terres||[]) couche(terre,{fill:"#d6dfca",stroke:"none"});
-    for(const eau of fondGeo.eaux||[]) {
+    if(vuePortuaire) for(const terre of geo.terres||[]) couche(terre,{fill:"#d6dfca",stroke:"none"});
+    for(const eau of geo.eaux||[]) {
       if(eau.port&&!vuePortuaire) continue;
       const surface=eau.geometry?.type.includes("Polygon");
       const ocean=eau.type==="mer";
       couche(eau,{fill:ocean?mer:surface?"#b8d6db":"none",stroke:ocean?"none":surface?"#9bbdc4":"#90b9bf","stroke-width":surface?.7:1});
     }
-    for(const r of fondGeo.routes||[]) couche(r,{fill:"none",stroke:"#c0ac8d","stroke-width":1.2});
-    const c=documentaire?"#76467b":port==="Durban"?"#9d4824":"#16668b";
+    for(const r of geo.routes||[]) couche(r,{fill:"none",stroke:"#c0ac8d","stroke-width":1.2});
+    const c = couleurTroncon();
     const trace=chemin(section.coords);
     svg(ligne,"path",{d:trace,fill:"none",stroke:"#fffaf0","stroke-width":6.7,"stroke-linejoin":"round","stroke-linecap":"round"});
-    svg(ligne,"path",{d:trace,fill:"none",stroke:c,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":section.mode==="mer"?"6 4":section.mode==="rail"?"8 2":"none"});
+    svg(ligne,"path",{d:trace,fill:"none",stroke:c,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":commerce?"3 5":section.mode==="mer"?"6 4":section.mode==="rail"?"8 2":"none"});
     function afficherPoint(cle,prioritaire) {
       const p=donnees.points[cle], [x,y]=projection.proj(xy(p));
       if(x<-5||x>w+5||y<-5||y>h+5) return;
       const g=svg(lieux,"g",{"data-repere":cle,style:"cursor:pointer"});
-      const choisi=cle===pointActif, rayon=choisi?5.4:4, attrs={fill:p.type==="port"?"#286583":"#fff",stroke:choisi?"#124431":"#435c4c","stroke-width":choisi?2.7:1.9};
+      const choisi=cle===pointActif, rayon=choisi?5.4:4, attrs={fill:p.type==="port"?"#286583":p.type==="partenaire"?"#f3cd85":"#fff",stroke:choisi?"#124431":"#435c4c","stroke-width":choisi?2.7:1.9};
       svg(g,"title",{},p.nom);
       if(choisi) g.setAttribute("data-actuel","");
       svg(g,"circle",{class:"atlas-local-halo",cx:x,cy:y,r:10,fill:"#fff8",stroke:"#507359","stroke-width":1});
@@ -177,7 +199,7 @@
     const ordre=[...new Set([pointActif,initial,final,...section.points.filter(k=>donnees.points[k].type==="frontiere"),...section.points].filter(Boolean))];
     for (const cle of ordre) afficherPoint(cle,cle===initial||cle===final);
     const nomsTrace=new Set(section.points.map(k=>donnees.points[k].nom.toLocaleLowerCase("fr")));
-    for(const ville of fondGeo.villes||[]) {
+    for(const ville of geo.villes||[]) {
       if(!ville.nom || nomsTrace.has(ville.nom.toLocaleLowerCase("fr"))) continue;
       const [x,y]=projection.proj(xy(ville)), l=ville.nom.length*5.4;
       if(!libre(x-2,y-12,l+8,15))continue;
@@ -187,7 +209,7 @@
     }
     // Les subdivisions et cours d’eau s’affichent lorsque la vue est suffisamment rapprochée.
     if(fen[2]-fen[0]<15) {
-      const contextes=[...(fondGeo.provinces||[]),...(fondGeo.eaux||[])];
+      const contextes=[...(geo.provinces||[]),...(geo.eaux||[])];
       for(const objet of contextes) {
         if(!objet.nom||!croise(objet.bbox,fen)) continue;
         let point;
@@ -232,6 +254,11 @@
     id("atlas-local-desc-svg").textContent=section.points.map(k=>donnees.points[k].nom).join(" → ");
     dessinerCargo();
   }
+  function couleurTroncon() {
+    if (section.mode==="commerce") return "#87552b";
+    if (documentaire || (international && !["Durban","Dar es Salaam"].includes(port))) return "#76467b";
+    return port==="Durban" ? "#9d4824" : "#16668b";
+  }
   function voiciSource(s) {
     if(s.precision) return s.precision;
     if(s.mode==="mer") return "Le tracé maritime illustre un passage au large. Les escales et la position du navire ne sont pas observées.";
@@ -256,15 +283,15 @@
     const meta=document.createElement("small");
     const km=section.distancesReperes?.[section.points.indexOf(cle)];
     meta.textContent=[coordonnees,Number.isFinite(km)?"≈ "+km.toLocaleString("fr-FR")+" km depuis le début du tronçon":""].filter(Boolean).join(" · ");
-    description.append(meta);
+    if (p.type !== "partenaire") description.append(meta);
     for(const b of id("atlas-local-points").querySelectorAll("button")) b.setAttribute("aria-pressed",String(b.dataset.point===pointActif));
     for(const g of lieux.querySelectorAll("[data-repere]")) g.toggleAttribute("data-actuel",g.dataset.repere===pointActif);
     const signature=(documentaire||port)+"/"+section.id+"/"+cle;
     if(signature!==dernierLieuAnnonce) {
       dernierLieuAnnonce=signature;
       const traceLocale = section.mode === "route" ? section.coords : null;
-      const couleurTrace = documentaire ? "#76467b" : port === "Durban" ? "#9d4824" : "#16668b";
-      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:{...p,traceLocale,couleurTrace}}));
+      const repere = p.type === "partenaire" ? null : {...p,traceLocale,couleurTrace:couleurTroncon()};
+      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:repere}));
     }
   }
   function changerSection(i) {
@@ -281,13 +308,14 @@
     id("atlas-local-precedent").disabled=i===0;
     id("atlas-local-suivant").disabled=i===parcours.length-1;
     const numero=i+1;
-    const modeLegende={mer:"Par mer",route:"Par route",rail:"Par rail",terre:"Par voie terrestre"};
+    const modeLegende={mer:"Par mer",route:"Par route",rail:"Par rail",terre:"Par voie terrestre",commerce:"Destination du scénario",depart:"En RDC"};
     const modeTexte=section.mode==="mer"?"Tracé maritime indicatif":modeLegende[section.mode]||section.mode;
     const kilometrage=Number.isFinite(section.distance_km)?"≈ "+section.distance_km.toLocaleString("fr-FR")+" km":"";
     const voie=(section.route||"").replace(/^Passage maritime indicatif · /i,"");
     id("atlas-local-route").textContent=[modeTexte,voie,kilometrage].filter(Boolean).join(" · ");
     id("atlas-local-nombre").textContent="Tronçon "+numero+" / "+parcours.length;
     id("atlas-local-precision").textContent=voiciSource(section);
+    if (international) actualiserLegendeInternationale(section.mode === "commerce");
     const liste=id("atlas-local-points");
     liste.replaceChildren();
     section.points.forEach((cle,j)=>{
@@ -324,7 +352,7 @@
       const i=parcours.length-1, points=parcours[i].points;
       return {index:i,repere:points[points.length-1], coords:xy(donnees.points[points[points.length-1]])};
     }
-    const segments=parcours.filter(s=>s.axe===axe);
+    const segments = international && axe === 4 ? parcours.filter(s => s.mode !== "commerce") : parcours.filter(s=>s.axe===axe);
     if(!segments.length) return null;
     let reste=segments.reduce((s,troncon)=>s+troncon.longueur,0)*Math.min(1,Math.max(0,fraction));
     let actuel=segments[segments.length-1];
@@ -429,7 +457,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) suspendreLectureDoc();
   });
-  window.positionAtlasDetail=(axe,fraction) => {
+  function suivrePosition(axe,fraction) {
     axeCourant=Number(axe)||1; fractionCourante=fraction||0;
     if (!actif || documentaire) return;
     position=localiser(axeCourant,fractionCourante);
@@ -438,8 +466,98 @@
       if(pointActif!==position.repere) {pointActif=position.repere; mettreFiche();}
     }
     dessinerCargo();
+  }
+  window.positionAtlasDetail=(axe,fraction) => {
+    if (!international) suivrePosition(axe,fraction);
   };
+
+  // Le panneau est déplacé sans clonage. Les identifiants, les commandes du SVG
+  // et le plan des rues restent ainsi ceux du carnet régional d’origine.
+  const emplacementLocal=document.createComment("Carnet de route");
+  panneau.before(emplacementLocal);
+  function ouvrirInternational(hote, contexte) {
+    if (international===contexte) {
+      if (!actif) {actif=true; dessiner();}
+      return;
+    }
+    charger();
+    if (!international) {
+      suspendreLectureDoc();
+      memoireLocale={actif,documentaire,depart,port,index,pointActif,zoomPoint,position,axeCourant,fractionCourante,
+        suivi:suivi.checked,etatDoc,tempsDoc};
+      hote.prepend(panneau);
+      panneau.querySelector(".atlas-local-legende").append(id("dm-legende-partenaire"),id("dm-legende-liaison"));
+    }
+    international=contexte;
+    documentaire=null;
+    donnees={...donneesRoutesCarte,points:contexte.points};
+    depart=contexte.choix.origine; port=contexte.choix.port;
+    actif=true; panneau.hidden=false; position=null; dernierLieuAnnonce=undefined;
+    suivi.checked=true; suivi.disabled=false; suivi.closest("label").hidden=false;
+    id("atlas-doc-commandes").hidden=true;
+    id("atlas-local-statut").hidden=true;
+    preparer();
+  }
+  function avancerInternational(axe,fraction) {
+    if (!international || !actif) return;
+    // Dans la vue mondiale les formalités A3 se déroulent au départ et A4
+    // parcourt le corridor entier. Sans port imposé, A4 reste au départ.
+    const geographique=axe<=3 || (axe===4 && !port) ? 1 : axe;
+    suivrePosition(geographique,fraction);
+  }
+  function actualiserLegendeInternationale(commerce) {
+    const hote=panneau.parentElement;
+    hote.classList.toggle("en-liaison",commerce);
+    id("dm-commerce").hidden=!commerce;
+    id("dm-legende-liaison").hidden=!commerce;
+    id("dm-legende-partenaire").hidden=!commerce || Boolean(international.choix.pointArrivee);
+    if (!commerce) return;
+    id("dm-precision").textContent=section.precision;
+    const sources=id("dm-wits"), ligne=international.choix.observations?.[0];
+    sources.replaceChildren();
+    if (ligne) {
+      const a=document.createElement("a");
+      a.href="https://wits.worldbank.org/trade/comtrade/en/country/ZAR/year/"+ligne.year+"/tradeflow/Exports/partner/ALL/product/"+ligne.code;
+      a.target="_blank"; a.rel="noopener"; a.textContent="WITS · déclaration commerciale";
+      sources.append(" · ",a);
+    }
+  }
+  function fermerInternational() {
+    if (!international) return;
+    const local=memoireLocale;
+    international=null; memoireLocale=null;
+    for (const nom of ["dm-legende-partenaire","dm-legende-liaison"]) {
+      const item=id(nom); item.hidden=true; panneau.parentElement.append(item);
+    }
+    emplacementLocal.after(panneau);
+    donnees=donneesRoutesCarte;
+    actif=local.actif; documentaire=local.documentaire;
+    depart=departSelectionne(); port=formulaire.elements.port_transit.value;
+    const memeTrajet=depart===local.depart && port===local.port;
+    parcours=null; section=null; position=null; dernierLieuAnnonce=undefined;
+    suivi.checked=memeTrajet?local.suivi:!documentaire;
+    suivi.disabled=Boolean(documentaire); suivi.closest("label").hidden=Boolean(documentaire);
+    id("atlas-doc-commandes").hidden=!documentaire;
+    id("atlas-local-statut").hidden=!documentaire;
+    panneau.hidden=!actif;
+    axeCourant=memeTrajet?local.axeCourant:1;
+    fractionCourante=memeTrajet?local.fractionCourante:0;
+    if (actif) {
+      preparer(memeTrajet?local.index:0);
+      if (memeTrajet) {
+        pointActif=local.pointActif; zoomPoint=local.zoomPoint;
+        position=local.position; etatDoc=local.etatDoc; tempsDoc=local.tempsDoc;
+        if (documentaire) commandesDoc();
+        mettreFiche(); dessiner();
+      }
+    } else {
+      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:null}));
+    }
+  }
+  window.carnetInternational={ouvrir:ouvrirInternational,avancer:avancerInternational,fermer:fermerInternational,
+    suspendre() {if (international) actif=false;}};
   function mode(detail,cle,routeDocumentaire=null,indexInitial=null) {
+    window.carnetInternational?.fermer();
     actif=detail;
     if (!detail || documentaire !== routeDocumentaire) suspendreLectureDoc();
     if(documentaire!==routeDocumentaire) {
@@ -486,7 +604,7 @@
   id("atlas-local-suivant").addEventListener("click",()=>{suivi.checked=false; changerSection(index+1);});
   suivi.addEventListener("change",()=>{
     if(suivi.checked) {
-      zoomPoint=false; window.positionAtlasDetail(axeCourant,fractionCourante);
+      zoomPoint=false; suivrePosition(axeCourant,fractionCourante);
       mettreFiche(); dessiner();
     }
   });
@@ -500,6 +618,7 @@
     if(g) choisirPoint(g.dataset.repere);
   });
   document.addEventListener("lot-modifie",e=>{
+    if (international) return;
     const prochain = e.detail.scenario.port_transit;
     const departChange = depart !== departSelectionne();
     depart = departSelectionne();
@@ -517,7 +636,10 @@
   });
   new ResizeObserver(()=>{if(actif) dessiner();}).observe(carte);
   if(location.hash==="#details-trajet") {
-    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>mode(true),{once:true});
-    else mode(true);
+    const ouvrirDetailLocal = () => {
+      if (!window.destinationMondeActive?.()) mode(true);
+    };
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",ouvrirDetailLocal,{once:true});
+    else ouvrirDetailLocal();
   }
 })();

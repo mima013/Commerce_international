@@ -38,7 +38,7 @@
       <div class="intro-texte" id="entete-lot">
         <p class="surtitre"><span id="cap-trajet">RDC → Côte d’Ivoire</span> <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
         <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
-        <p>Choisis le point de départ, le pays de destination et le trajet de ton lot.</p>
+        <p>Suis un lot sur la carte, compare les ports et mesure l’effet d’un retard jusqu’au paiement.</p>
       </div>
       <div class="intro-texte" id="entete-exportations" hidden>
         <p class="surtitre">République démocratique du Congo · Commerce extérieur</p>
@@ -54,12 +54,12 @@
   <noscript><p>Active JavaScript pour suivre le trajet et utiliser les outils du dossier.</p></noscript>
   <nav class="outils-navigation" aria-label="Outils des expéditions">
     <a href="#trajet" aria-current="location">Trajet du lot</a>
-    <a href="#exportations">Exportations mondiales</a>
     <a href="#comparateur">Comparer les ports</a>
     <a href="#incident">Simuler un incident</a>
     <a href="#registre">Registre</a>
     <a href="#couts">Coûts par tonne</a>
     <a href="#ecarts">Prévu et observé</a>
+    <a href="#exportations">Exportations mondiales</a>
   </nav>
   <div id="parametres-outil" hidden></div>
   <div id="trajet">
@@ -74,14 +74,6 @@
       <div class="configuration-trajet">
         <label for="atlas-depart">Point de départ<select id="atlas-depart">
           <option value="lubumbashi">Lubumbashi</option><option value="likasi">Likasi</option><option value="kolwezi">Kolwezi</option>
-        </select></label>
-        <label for="atlas-destination">Pays de destination<select id="atlas-destination">
-          <option value="" disabled>Choisir un pays…</option>
-          <optgroup label="Parcours du dossier">
-            <option value="CIV" selected>Côte d’Ivoire · Abidjan</option>
-            <option value="PORT">Arrêt au port d’embarquement</option>
-          </optgroup>
-          <optgroup id="destinations-metal" label="Destinations déclarées"></optgroup>
         </select></label>
         <label for="atlas-trajet">Trajet<select id="atlas-trajet">
           <optgroup label="Vers Abidjan · 7 modèles">
@@ -105,6 +97,14 @@
             <option value="Lobito">Via Lobito · Angola</option>
             <option value="Beira">Via Beira · Mozambique</option>
           </optgroup>
+        </select></label>
+        <label for="atlas-destination">Pays de destination<select id="atlas-destination">
+          <option value="" disabled>Choisir un pays…</option>
+          <optgroup label="Parcours du dossier">
+            <option value="CIV" selected>Côte d’Ivoire · Abidjan</option>
+            <option value="PORT">Arrêt au port d’embarquement</option>
+          </optgroup>
+          <optgroup id="destinations-metal" label="Destinations déclarées"></optgroup>
         </select></label>
       </div>
       <div class="commandes" role="group" aria-label="Lecture du parcours">

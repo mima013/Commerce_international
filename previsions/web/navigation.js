@@ -36,15 +36,20 @@
     }
     editeur.hidden = !edition;
     formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
-    if (id === "parametres" || id === "journal") parId(id).open = true;
-    if (id === "details-trajet" && !window.destinationMondeActive() && !window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
+    const journal = window.destinationMondeActive() ? parId("voyage-journal") : parId("journal");
+    if (id === "parametres") parametres.open = true;
+    if (id === "journal") journal.open = true;
+    if (id === "details-trajet") {
+      if (window.destinationMondeActive()) window.choisirVueVoyageMonde(true);
+      else if (!window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
+    }
     for (const lien of liens) {
       if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
       else lien.removeAttribute("aria-current");
     }
     active = vue;
     if (defiler) {
-      const cible = Object.hasOwn(destination, id) ? parId(id) : nav;
+      const cible = id === "journal" ? journal : Object.hasOwn(destination, id) ? parId(id) : nav;
       cible.scrollIntoView({block: "start", behavior: "instant"});
     }
   }

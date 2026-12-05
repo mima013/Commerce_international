@@ -1,14 +1,8 @@
-.detail-monde {border-top:1px solid var(--bord);padding:1rem clamp(1rem,2vw,1.8rem)}
-.detail-monde summary {font-weight:750;color:var(--vert)}
-#detail-monde-resume {margin-left:.7em;font-weight:550;color:var(--secondaire);font-size:.875rem}
-.dm-contenu {margin-top:1rem}
-.dm-contenu label {display:grid;width:fit-content;max-width:100%;gap:.3rem;color:var(--secondaire);font-weight:700;font-size:.88rem}
-.dm-contenu select {max-width:100%;border:1px solid #aac2b5;background:white;border-radius:.5rem;min-height:40px;padding:.35rem .55rem}
-#dm-titre {margin:.7rem 0 .1rem;font:750 1.2rem var(--ci-title)}
-#dm-infos,#dm-maillage {font-size:.88rem;color:var(--secondaire)}
-#dm-carte {display:block;width:100%;max-width:920px;border:1px solid var(--bord);border-radius:.75rem;margin-top:.6rem;background:#dfedec}
-#dm-points {padding:0;display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.7rem 0}
-#dm-points button {padding:.35rem .65rem;background:white;border:1px solid var(--bord);border-radius:6px;color:var(--vert)}
-#dm-points [aria-pressed=true] {background:var(--vert);color:white}
-#dm-repere {margin:.3rem 0;color:var(--encre);font-size:.92rem}
-.dm-contenu details {margin-top:.6rem;font-size:.85rem}
+#detail-monde[hidden],#dm-commerce[hidden],#dm-legende-partenaire[hidden],#dm-legende-liaison[hidden] {display:none}
+#detail-monde.en-liaison .atlas-local > .atlas-local-credit,
+#detail-monde.en-liaison .atlas-local-sources,
+#detail-monde.en-liaison .atlas-local-legende span:has(.sym-frontiere) {display:none}
+#dm-legende-partenaire .sym-partenaire {background:#f3cd85;border-radius:50%;border-color:#785322}
+#dm-legende-liaison .sym-liaison {width:15px;height:0;border:0;border-top:2px dashed #87552b}
+#dm-commerce {padding-top:5px;color:#435d4f;font-size:.79rem}
+#dm-commerce p {margin:3px 0}

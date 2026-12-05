@@ -289,18 +289,21 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   border:1px solid #9cb2a4;border-radius:8px;background:#fff;color:#163e32;
   font:650 .94rem/1.4 var(--sans)
 }
-#atlas-destination {max-width:18rem}
-@media(max-width:480px) {#atlas-destination {max-width:none}}
+@media(min-width:1121px) {
+  .configuration-trajet {display:grid;grid-template-columns:auto minmax(9rem,max-content) minmax(9rem,1fr);column-gap:.75rem}
+  #atlas-destination {max-width:15rem}
+}
 .note-depart {
   margin:0;padding:.55rem clamp(14px,1.8vw,26px);border-bottom:1px solid var(--bord);
   background:#f3f7ef;color:#375548;font-size:.875rem;line-height:1.45
 }
-@media(max-width:980px) {
+@media(max-width:1120px) {
   .barre {grid-template-columns:minmax(0,1fr);align-items:start}
   .barre .commandes {justify-content:flex-start;flex-wrap:wrap}
 }
 @media(max-width:480px) {
-  .configuration-trajet {display:grid;grid-template-columns:minmax(0,1fr)}
+  .configuration-trajet {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:.5rem}
+  .configuration-trajet label[for="atlas-destination"] {grid-column:1/-1}
 }
 
 .parcours.en-documentaire:not(.en-monde) :is(#lecture,#suivante,#depart,#modifier,#restaurer-initial,#contexte-expedition,#etapes,#atlas-note-depart,#erreur,.atlas-modes),

@@ -65,6 +65,9 @@
       destination = "";
     }
     const monde = auMonde();
+    const mondePrecedent = panneau.classList.contains("en-monde");
+    const detailLocal = parId("atlas-mode-detail").getAttribute("aria-pressed") === "true";
+    const detailInternational = parId("voyage-ouvrir-detail").getAttribute("aria-pressed") === "true";
     const nom = portRegional ? "Abidjan" : donnees.partners[destination];
     const origine = departSelectionne();
     const nomOrigine = donneesRoutesCarte.points[origine].nom;
@@ -88,6 +91,7 @@
       window.afficherVoyageMonde(nom ? {iso3: destination, nom, origine, nomOrigine, metal,
         observations: partenaires.get(destination) || [], produits: donnees.products, port: transit.value || null,
         pointArrivee: portRegional ? donneesRoutesCarte.points.abidjan : null} : null);
+      if (nom && !mondePrecedent) window.choisirVueVoyageMonde(detailLocal || location.hash === "#details-trajet");
       parId("lecture").disabled = !nom;
       if (!nom) {
         parId("texte-lecture").textContent = "Lancer le parcours";
@@ -97,6 +101,9 @@
     } else {
       window.afficherVoyageMonde(null);
       const doc = window.corridorDocumentaireActif();
+      if (mondePrecedent && !doc && detailLocal !== detailInternational) {
+        parId(detailInternational ? "atlas-mode-detail" : "atlas-mode-ensemble").click();
+      }
       const fin = destination === "PORT" ? (doc === "Beira" ? "Mozambique" : "Angola") : "Côte d’Ivoire";
       parId("cap-trajet").textContent = "RDC → " + fin;
       parId("serie-visible").textContent = doc ? "Corridor documentaire" : paquet.validation.n_total + " " + portee;
@@ -109,14 +116,24 @@
   function choisirDestination(valeur) {
     if (etat === "lecture") mettreEnPause();
     window.suspendreLectureDocumentaire?.();
+    const etaitInternational = auMonde();
+    const doc = window.corridorDocumentaireActif();
+    const portChoisi = etaitInternational ? transit.value : (portDocumentaire(doc) || formulaire.elements.port_transit.value);
     destination = valeur;
     portRegional = "";
-    const doc = window.corridorDocumentaireActif();
-    if (destination === "PORT" && !["Lobito", "Beira"].includes(doc)) {
-      const port = portDocumentaire(doc) || (transit.value === "Beira" ? "Beira" : "Lobito");
-      window.ouvrirAtlasDocumentaire(port);
-    } else if (destination === "CIV" && ["Lobito", "Beira"].includes(doc)) {
-      window.ouvrirAtlasDocumentaire(doc + "-Abidjan");
+    if (destination === "PORT") {
+      const port = ["Lobito", "Beira"].includes(portChoisi) ? portChoisi : "Lobito";
+      if (doc !== port) window.ouvrirAtlasDocumentaire(port);
+    } else if (destination === "CIV") {
+      if (regionaux.includes(portChoisi)) portRegional = portChoisi;
+      else if (["Lobito", "Beira"].includes(portChoisi)) {
+        if (doc !== portChoisi + "-Abidjan") window.ouvrirAtlasDocumentaire(portChoisi + "-Abidjan");
+      } else {
+        if (doc) window.revenirAuTrajetPrevu();
+        if (portChoisi) formulaire.elements.port_transit.value = portChoisi;
+      }
+    } else if (!etaitInternational) {
+      transit.value = portChoisi;
     }
     reinitialiser();
   }
