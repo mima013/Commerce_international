@@ -174,7 +174,7 @@ def exporter(sortie, modeles, rapport, details, registre):
         page = page.replace(f"<!--{outil.upper()}-->", fragment)
     styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
     scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local",
-               "exportations", "previsions-monde", "voyage-monde", "detail-monde", "destination-lot", "navigation"]
+               "exportations", "previsions-monde", "prolongements", "voyage-monde", "detail-monde", "destination-lot", "navigation"]
     scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in scripts)
     page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
     carte = (web / "corridor.svg").read_text(encoding="utf-8")
@@ -205,7 +205,10 @@ def exporter(sortie, modeles, rapport, details, registre):
     exportations = json.loads((web / "donnees-exportations.json").read_text(encoding="utf-8"))
     monde = json.loads((web / "monde-exportations.json").read_text(encoding="utf-8"))
     for marqueur, donnees in [("ROUTES_DETAIL", routes), ("FOND_DETAIL", fond), ("DONNEES", integration),
-                              ("DONNEES_EXPORTATIONS", exportations), ("MONDE_EXPORTATIONS", monde)]:
+                              ("DONNEES_EXPORTATIONS", exportations), ("MONDE_EXPORTATIONS", monde),
+                              ("ESCALES_MONDE", json.loads((web / "escales-monde.json").read_text(encoding="utf-8"))),
+                              ("FOND_ARRIVEES", json.loads((web / "geographie-arrivees.json").read_text(encoding="utf-8"))),
+                              ("LIAISONS_MARITIMES", json.loads((web / "liaisons-maritimes.json").read_text(encoding="utf-8")))]:
         contenu = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         page = page.replace(f"<!--{marqueur}-->", contenu)
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
