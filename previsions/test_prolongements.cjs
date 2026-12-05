@@ -88,6 +88,27 @@ test("la Chine via Dar es Salaam dessert Malacca puis le chenal du terminal de Y
   assert.ok(resultat.sections.some(s => s.geometrie.length > 5 && s.mode === "mer"));
 });
 
+test("à Yangshan, la dernière approche rejoint la façade du quai depuis la mer", () => {
+  const derniere = suite("CHN","Dar es Salaam").sections.at(-1);
+  const arrivee = derniere.geometrie.at(-1);
+  const fond = JSON.parse(bloc("yangshan-geographie"));
+  const anneaux = fond.terres.flatMap(t => t.geometry.coordinates);
+  const auQuai = ([lon,lat]) => lon === arrivee[0] && lat === arrivee[1];
+  assert.ok(anneaux.some(anneau => anneau.some(auQuai)), "Le quai doit toucher le littoral embarqué");
+  assert.ok(derniere.geometrie.length > 2, "L’approche doit contourner les îles");
+  const orientation = (a,b,p) => (b[0]-a[0])*(p[1]-a[1]) - (b[1]-a[1])*(p[0]-a[0]);
+  for (let i = 1; i < derniere.geometrie.length; i++) {
+    const a = derniere.geometrie[i-1], b = derniere.geometrie[i];
+    for (const anneau of anneaux) {
+      for (let j = 1; j < anneau.length; j++) {
+        const c = anneau[j-1], d = anneau[j];
+        const traverse = orientation(a,b,c)*orientation(a,b,d) < 0 && orientation(c,d,a)*orientation(c,d,b) < 0;
+        assert.ok(!traverse, "Le navire traverse une côte avant d’arriver à Yangshan");
+      }
+    }
+  }
+});
+
 test("l’arrivée américaine suit Ambrose, les Narrows, Kill Van Kull et Newark jusqu’à Port Elizabeth", () => {
   const resultat = suite("USA","Lobito");
   const reperes = nomsReperes(resultat);
