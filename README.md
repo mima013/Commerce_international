@@ -20,6 +20,8 @@ ouvrir `index.html` dans un navigateur suffit.
 
 L’onglet [Exportations mondiales](carte.html#exportations) présente les pays et territoires partenaires déclarés par la RDC pour le cuivre et le cobalt en 2024 et 2025. La période cumulée permet de consulter toutes les destinations des deux années. Chaque fiche indique la valeur, la masse de produit disponible et le lien vers le tableau WITS correspondant à l’année et à la position douanière.
 
+Dans [Trajet du lot](carte.html#trajet), le champ **Pays de destination** propose les partenaires du métal sélectionné. La carte situe la ville de départ et la destination commerciale, avec la possibilité d’ajouter un port de transit au scénario. Le trait plein suit le corridor terrestre choisi et les pointillés représentent la liaison commerciale. [Exemple de lot vers la Chine via Durban](carte.html?destination=CHN&transit=Durban#trajet).
+
 Les [données commerciales](previsions/web/donnees-exportations.json) conservent les valeurs en milliers de dollars et les masses en kilogrammes. Les partenaires non précisés et les totaux mondiaux sont conservés à part pour permettre la vérification des sommes. Les 71 positions vérifiées sont énumérées dans `coverage`. Ces statistiques bilatérales sont indépendantes des sept modèles de trajet vers Abidjan.
 
 Les trois pages adaptent le template visuel SEVE au dossier de commerce international. Le terminal portuaire, les cathodes de cuivre et le camion sont des illustrations générées pour ce projet. Les images WebP et les polices [DM Sans](visuels/dm-sans-OFL.txt) et [Manrope](visuels/manrope-OFL.txt) sont hébergées avec le site dans `visuels/`.
