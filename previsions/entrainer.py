@@ -144,12 +144,12 @@ def exporter(sortie, modeles, rapport, details, registre):
     # Les ressources de cette feuille deviennent relatives à carte.html une fois intégrées.
     page = page.replace("/*IDENTITE*/", identite.replace('url("./', 'url("visuels/'))
     page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
-    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues"]
+    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues", "exportations"]
     for outil in outils:
         fragment = (web / f"{outil}.html").read_text(encoding="utf-8")
         page = page.replace(f"<!--{outil.upper()}-->", fragment)
     styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
-    scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local", "navigation"]
+    scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local", "exportations", "navigation"]
     scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in scripts)
     page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
     carte = (web / "corridor.svg").read_text(encoding="utf-8")
@@ -189,7 +189,10 @@ def exporter(sortie, modeles, rapport, details, registre):
         carte = carte.replace(f"__PROLONGEMENT_{nom.upper()}__", chemin_svg(coordonnees))
     page = page.replace("<!--CARTE-->", carte)
     fond = json.loads((web / "geographie-detail.json").read_text(encoding="utf-8"))
-    for marqueur, donnees in [("ROUTES_DETAIL", routes), ("FOND_DETAIL", fond), ("DONNEES", integration)]:
+    exportations = json.loads((web / "donnees-exportations.json").read_text(encoding="utf-8"))
+    monde = json.loads((web / "monde-exportations.json").read_text(encoding="utf-8"))
+    for marqueur, donnees in [("ROUTES_DETAIL", routes), ("FOND_DETAIL", fond), ("DONNEES", integration),
+                              ("DONNEES_EXPORTATIONS", exportations), ("MONDE_EXPORTATIONS", monde)]:
         contenu = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         page = page.replace(f"<!--{marqueur}-->", contenu)
     page = page.replace("/*MOTEUR*/", (web / "moteur.js").read_text(encoding="utf-8"))
