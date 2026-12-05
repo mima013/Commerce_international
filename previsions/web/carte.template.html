@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b27">
-<meta name="description" content="Suivez le conteneur sur la carte et les prévisions des sept modèles, de la RDC jusqu’au paiement à Abidjan.">
+<meta name="description" content="Explorez les destinations mondiales du cuivre et du cobalt exportés par la RDC et suivez un conteneur sur les corridors vers Abidjan.">
 <title>Le trajet du conteneur | Cuivre &amp; cobalt</title>
 <style>
 /*IDENTITE*/
@@ -35,12 +35,17 @@
 <main id="previsions">
   <section class="entete-parcours" aria-labelledby="titre-parcours">
     <div class="wrap intro">
-      <div class="intro-texte">
+      <div class="intro-texte" id="entete-lot">
         <p class="surtitre">RDC → Côte d’Ivoire <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
         <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
         <p>Suis un lot sur la carte, compare les ports et mesure l’effet d’un retard jusqu’au paiement.</p>
       </div>
-      <div class="exemples" role="group" aria-label="Charger un exemple de lot">
+      <div class="intro-texte" id="entete-exportations" hidden>
+        <p class="surtitre">République démocratique du Congo · Commerce extérieur</p>
+        <h1 id="titre-exportations">Les exportations <em>mondiales</em></h1>
+        <p>Explore les pays et territoires auxquels la RDC déclare avoir exporté du cuivre et du cobalt.</p>
+      </div>
+      <div id="exemples-lot" class="exemples" role="group" aria-label="Charger un exemple de lot">
         <span>Exemple de lot</span><div><button type="button" data-exemple="cuivre">Cuivre</button><button type="button" data-exemple="cobalt">Cobalt</button></div>
       </div>
     </div>
@@ -49,6 +54,7 @@
   <noscript><p>Active JavaScript pour suivre le trajet et utiliser les outils du dossier.</p></noscript>
   <nav class="outils-navigation" aria-label="Outils des expéditions">
     <a href="#trajet" aria-current="location">Trajet du lot</a>
+    <a href="#exportations">Exportations mondiales</a>
     <a href="#comparateur">Comparer les ports</a>
     <a href="#incident">Simuler un incident</a>
     <a href="#registre">Registre</a>
@@ -61,6 +67,7 @@
     <div class="barre" id="details-trajet">
       <div><h2><b id="depart-titre">Lubumbashi</b> <span>→</span> <b id="port-titre"></b> <b id="fin-titre"><span>→</span> Abidjan</b></h2>
         <p><span id="lot-resume"></span> <button type="button" class="lien" id="modifier">Modifier le lot</button></p>
+        <p><a href="#exportations">Explorer les autres destinations d’exportation</a></p>
         <p class="contexte-expedition" id="contexte-expedition" hidden></p>
         <button type="button" class="lien" id="restaurer-initial" hidden>Revenir à la prévision initiale</button>
       </div>
@@ -180,6 +187,7 @@
   <!--SCENARIOS-->
   <!--REGISTRE-->
   <!--ANALYSES-->
+  <!--EXPORTATIONS-->
   <details class="panel volet" id="evaluation">
     <summary>Évaluation des modèles <span id="origine-donnees"></span></summary>
     <p id="protocole"></p><div class="table-wrap"><table><thead><tr><th scope="col">Sortie</th><th scope="col">Erreur moyenne absolue</th><th scope="col">Référence médiane</th></tr></thead><tbody id="scores"></tbody></table></div>
@@ -187,7 +195,7 @@
   </details>
   </div>
 </main>
-<footer><div class="wrap">Cuivre &amp; cobalt · Commerce extérieur · Corridors vers Abidjan</div></footer>
+<footer><div class="wrap">Cuivre &amp; cobalt · Commerce extérieur de la RDC</div></footer>
 <script id="parametres-appris" type="application/json"><!--DONNEES--></script>
 <script>
 /*MOTEUR*/
@@ -197,6 +205,8 @@
 /*INTERFACE*/
 </script>
 <script type="application/json" id="fond-detail"><!--FOND_DETAIL--></script>
+<script type="application/json" id="donnees-exportations"><!--DONNEES_EXPORTATIONS--></script>
+<script type="application/json" id="monde-exportations"><!--MONDE_EXPORTATIONS--></script>
 <script>
 /*OUTILS*/
 </script>

@@ -10,6 +10,12 @@
 
   function afficher(id, defiler) {
     const vue = vues.includes(id) ? id : (destination[id] || "trajet");
+    const exportations = vue === "exportations";
+    parId("entete-exportations").hidden = !exportations;
+    parId("entete-lot").hidden = exportations;
+    parId("exemples-lot").hidden = exportations;
+    document.querySelector(".entete-parcours").setAttribute("aria-labelledby", exportations ? "titre-exportations" : "titre-parcours");
+    document.title = exportations ? "Exportations mondiales de la RDC | Cuivre & cobalt" : "Le trajet du conteneur | Cuivre & cobalt";
     if (active === "trajet" && vue !== active) {
       if (etat === "lecture") mettreEnPause();
       window.suspendreLectureDocumentaire?.();

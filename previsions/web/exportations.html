@@ -1,0 +1,56 @@
+<section class="panel exp-panel" id="exportations" aria-labelledby="exp-titre" hidden>
+  <header class="exp-entete">
+    <div>
+      <p class="exp-kicker">Atlas commercial · République démocratique du Congo</p>
+      <h2 id="exp-titre">Les destinations du cuivre et du cobalt</h2>
+      <p>Explore les pays et territoires déclarés par la RDC. Choisis une destination pour voir les produits exportés, leur valeur et leur masse.</p>
+    </div>
+    <div class="exp-filtres">
+      <label>Période<select id="exp-periode"></select></label>
+      <label>Métal<select id="exp-metal"><option value="">Cuivre et cobalt</option><option value="cuivre">Cuivre</option><option value="cobalt">Cobalt</option></select></label>
+      <label>Destination<select id="exp-partenaire" aria-controls="exp-carte exp-fiche-contenu"><option value="">Toutes les destinations</option></select></label>
+    </div>
+  </header>
+  <div class="exp-corps">
+    <div class="exp-vue">
+      <figure class="exp-figure">
+        <div class="exp-chiffres" aria-live="polite">
+          <div><strong id="exp-nombre"></strong><span>Destinations déclarées</span></div>
+          <div><strong id="exp-valeur"></strong><span>Valeur vers ces destinations</span></div>
+        </div>
+        <div class="exp-plan">
+          <svg id="exp-carte" role="group" aria-label="Carte mondiale des partenaires commerciaux de la RDC" aria-describedby="exp-legende"></svg>
+          <div class="exp-punaise" id="exp-punaise" aria-hidden="true" hidden><span></span></div>
+        </div>
+        <figcaption id="exp-legende">
+          <span><i class="exp-origine"></i>RDC · origine</span>
+          <span><i class="exp-destination"></i>Destination</span>
+          <span><i class="exp-selection"></i>Destination choisie</span>
+        </figcaption>
+      </figure>
+      <aside class="exp-fiche" aria-labelledby="exp-fiche-titre">
+        <div class="exp-fiche-barre"><p class="exp-kicker" id="exp-fiche-type">Vue d’ensemble</p><button type="button" class="exp-retour" id="exp-retour" hidden>Voir l’ensemble</button></div>
+        <h3 id="exp-fiche-titre" tabindex="-1">Principales destinations</h3>
+        <div id="exp-fiche-contenu"></div>
+      </aside>
+    </div>
+    <section class="exp-classement" aria-labelledby="exp-classement-titre">
+      <h3 id="exp-classement-titre">Toutes les destinations</h3>
+      <p id="exp-table-legende">Classement par valeur exportée. Sélectionne un nom pour ouvrir sa fiche. WITS arrondit les valeurs à la dizaine de dollars.</p>
+      <div class="exp-table-scroll">
+        <table aria-describedby="exp-table-legende">
+          <thead><tr><th scope="col">Rang</th><th scope="col">Destination</th><th scope="col">Métal</th><th scope="col">Valeur (USD)</th><th scope="col">Part</th></tr></thead>
+          <tbody id="exp-classement-lignes"></tbody>
+        </table>
+      </div>
+    </section>
+    <details class="exp-methodes">
+      <summary>Sources et périmètre</summary>
+      <p>Les valeurs proviennent des exportations déclarées par la RDC à UN Comtrade et publiées par la Banque mondiale dans WITS. La part de chaque destination est calculée sur le total des partenaires identifiés pour les filtres choisis. La masse correspond au produit expédié, qui peut contenir d’autres matières que le métal.</p>
+      <p>Un partenaire déclaré peut être un intermédiaire commercial. Les données douanières ne précisent ni l’itinéraire physique ni le pays de consommation finale. Le fond de carte provient de <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.</p>
+      <p>Le relevé couvre les années civiles 2024 et 2025 et 71 positions du Système harmonisé 1988/92. Pour le cuivre, il inclut le chapitre 74 (du cuivre brut aux ouvrages), les minerais, les résidus et certains composés et fils de bobinage. Pour le cobalt, il couvre les minerais, les oxydes, les hydroxydes, les chlorures, les acétates, le métal et ses ouvrages. Les biens dont la nomenclature regroupe plusieurs métaux sans identifier le cuivre ou le cobalt sont hors périmètre.</p>
+      <p>Tous les partenaires nommés dans ces déclarations figurent dans la liste, y compris les territoires douaniers comme Hong Kong. Le total « Monde » de WITS et les montants sans destination précisée sont exclus du classement. Une destination absente correspond à une absence de déclaration dans le périmètre sélectionné.</p>
+      <p><a href="previsions/web/donnees-exportations.json" download>Télécharger les données et les codes douaniers (JSON)</a></p>
+    </details>
+  </div>
+</section>
