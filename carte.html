@@ -443,18 +443,21 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   border:1px solid #9cb2a4;border-radius:8px;background:#fff;color:#163e32;
   font:650 .94rem/1.4 var(--sans)
 }
-#atlas-destination {max-width:18rem}
-@media(max-width:480px) {#atlas-destination {max-width:none}}
+@media(min-width:1121px) {
+  .configuration-trajet {display:grid;grid-template-columns:auto minmax(9rem,max-content) minmax(9rem,1fr);column-gap:.75rem}
+  #atlas-destination {max-width:15rem}
+}
 .note-depart {
   margin:0;padding:.55rem clamp(14px,1.8vw,26px);border-bottom:1px solid var(--bord);
   background:#f3f7ef;color:#375548;font-size:.875rem;line-height:1.45
 }
-@media(max-width:980px) {
+@media(max-width:1120px) {
   .barre {grid-template-columns:minmax(0,1fr);align-items:start}
   .barre .commandes {justify-content:flex-start;flex-wrap:wrap}
 }
 @media(max-width:480px) {
-  .configuration-trajet {display:grid;grid-template-columns:minmax(0,1fr)}
+  .configuration-trajet {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:.5rem}
+  .configuration-trajet label[for="atlas-destination"] {grid-column:1/-1}
 }
 
 .parcours.en-documentaire:not(.en-monde) :is(#lecture,#suivante,#depart,#modifier,#restaurer-initial,#contexte-expedition,#etapes,#atlas-note-depart,#erreur,.atlas-modes),
@@ -772,59 +775,30 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   .exp-classement th, .exp-classement td {padding-inline: .3rem}
 }
 
-.voyage-scene {display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr)}
-.voyage-figure {min-width:0;margin:0;padding:clamp(.65rem,1.5vw,1.2rem)}
-.voyage-carte-outils {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.1rem 0 .65rem}
-.voyage-carte-outils strong {font:750 1rem var(--ci-title)}
-.voyage-carte-outils button {min-height:36px;border:1px solid #a8c1b6;background:white;color:var(--vert);border-radius:.5rem;padding:.35rem .7rem;font-weight:650}
-#voyage-carte {display:block;width:100%;aspect-ratio:1.95;background:#deeff0;border-radius:.8rem;border:1px solid #c4d7d1}
-.voyage-terre {fill:#e5e7da;stroke:#a6b8a9;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.voyage-colonne {min-width:0;padding:clamp(8px,1.25vw,17px)}
+.voyage-figure {margin:0;padding:0}
+#voyage-fenetre {--largeur-atlas:100%}
+#voyage-carte {background:#deeff0}
+.voyage-terre {fill:#e5e7da;stroke:#97a993;stroke-width:.75;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
 .voyage-origine {fill:#b3d59e;stroke:#527654}
 .voyage-destination {fill:#f1bd88;stroke:#925321;stroke-width:1.2}
-#voyage-traces path {fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.voyage-terre[data-selectionne] {fill:#ffe59e;stroke:#6a4929;stroke-width:2}
+#voyage-traces path {fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .voyage-route {stroke:#176850;stroke-width:2.5}
 .voyage-flux {stroke:#944b25;stroke-width:2.6;stroke-dasharray:5 5}
-.voyage-figure figcaption {display:block;padding:.65rem .15rem .1rem;font-size:.84rem;color:var(--secondaire)}
-.voyage-legende {display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;color:#344e43;font-weight:650}
+#voyage-points,#voyage-position {pointer-events:none}
+.voyage-legende {display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:8px 2px;color:var(--secondaire);font-size:.8rem}
 .voyage-legende span {display:inline-flex;align-items:center;gap:.4rem}
 .voyage-legende i {display:inline-block;width:1.5rem;border-top:3px solid #176850}
 .voyage-legende i.voyage-trait-flux {border-top:3px dashed #944b25}
-.voyage-figure figcaption p {margin:.35rem 0 0;max-width:82ch}
-.voyage-fiche {min-width:0;padding:clamp(1rem,2vw,1.8rem);background:linear-gradient(140deg,#edf5e9,#fbfcf5);border-left:1px solid var(--bord)}
-.voyage-rubrique {font-size:.75rem;font-weight:750;letter-spacing:.075em;text-transform:uppercase;color:var(--vert)}
-.voyage-fiche h3 {margin:.6rem 0 .45rem;font:800 clamp(1.45rem,2.5vw,2.25rem)/1.1 var(--ci-title);letter-spacing:-.04em;overflow-wrap:anywhere}
-#voyage-detail {font-size:.93rem;color:#3c5649}
-.voyage-precision {margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--bord);font-size:.85rem;color:var(--secondaire)}
-#voyage-reperes {display:grid;gap:.15rem;margin:1.3rem 0 0;padding:0;list-style:none}
-#voyage-reperes li {display:grid;grid-template-columns:1.25rem 1fr;column-gap:.5rem;position:relative}
-#voyage-reperes li::before {content:"";position:absolute;left:.52rem;top:1rem;bottom:-.8rem;width:2px;background:#c6d6ce}
-#voyage-reperes li:last-child::before {display:none}
-#voyage-reperes li::after {content:"";position:absolute;left:.3rem;top:.52rem;width:.6rem;height:.6rem;border-radius:50%;border:2px solid #849e91;background:white;box-sizing:border-box}
-#voyage-reperes li[aria-current]::after {background:#d8ec71;border-color:#105f4c}
-#voyage-reperes button {grid-column:2;padding:.2rem .15rem .4rem;border:none;background:transparent;text-align:left;color:var(--vert);font:700 1rem/1.35 var(--sans)}
-#voyage-reperes button:hover {text-decoration:underline}
-#voyage-reperes small {display:block;color:var(--secondaire);font-size:.8rem;font-weight:550}
-.voyage-commerce {border-top:1px solid var(--bord);padding:1rem clamp(1rem,2vw,1.8rem)}
-.voyage-commerce summary {color:var(--vert);font-weight:750;cursor:pointer}
-.voyage-commerce p {margin:.55rem 0;color:var(--secondaire);font-size:.9rem}
-#voyage-produits {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem 1.5rem;padding:0}
-#voyage-produits li {border-top:1px solid var(--bord);padding:.55rem 0}
-#voyage-produits li > * {display:block}
-#voyage-produits span,#voyage-produits a {font-size:.86rem}
-@media(max-width:760px){
-  .voyage-scene {grid-template-columns:1fr}
-  .voyage-fiche {border-top:1px solid var(--bord);border-left:0}
-  #voyage-carte {aspect-ratio:1.45}
-}
-.voyage-entree {margin-top:.5rem;padding:.5rem 0;color:var(--vert);font-weight:650}
-.voyage-axes {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;border-top:1px solid var(--bord);padding:.7rem}
-.voyage-axes button {min-height:46px;text-align:left;border:0;border-top:3px solid #c7d6cb;background:transparent;padding:.4rem .35rem;font-size:.82rem;color:var(--secondaire)}
-.voyage-axes button b,.voyage-axes button span {display:block}
-.voyage-axes button[aria-current] {background:#eaf2dd;border-color:#286849;color:#164c36}
-.voyage-axes button.fait {border-color:#498469}
-.voyage-outil {padding:.85rem clamp(1rem,2vw,1.8rem);border-top:1px solid var(--bord)}
-.voyage-outil summary {font-weight:750;color:var(--vert);cursor:pointer}
-.voyage-outil p {font-size:.88rem;color:var(--secondaire);margin:.5rem 0}
+#voyage-reperes button {display:block;border:0;padding:0;background:transparent;text-align:left;color:var(--encre);font:inherit}
+#voyage-reperes button:hover strong {text-decoration:underline}
+.voyage-etat {padding:3px 9px;border:1px solid #a8c6b5;border-radius:999px;background:#fff;color:var(--vert);font-size:.75rem;letter-spacing:.025em}
+#voyage-axes button {display:block;border:0;background:transparent;padding:0;width:100%;text-align:left;font:inherit;color:inherit}
+#voyage-axes button span {display:block;margin-bottom:1px;font-size:.75rem;font-weight:600;letter-spacing:.06em}
+#voyage-axes button:hover {color:var(--vert);text-decoration:underline}
+.voyage-outil {margin:0;border-top:1px solid var(--bord)}
+.voyage-outil > :last-child:not(summary) {margin-bottom:1rem}
 .voyage-outil .alerte {color:#763a1d}
 .voyage-delais {margin:.65rem 0;display:grid;gap:.5rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
 .voyage-delais label {display:grid;gap:.2rem;font-size:.85rem;font-weight:650}
@@ -834,22 +808,21 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
 #voyage-resultats th {text-align:left;font-size:.87rem;color:var(--encre)}
 #voyage-resultats tr[aria-current] {background:#edf5e7}
 #voyage-resultats td small {display:block;color:var(--secondaire)}
-@media(max-width:680px){.voyage-axes {grid-template-columns:repeat(4,minmax(0,1fr))}.voyage-outil table {min-width:540px}}
+#voyage-produits {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.5rem 1.5rem;padding:0}
+#voyage-produits li {border-top:1px solid var(--bord);padding:.55rem 0}
+#voyage-produits li > * {display:block}
+#voyage-produits span,#voyage-produits a {font-size:.86rem}
+@media(max-width:760px){.voyage-colonne {padding:8px}}
+@media(max-width:680px){.voyage-outil table {min-width:540px}}
 
-.detail-monde {border-top:1px solid var(--bord);padding:1rem clamp(1rem,2vw,1.8rem)}
-.detail-monde summary {font-weight:750;color:var(--vert)}
-#detail-monde-resume {margin-left:.7em;font-weight:550;color:var(--secondaire);font-size:.875rem}
-.dm-contenu {margin-top:1rem}
-.dm-contenu label {display:grid;width:fit-content;max-width:100%;gap:.3rem;color:var(--secondaire);font-weight:700;font-size:.88rem}
-.dm-contenu select {max-width:100%;border:1px solid #aac2b5;background:white;border-radius:.5rem;min-height:40px;padding:.35rem .55rem}
-#dm-titre {margin:.7rem 0 .1rem;font:750 1.2rem var(--ci-title)}
-#dm-infos,#dm-maillage {font-size:.88rem;color:var(--secondaire)}
-#dm-carte {display:block;width:100%;max-width:920px;border:1px solid var(--bord);border-radius:.75rem;margin-top:.6rem;background:#dfedec}
-#dm-points {padding:0;display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.7rem 0}
-#dm-points button {padding:.35rem .65rem;background:white;border:1px solid var(--bord);border-radius:6px;color:var(--vert)}
-#dm-points [aria-pressed=true] {background:var(--vert);color:white}
-#dm-repere {margin:.3rem 0;color:var(--encre);font-size:.92rem}
-.dm-contenu details {margin-top:.6rem;font-size:.85rem}
+#detail-monde[hidden],#dm-commerce[hidden],#dm-legende-partenaire[hidden],#dm-legende-liaison[hidden] {display:none}
+#detail-monde.en-liaison .atlas-local > .atlas-local-credit,
+#detail-monde.en-liaison .atlas-local-sources,
+#detail-monde.en-liaison .atlas-local-legende span:has(.sym-frontiere) {display:none}
+#dm-legende-partenaire .sym-partenaire {background:#f3cd85;border-radius:50%;border-color:#785322}
+#dm-legende-liaison .sym-liaison {width:15px;height:0;border:0;border-top:2px dashed #87552b}
+#dm-commerce {padding-top:5px;color:#435d4f;font-size:.79rem}
+#dm-commerce p {margin:3px 0}
 
 </style>
 </head>
@@ -879,7 +852,7 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
       <div class="intro-texte" id="entete-lot">
         <p class="surtitre"><span id="cap-trajet">RDC → Côte d’Ivoire</span> <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
         <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
-        <p>Choisis le point de départ, le pays de destination et le trajet de ton lot.</p>
+        <p>Suis un lot sur la carte, compare les ports et mesure l’effet d’un retard jusqu’au paiement.</p>
       </div>
       <div class="intro-texte" id="entete-exportations" hidden>
         <p class="surtitre">République démocratique du Congo · Commerce extérieur</p>
@@ -895,12 +868,12 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   <noscript><p>Active JavaScript pour suivre le trajet et utiliser les outils du dossier.</p></noscript>
   <nav class="outils-navigation" aria-label="Outils des expéditions">
     <a href="#trajet" aria-current="location">Trajet du lot</a>
-    <a href="#exportations">Exportations mondiales</a>
     <a href="#comparateur">Comparer les ports</a>
     <a href="#incident">Simuler un incident</a>
     <a href="#registre">Registre</a>
     <a href="#couts">Coûts par tonne</a>
     <a href="#ecarts">Prévu et observé</a>
+    <a href="#exportations">Exportations mondiales</a>
   </nav>
   <div id="parametres-outil" hidden></div>
   <div id="trajet">
@@ -915,14 +888,6 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
       <div class="configuration-trajet">
         <label for="atlas-depart">Point de départ<select id="atlas-depart">
           <option value="lubumbashi">Lubumbashi</option><option value="likasi">Likasi</option><option value="kolwezi">Kolwezi</option>
-        </select></label>
-        <label for="atlas-destination">Pays de destination<select id="atlas-destination">
-          <option value="" disabled>Choisir un pays…</option>
-          <optgroup label="Parcours du dossier">
-            <option value="CIV" selected>Côte d’Ivoire · Abidjan</option>
-            <option value="PORT">Arrêt au port d’embarquement</option>
-          </optgroup>
-          <optgroup id="destinations-metal" label="Destinations déclarées"></optgroup>
         </select></label>
         <label for="atlas-trajet">Trajet<select id="atlas-trajet">
           <optgroup label="Vers Abidjan · 7 modèles">
@@ -946,6 +911,14 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
             <option value="Lobito">Via Lobito · Angola</option>
             <option value="Beira">Via Beira · Mozambique</option>
           </optgroup>
+        </select></label>
+        <label for="atlas-destination">Pays de destination<select id="atlas-destination">
+          <option value="" disabled>Choisir un pays…</option>
+          <optgroup label="Parcours du dossier">
+            <option value="CIV" selected>Côte d’Ivoire · Abidjan</option>
+            <option value="PORT">Arrêt au port d’embarquement</option>
+          </optgroup>
+          <optgroup id="destinations-metal" label="Destinations déclarées"></optgroup>
         </select></label>
       </div>
       <div class="commandes" role="group" aria-label="Lecture du parcours">
@@ -1368,53 +1341,61 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
       </aside>
     </div>
     <section id="voyage-monde" aria-label="Parcours vers le pays de destination" hidden>
-  <div class="voyage-scene">
-    <figure class="voyage-figure">
-      <div class="voyage-carte-outils">
-        <strong>Carte du parcours</strong>
-        <button type="button" id="voyage-ouvrir-detail" aria-controls="detail-monde">Détail du trajet</button>
-        <button type="button" id="voyage-cadrage" aria-pressed="false">Voir le monde entier</button>
+  <div class="scene voyage-scene">
+    <div class="voyage-colonne">
+      <div class="atlas-modes" role="group" aria-label="Affichage de la carte">
+        <button id="voyage-vue-ensemble" type="button" aria-pressed="true" aria-controls="voyage-ensemble">Vue d’ensemble</button>
+        <button id="voyage-ouvrir-detail" type="button" aria-pressed="false" aria-controls="detail-monde">Détail du trajet</button>
       </div>
-      <svg id="voyage-carte" role="img" aria-labelledby="voyage-carte-titre voyage-carte-description">
-        <title id="voyage-carte-titre"></title><desc id="voyage-carte-description"></desc>
-        <g id="voyage-terres"></g><g id="voyage-traces"></g><g id="voyage-points"></g><g id="voyage-position"></g>
-      </svg>
-      <figcaption>
-        <div class="voyage-legende">
-          <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i><span id="voyage-type-corridor">Corridor choisi</span></span>
-          <span><i class="voyage-trait-flux"></i><span id="voyage-type-flux">Liaison commerciale schématique</span></span>
+      <figure id="voyage-ensemble" class="atlas voyage-figure">
+        <div class="atlas-commandes">
+          <label><span class="sr">Cadrer la carte sur un lieu</span><select id="voyage-cadrage" aria-controls="voyage-carte">
+            <option value="parcours">Vue du parcours</option><option value="monde">Monde entier</option>
+          </select></label>
+          <div class="atlas-zoom" role="group" aria-label="Zoom de la carte"><button type="button" id="voyage-moins" aria-label="Réduire le zoom" disabled>−</button><output id="voyage-echelle" aria-label="Niveau de zoom">100 %</output><button type="button" id="voyage-plus" aria-label="Augmenter le zoom">+</button></div>
         </div>
-        <p id="voyage-carte-note">Le repère situe le pays ou territoire déclaré. Le lieu de livraison et le trajet international précis restent inconnus.</p>
-        <p class="voyage-sources">Fond de carte · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="voyage-source-route" hidden> · Tracés terrestres · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a></span></p>
-      </figcaption>
-    </figure>
-    <aside class="voyage-fiche" aria-labelledby="voyage-lieu">
-      <div id="voyage-annonce" aria-live="polite" aria-atomic="true">
-        <p class="voyage-rubrique" id="voyage-rang"></p>
-        <h3 id="voyage-lieu"></h3>
-        <p id="voyage-detail"></p>
-      </div>
-      <div id="voyage-mesure" class="mesure" hidden><span id="voyage-libelle"></span><strong id="voyage-sortie"></strong><span id="voyage-precision-sortie"></span></div>
-      <p id="voyage-entree" class="voyage-entree" hidden></p>
-      <ol id="voyage-reperes" aria-label="Étapes du parcours"></ol>
-      <p id="voyage-methode" class="voyage-precision"></p>
+        <div class="atlas-lecture-pays">
+          <label><span class="sr">Identifier un pays</span><select id="voyage-pays"><option value="">Identifier un pays…</option></select></label>
+          <p id="voyage-identification" role="status">Tu peux aussi toucher un pays sur la carte.</p>
+        </div>
+        <div class="dessin" id="voyage-fenetre" tabindex="0" role="region" aria-label="Carte du trajet et de la destination">
+          <svg id="voyage-carte" class="carte" role="img" aria-labelledby="voyage-carte-titre voyage-carte-description">
+            <title id="voyage-carte-titre"></title><desc id="voyage-carte-description"></desc>
+            <g id="voyage-terres"></g><g id="voyage-traces"></g><g id="voyage-points"></g><g id="voyage-position"></g>
+          </svg>
+        </div>
+        <figcaption>
+          <div class="atlas-itineraire" id="voyage-reperes"></div>
+          <p class="atlas-lecture" id="voyage-carte-note"></p>
+          <div class="voyage-legende">
+            <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i><span id="voyage-type-corridor">Corridor choisi</span></span>
+            <span><i class="voyage-trait-flux"></i><span id="voyage-type-flux">Liaison commerciale schématique</span></span>
+          </div>
+          <p class="atlas-source">Fond de carte · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="voyage-source-route" hidden> · Tracés terrestres · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a></span></p>
+        </figcaption>
+      </figure>
+      <section id="detail-monde" aria-label="Détail du trajet international" hidden>
+  <span id="dm-legende-partenaire" hidden><i class="sym-partenaire"></i>Pays partenaire</span>
+  <span id="dm-legende-liaison" hidden><i class="sym-liaison"></i>Liaison schématique</span>
+  <div id="dm-commerce" hidden>
+    <p id="dm-precision"></p>
+    <p class="atlas-local-credit">Fond mondial · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="dm-wits"></span></p>
+  </div>
+</section>
+
+    </div>
+    <aside class="fiche" aria-labelledby="voyage-lieu">
+      <div class="rubrique"><span id="voyage-rang"></span><span class="voyage-etat" id="voyage-etat"></span></div>
+      <h2 id="voyage-lieu"></h2><p class="localite" id="voyage-detail"></p>
+      <div id="voyage-mesure" class="mesure"><span id="voyage-libelle"></span><strong id="voyage-sortie"></strong><span id="voyage-precision-sortie"></span></div>
+      <div id="voyage-entree" class="entree" hidden><span id="voyage-source-entree"></span><b id="voyage-valeur-entree"></b></div>
+      <p id="voyage-methode" class="detail"></p><div class="transmission" id="voyage-transmission"></div>
+      <a class="dossier" id="voyage-lien-axe" href="index.html#axe-1" target="_blank" rel="noopener" hidden>Lire l’axe dans le dossier</a>
+      <span id="voyage-annonce" class="sr" aria-live="polite" aria-atomic="true"></span>
     </aside>
   </div>
-  <nav class="voyage-axes" id="voyage-axes" aria-label="Choisir un axe du scénario"></nav>
-  <details id="detail-monde" class="detail-monde">
-  <summary>Détail du trajet <span id="detail-monde-resume"></span></summary>
-  <div class="dm-contenu">
-    <label>Tronçon<select id="dm-troncon"></select></label>
-    <h3 id="dm-titre"></h3><p id="dm-infos"></p>
-    <svg id="dm-carte" viewBox="0 0 690 260" role="img" aria-labelledby="dm-titre dm-infos"></svg>
-    <ol id="dm-points" aria-label="Points de passage dans l’ordre"></ol>
-    <p id="dm-repere" role="status"></p>
-    <p id="dm-maillage"></p>
-    <details><summary>Sources du tracé</summary><ul id="dm-sources"></ul></details>
-  </div>
-</details>
-
-  <details id="voyage-hypotheses" class="voyage-outil" open>
+  <ol class="etapes" id="voyage-axes" aria-label="Choisir un axe du scénario"></ol>
+  <details id="voyage-hypotheses" class="voyage-outil volet">
     <summary>Hypothèses de délai du scénario</summary>
     <p id="voyage-basis"></p>
     <div class="voyage-delais">
@@ -1427,13 +1408,13 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
     <button id="voyage-reference" type="button" hidden>Utiliser le délai terrestre de référence</button>
     <button id="voyage-reinitialiser-delais" type="button">Rétablir les hypothèses initiales</button>
   </details>
-  <details id="voyage-journal" class="voyage-outil" open>
-    <summary>Journal des prévisions par axe</summary>
+  <details id="voyage-journal" class="voyage-outil volet">
+    <summary>Journal des prévisions par axe <span id="voyage-compteur"></span></summary>
     <p id="voyage-resume-journal"></p>
     <p class="alerte" id="voyage-erreur" role="alert"></p>
     <div class="table-wrap"><table><thead><tr><th scope="col">Axe du scénario</th><th scope="col">Entrée reçue</th><th scope="col">Sortie estimée</th><th scope="col">Base du calcul</th></tr></thead><tbody id="voyage-resultats"></tbody></table></div>
   </details>
-  <details class="voyage-commerce">
+  <details class="voyage-commerce voyage-outil volet">
     <summary id="voyage-intitule-commerce">Exportations déclarées vers cette destination</summary>
     <p>Le choix du pays repose sur le métal du lot. Les lignes ci-dessous précisent sous quelles formes la RDC l’a exporté vers ce partenaire. Les montants et les masses portent sur toutes les expéditions de l’année.</p>
     <ul id="voyage-produits"></ul>
@@ -3634,13 +3615,14 @@ chargerExemple("cuivre");
   const fond = id("atlas-local-fond"), ligne = id("atlas-local-trace"), lieux = id("atlas-local-lieux");
   const repereCargo = id("atlas-local-position");
   const menu = id("atlas-local-section"), suivi = id("atlas-local-suivre");
-  const types = {ville:"Ville", frontiere:"Poste-frontière", port:"Port", jonction:"Bifurcation", mer:"Repère maritime"};
+  const types = {ville:"Ville", frontiere:"Poste-frontière", port:"Port", jonction:"Bifurcation", mer:"Repère maritime", partenaire:"Destination commerciale"};
   const couleurs = {COD:"#d6e5ba", ZMB:"#f1dfb6", ZWE:"#ecd4c9", TZA:"#dedcec", ZAF:"#cde0d3", CIV:"#f0d4a9"};
   const mer = "#d5e9e8";
   let donnees, fondGeo, parcours, section, index = 0, pointActif, zoomPoint = false, projection;
   let depart = departSelectionne();
   let port = formulaire.elements.port_transit.value, actif = false, axeCourant = 1, fractionCourante = 0;
   let position = null, dernierLieuAnnonce, documentaire = null;
+  let international = null, memoireLocale = null;
   let etatDoc = "pret", tempsDoc = 0, profilDoc = null, imageDoc = null, dernierInstantDoc = null;
   const lireJSON = nom => JSON.parse(id(nom).textContent);
   const svg = (parent, nom, attrs, libelle) => {
@@ -3667,9 +3649,19 @@ chargerExemple("cuivre");
   }
   function preparer(indexInitial = 0) {
     charger();
-    parcours = tronconsDepuisDepart(donnees, documentaire || port, depart).map(s => {
+    const troncons = international?.sections || tronconsDepuisDepart(donnees, documentaire || port, depart);
+    parcours = troncons.map(s => {
       const mesures = mesurerTroncon(s, donnees.points);
       const {coords, indicesPassage} = mesures;
+      if (international) {
+        // La vue mondiale est équirectangulaire. Utiliser sa mesure garantit
+        // que les deux vues situent le même conteneur à la même fraction.
+        const cumul = [0];
+        for (let i = 1; i < coords.length; i++) {
+          cumul.push(cumul[i-1] + Math.hypot(coords[i][0]-coords[i-1][0], coords[i][1]-coords[i-1][1]));
+        }
+        Object.assign(mesures, {cumul, longueur:cumul.at(-1), passages:indicesPassage.map(i => cumul[i])});
+      }
       let distancesReperes;
       if(Number.isFinite(s.distance_km)) {
         const distances=[0];
@@ -3696,7 +3688,7 @@ chargerExemple("cuivre");
     const lon = coords.map(p=>p[0]), lat=coords.map(p=>p[1]);
     let minLon=Math.min(...lon), maxLon=Math.max(...lon), minLat=Math.min(...lat), maxLat=Math.max(...lat);
     let centreX=(minLon+maxLon)/2, centreY=(minLat+maxLat)/2;
-    const meritime=section.mode==="mer";
+    const meritime=section.mode==="mer" || section.mode==="commerce";
     const cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
     const echelleNormale=Math.min((largeur-86)/Math.max(.075,(maxLon-minLon)*cos),(hauteur-73)/Math.max(.075,maxLat-minLat));
     let echelle=echelleNormale;
@@ -3763,28 +3755,39 @@ chargerExemple("cuivre");
     }
     svg(fond,"rect",{width:w,height:h,fill:mer});
     const paysVisibles=[];
-    for (const p of fondGeo.pays) {
+    const commerce=section.mode==="commerce";
+    if (commerce) {
+      const [x,y]=projection.proj([-180,85]), [u,v]=projection.proj([-179.6,84.6]);
+      const groupe=svg(fond,"g",{transform:"matrix("+[u-x,0,0,v-y,x,y].join(" ")+")"});
+      for (const p of international.fond.countries) {
+        if (!p.d) continue;
+        svg(groupe,"path",{d:p.d,fill:p.iso3===international.choix.iso3?"#f2d6a3":p.iso3==="COD"?"#d6e5ba":"#e5e7d7",
+          stroke:"#909a8a","stroke-width":.85,"vector-effect":"non-scaling-stroke","stroke-linejoin":"round"});
+      }
+    }
+    const geo = commerce ? {} : fondGeo;
+    for (const p of geo.pays || []) {
       if(couche(p,{fill:couleurs[p.code] || "#e5e7d7",stroke:"#7b8579","stroke-width":1.3})) paysVisibles.push(p);
     }
-    for(const p of fondGeo.provinces||[]) couche(p,{fill:"none",stroke:"#aaa990","stroke-width":.85,"stroke-dasharray":"3 3"});
+    for(const p of geo.provinces||[]) couche(p,{fill:"none",stroke:"#aaa990","stroke-width":.85,"stroke-dasharray":"3 3"});
     const vuePortuaire=fen[2]-fen[0]<2;
-    if(vuePortuaire) for(const terre of fondGeo.terres||[]) couche(terre,{fill:"#d6dfca",stroke:"none"});
-    for(const eau of fondGeo.eaux||[]) {
+    if(vuePortuaire) for(const terre of geo.terres||[]) couche(terre,{fill:"#d6dfca",stroke:"none"});
+    for(const eau of geo.eaux||[]) {
       if(eau.port&&!vuePortuaire) continue;
       const surface=eau.geometry?.type.includes("Polygon");
       const ocean=eau.type==="mer";
       couche(eau,{fill:ocean?mer:surface?"#b8d6db":"none",stroke:ocean?"none":surface?"#9bbdc4":"#90b9bf","stroke-width":surface?.7:1});
     }
-    for(const r of fondGeo.routes||[]) couche(r,{fill:"none",stroke:"#c0ac8d","stroke-width":1.2});
-    const c=documentaire?"#76467b":port==="Durban"?"#9d4824":"#16668b";
+    for(const r of geo.routes||[]) couche(r,{fill:"none",stroke:"#c0ac8d","stroke-width":1.2});
+    const c = couleurTroncon();
     const trace=chemin(section.coords);
     svg(ligne,"path",{d:trace,fill:"none",stroke:"#fffaf0","stroke-width":6.7,"stroke-linejoin":"round","stroke-linecap":"round"});
-    svg(ligne,"path",{d:trace,fill:"none",stroke:c,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":section.mode==="mer"?"6 4":section.mode==="rail"?"8 2":"none"});
+    svg(ligne,"path",{d:trace,fill:"none",stroke:c,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":commerce?"3 5":section.mode==="mer"?"6 4":section.mode==="rail"?"8 2":"none"});
     function afficherPoint(cle,prioritaire) {
       const p=donnees.points[cle], [x,y]=projection.proj(xy(p));
       if(x<-5||x>w+5||y<-5||y>h+5) return;
       const g=svg(lieux,"g",{"data-repere":cle,style:"cursor:pointer"});
-      const choisi=cle===pointActif, rayon=choisi?5.4:4, attrs={fill:p.type==="port"?"#286583":"#fff",stroke:choisi?"#124431":"#435c4c","stroke-width":choisi?2.7:1.9};
+      const choisi=cle===pointActif, rayon=choisi?5.4:4, attrs={fill:p.type==="port"?"#286583":p.type==="partenaire"?"#f3cd85":"#fff",stroke:choisi?"#124431":"#435c4c","stroke-width":choisi?2.7:1.9};
       svg(g,"title",{},p.nom);
       if(choisi) g.setAttribute("data-actuel","");
       svg(g,"circle",{class:"atlas-local-halo",cx:x,cy:y,r:10,fill:"#fff8",stroke:"#507359","stroke-width":1});
@@ -3804,7 +3807,7 @@ chargerExemple("cuivre");
     const ordre=[...new Set([pointActif,initial,final,...section.points.filter(k=>donnees.points[k].type==="frontiere"),...section.points].filter(Boolean))];
     for (const cle of ordre) afficherPoint(cle,cle===initial||cle===final);
     const nomsTrace=new Set(section.points.map(k=>donnees.points[k].nom.toLocaleLowerCase("fr")));
-    for(const ville of fondGeo.villes||[]) {
+    for(const ville of geo.villes||[]) {
       if(!ville.nom || nomsTrace.has(ville.nom.toLocaleLowerCase("fr"))) continue;
       const [x,y]=projection.proj(xy(ville)), l=ville.nom.length*5.4;
       if(!libre(x-2,y-12,l+8,15))continue;
@@ -3814,7 +3817,7 @@ chargerExemple("cuivre");
     }
     // Les subdivisions et cours d’eau s’affichent lorsque la vue est suffisamment rapprochée.
     if(fen[2]-fen[0]<15) {
-      const contextes=[...(fondGeo.provinces||[]),...(fondGeo.eaux||[])];
+      const contextes=[...(geo.provinces||[]),...(geo.eaux||[])];
       for(const objet of contextes) {
         if(!objet.nom||!croise(objet.bbox,fen)) continue;
         let point;
@@ -3859,6 +3862,11 @@ chargerExemple("cuivre");
     id("atlas-local-desc-svg").textContent=section.points.map(k=>donnees.points[k].nom).join(" → ");
     dessinerCargo();
   }
+  function couleurTroncon() {
+    if (section.mode==="commerce") return "#87552b";
+    if (documentaire || (international && !["Durban","Dar es Salaam"].includes(port))) return "#76467b";
+    return port==="Durban" ? "#9d4824" : "#16668b";
+  }
   function voiciSource(s) {
     if(s.precision) return s.precision;
     if(s.mode==="mer") return "Le tracé maritime illustre un passage au large. Les escales et la position du navire ne sont pas observées.";
@@ -3883,15 +3891,15 @@ chargerExemple("cuivre");
     const meta=document.createElement("small");
     const km=section.distancesReperes?.[section.points.indexOf(cle)];
     meta.textContent=[coordonnees,Number.isFinite(km)?"≈ "+km.toLocaleString("fr-FR")+" km depuis le début du tronçon":""].filter(Boolean).join(" · ");
-    description.append(meta);
+    if (p.type !== "partenaire") description.append(meta);
     for(const b of id("atlas-local-points").querySelectorAll("button")) b.setAttribute("aria-pressed",String(b.dataset.point===pointActif));
     for(const g of lieux.querySelectorAll("[data-repere]")) g.toggleAttribute("data-actuel",g.dataset.repere===pointActif);
     const signature=(documentaire||port)+"/"+section.id+"/"+cle;
     if(signature!==dernierLieuAnnonce) {
       dernierLieuAnnonce=signature;
       const traceLocale = section.mode === "route" ? section.coords : null;
-      const couleurTrace = documentaire ? "#76467b" : port === "Durban" ? "#9d4824" : "#16668b";
-      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:{...p,traceLocale,couleurTrace}}));
+      const repere = p.type === "partenaire" ? null : {...p,traceLocale,couleurTrace:couleurTroncon()};
+      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:repere}));
     }
   }
   function changerSection(i) {
@@ -3908,13 +3916,14 @@ chargerExemple("cuivre");
     id("atlas-local-precedent").disabled=i===0;
     id("atlas-local-suivant").disabled=i===parcours.length-1;
     const numero=i+1;
-    const modeLegende={mer:"Par mer",route:"Par route",rail:"Par rail",terre:"Par voie terrestre"};
+    const modeLegende={mer:"Par mer",route:"Par route",rail:"Par rail",terre:"Par voie terrestre",commerce:"Destination du scénario",depart:"En RDC"};
     const modeTexte=section.mode==="mer"?"Tracé maritime indicatif":modeLegende[section.mode]||section.mode;
     const kilometrage=Number.isFinite(section.distance_km)?"≈ "+section.distance_km.toLocaleString("fr-FR")+" km":"";
     const voie=(section.route||"").replace(/^Passage maritime indicatif · /i,"");
     id("atlas-local-route").textContent=[modeTexte,voie,kilometrage].filter(Boolean).join(" · ");
     id("atlas-local-nombre").textContent="Tronçon "+numero+" / "+parcours.length;
     id("atlas-local-precision").textContent=voiciSource(section);
+    if (international) actualiserLegendeInternationale(section.mode === "commerce");
     const liste=id("atlas-local-points");
     liste.replaceChildren();
     section.points.forEach((cle,j)=>{
@@ -3951,7 +3960,7 @@ chargerExemple("cuivre");
       const i=parcours.length-1, points=parcours[i].points;
       return {index:i,repere:points[points.length-1], coords:xy(donnees.points[points[points.length-1]])};
     }
-    const segments=parcours.filter(s=>s.axe===axe);
+    const segments = international && axe === 4 ? parcours.filter(s => s.mode !== "commerce") : parcours.filter(s=>s.axe===axe);
     if(!segments.length) return null;
     let reste=segments.reduce((s,troncon)=>s+troncon.longueur,0)*Math.min(1,Math.max(0,fraction));
     let actuel=segments[segments.length-1];
@@ -4056,7 +4065,7 @@ chargerExemple("cuivre");
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) suspendreLectureDoc();
   });
-  window.positionAtlasDetail=(axe,fraction) => {
+  function suivrePosition(axe,fraction) {
     axeCourant=Number(axe)||1; fractionCourante=fraction||0;
     if (!actif || documentaire) return;
     position=localiser(axeCourant,fractionCourante);
@@ -4065,8 +4074,98 @@ chargerExemple("cuivre");
       if(pointActif!==position.repere) {pointActif=position.repere; mettreFiche();}
     }
     dessinerCargo();
+  }
+  window.positionAtlasDetail=(axe,fraction) => {
+    if (!international) suivrePosition(axe,fraction);
   };
+
+  // Le panneau est déplacé sans clonage. Les identifiants, les commandes du SVG
+  // et le plan des rues restent ainsi ceux du carnet régional d’origine.
+  const emplacementLocal=document.createComment("Carnet de route");
+  panneau.before(emplacementLocal);
+  function ouvrirInternational(hote, contexte) {
+    if (international===contexte) {
+      if (!actif) {actif=true; dessiner();}
+      return;
+    }
+    charger();
+    if (!international) {
+      suspendreLectureDoc();
+      memoireLocale={actif,documentaire,depart,port,index,pointActif,zoomPoint,position,axeCourant,fractionCourante,
+        suivi:suivi.checked,etatDoc,tempsDoc};
+      hote.prepend(panneau);
+      panneau.querySelector(".atlas-local-legende").append(id("dm-legende-partenaire"),id("dm-legende-liaison"));
+    }
+    international=contexte;
+    documentaire=null;
+    donnees={...donneesRoutesCarte,points:contexte.points};
+    depart=contexte.choix.origine; port=contexte.choix.port;
+    actif=true; panneau.hidden=false; position=null; dernierLieuAnnonce=undefined;
+    suivi.checked=true; suivi.disabled=false; suivi.closest("label").hidden=false;
+    id("atlas-doc-commandes").hidden=true;
+    id("atlas-local-statut").hidden=true;
+    preparer();
+  }
+  function avancerInternational(axe,fraction) {
+    if (!international || !actif) return;
+    // Dans la vue mondiale les formalités A3 se déroulent au départ et A4
+    // parcourt le corridor entier. Sans port imposé, A4 reste au départ.
+    const geographique=axe<=3 || (axe===4 && !port) ? 1 : axe;
+    suivrePosition(geographique,fraction);
+  }
+  function actualiserLegendeInternationale(commerce) {
+    const hote=panneau.parentElement;
+    hote.classList.toggle("en-liaison",commerce);
+    id("dm-commerce").hidden=!commerce;
+    id("dm-legende-liaison").hidden=!commerce;
+    id("dm-legende-partenaire").hidden=!commerce || Boolean(international.choix.pointArrivee);
+    if (!commerce) return;
+    id("dm-precision").textContent=section.precision;
+    const sources=id("dm-wits"), ligne=international.choix.observations?.[0];
+    sources.replaceChildren();
+    if (ligne) {
+      const a=document.createElement("a");
+      a.href="https://wits.worldbank.org/trade/comtrade/en/country/ZAR/year/"+ligne.year+"/tradeflow/Exports/partner/ALL/product/"+ligne.code;
+      a.target="_blank"; a.rel="noopener"; a.textContent="WITS · déclaration commerciale";
+      sources.append(" · ",a);
+    }
+  }
+  function fermerInternational() {
+    if (!international) return;
+    const local=memoireLocale;
+    international=null; memoireLocale=null;
+    for (const nom of ["dm-legende-partenaire","dm-legende-liaison"]) {
+      const item=id(nom); item.hidden=true; panneau.parentElement.append(item);
+    }
+    emplacementLocal.after(panneau);
+    donnees=donneesRoutesCarte;
+    actif=local.actif; documentaire=local.documentaire;
+    depart=departSelectionne(); port=formulaire.elements.port_transit.value;
+    const memeTrajet=depart===local.depart && port===local.port;
+    parcours=null; section=null; position=null; dernierLieuAnnonce=undefined;
+    suivi.checked=memeTrajet?local.suivi:!documentaire;
+    suivi.disabled=Boolean(documentaire); suivi.closest("label").hidden=Boolean(documentaire);
+    id("atlas-doc-commandes").hidden=!documentaire;
+    id("atlas-local-statut").hidden=!documentaire;
+    panneau.hidden=!actif;
+    axeCourant=memeTrajet?local.axeCourant:1;
+    fractionCourante=memeTrajet?local.fractionCourante:0;
+    if (actif) {
+      preparer(memeTrajet?local.index:0);
+      if (memeTrajet) {
+        pointActif=local.pointActif; zoomPoint=local.zoomPoint;
+        position=local.position; etatDoc=local.etatDoc; tempsDoc=local.tempsDoc;
+        if (documentaire) commandesDoc();
+        mettreFiche(); dessiner();
+      }
+    } else {
+      document.dispatchEvent(new CustomEvent("atlas-repere",{detail:null}));
+    }
+  }
+  window.carnetInternational={ouvrir:ouvrirInternational,avancer:avancerInternational,fermer:fermerInternational,
+    suspendre() {if (international) actif=false;}};
   function mode(detail,cle,routeDocumentaire=null,indexInitial=null) {
+    window.carnetInternational?.fermer();
     actif=detail;
     if (!detail || documentaire !== routeDocumentaire) suspendreLectureDoc();
     if(documentaire!==routeDocumentaire) {
@@ -4113,7 +4212,7 @@ chargerExemple("cuivre");
   id("atlas-local-suivant").addEventListener("click",()=>{suivi.checked=false; changerSection(index+1);});
   suivi.addEventListener("change",()=>{
     if(suivi.checked) {
-      zoomPoint=false; window.positionAtlasDetail(axeCourant,fractionCourante);
+      zoomPoint=false; suivrePosition(axeCourant,fractionCourante);
       mettreFiche(); dessiner();
     }
   });
@@ -4127,6 +4226,7 @@ chargerExemple("cuivre");
     if(g) choisirPoint(g.dataset.repere);
   });
   document.addEventListener("lot-modifie",e=>{
+    if (international) return;
     const prochain = e.detail.scenario.port_transit;
     const departChange = depart !== departSelectionne();
     depart = departSelectionne();
@@ -4144,8 +4244,11 @@ chargerExemple("cuivre");
   });
   new ResizeObserver(()=>{if(actif) dessiner();}).observe(carte);
   if(location.hash==="#details-trajet") {
-    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>mode(true),{once:true});
-    else mode(true);
+    const ouvrirDetailLocal = () => {
+      if (!window.destinationMondeActive?.()) mode(true);
+    };
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",ouvrirDetailLocal,{once:true});
+    else ouvrirDetailLocal();
   }
 })();
 
@@ -4422,7 +4525,11 @@ function prevoirAxesMonde(modeles, scenario, delais) {
   let mode = "pret";
   let image = null;
   let instant = null;
-  let mondeEntier = false;
+  let detailActif = location.hash === "#details-trajet";
+  let largeurZoom = 1;
+  let liaison = [];
+  const titresCourts = ["Production", "Contrat", "Douane RDC", "Transport", "Transit", "Douane", "Paiement"];
+  const etatsLecture = {pret: "Prêt", lecture: "En cours", pause: "En pause", termine: "Terminé"};
   let cadre = monde.viewBox;
   let marqueur = null;
 
@@ -4441,10 +4548,16 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     for (const pays of monde.countries) {
       if (!pays.d) continue;
       const forme = svg("path", {d: pays.d, class: "voyage-terre"});
+      forme.dataset.iso = pays.iso3;
+      const titre = svg("title", {});
+      titre.textContent = pays.name;
+      forme.append(titre);
       parId("voyage-terres").append(forme);
       formes.set(pays.iso3, forme);
     }
     formes.get("COD").classList.add("voyage-origine");
+    const paysVisibles = monde.countries.filter(p => formes.has(p.iso3)).sort((a,b) => a.name.localeCompare(b.name,"fr"));
+    for (const pays of paysVisibles) parId("voyage-pays").add(new Option(pays.name, pays.iso3));
   }
 
   function liaisonSchema(debut, fin) {
@@ -4461,7 +4574,7 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     const destination = paysParCode.get(choix.iso3);
     const origine = donneesRoutesCarte.points[choix.origine];
     etapes = [{
-      ...projeter(origine.lon, origine.lat), nom: choix.nomOrigine, role: "Départ du lot",
+      ...projeter(origine.lon, origine.lat), nom: choix.nomOrigine, role: "Départ", pays: "RDC",
       detail: "Ville de départ choisie pour le lot en République démocratique du Congo."
     }];
     troncons = [];
@@ -4469,15 +4582,17 @@ function prevoirAxesMonde(modeles, scenario, delais) {
       const terre = tronconsDepuisDepart(donneesRoutesCarte, choix.port, choix.origine).filter(t => t.mode !== "mer");
       const dernier = terre.at(-1).points.at(-1);
       const escale = donneesRoutesCarte.points[dernier];
-      etapes.push({...projeter(escale.lon, escale.lat), nom: choix.port, role: "Port de transit choisi",
+      etapes.push({...projeter(escale.lon, escale.lat), nom: choix.port, role: "Embarquement", pays: escale.pays,
         detail: "Le corridor terrestre sélectionné rejoint " + choix.port + " (" + escale.pays + "). Le passage de ce lot par ce port relève du scénario."});
       troncons.push(terre.flatMap(t => t.geometrie.map(([lon,lat]) => projeter(lon,lat))));
     }
     const point = choix.pointArrivee ? projeter(choix.pointArrivee.lon, choix.pointArrivee.lat) : destination;
-    const fin = {x: point.x, y: point.y, nom: choix.nom, role: choix.pointArrivee ? "Arrivée du scénario" : "Destination commerciale",
+    const fin = {x: point.x, y: point.y, nom: choix.nom, role: choix.pointArrivee ? "Arrivée maritime" : "Destination", pays: choix.pointArrivee ? "Côte d’Ivoire" : "Partenaire commercial",
       detail: choix.pointArrivee ? "Le point d’arrivée du dossier se trouve au port d’Abidjan." :
         "La RDC déclare des exportations vers ce partenaire. Les valeurs par produit et par année figurent sous la carte."};
-    troncons.push(liaisonSchema(etapes.at(-1), fin));
+    const segmentInternational = liaisonSchema(etapes.at(-1), fin);
+    liaison = segmentInternational.map(p => [p.x / 2.5 - 180, 85 - p.y / 2.5]);
+    troncons.push(segmentInternational);
     etapes.push(fin);
     const traces = parId("voyage-traces");
     traces.replaceChildren();
@@ -4510,15 +4625,20 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     const points = troncons.flatMap(t => t.points);
     const xs = points.map(p => p.x), ys = points.map(p => p.y);
     const gauche = Math.min(...xs), droite = Math.max(...xs), haut = Math.min(...ys), bas = Math.max(...ys);
-    const ratio = mobile.matches ? 1.45 : 1.95;
-    const largeur = Math.max(115, (droite - gauche) * 1.42, (bas - haut) * 1.5 * ratio);
+    const cible = parId("voyage-cadrage").value;
+    const ratio = 900 / 560;
+    let largeur = Math.max(115, (droite - gauche) * 1.38, (bas - haut) * 1.45 * ratio);
+    let centre = {x: (gauche + droite) / 2, y: (haut + bas) / 2};
+    if (cible === "monde") {
+      largeur = monde.viewBox[2];
+      centre = {x: monde.viewBox[0] + largeur / 2, y: monde.viewBox[1] + monde.viewBox[3] / 2};
+    } else if (cible.startsWith("repere-")) {
+      centre = etapes[Number(cible.slice(7))];
+      largeur = 125;
+    }
     const hauteur = largeur / ratio;
-    const x = (gauche + droite - largeur) / 2;
-    const y = (haut + bas - hauteur) / 2;
-    cadre = mondeEntier ? monde.viewBox : [x, y, largeur, hauteur];
+    cadre = [centre.x - largeur / 2, centre.y - hauteur / 2, largeur, hauteur];
     carte.setAttribute("viewBox", cadre.join(" "));
-    parId("voyage-cadrage").textContent = mondeEntier ? "Cadrer sur le parcours" : "Voir le monde entier";
-    parId("voyage-cadrage").setAttribute("aria-pressed", String(mondeEntier));
     dessinerReperes();
   }
 
@@ -4564,8 +4684,12 @@ function prevoirAxesMonde(modeles, scenario, delais) {
       groupe.append(label);
     });
     marqueur = svg("g", {});
-    marqueur.append(svg("circle", {r: rayon * 1.6, fill: "none", stroke: "#183f34", "stroke-width": rayon * .35}),
-      svg("circle", {r: rayon * .54, fill: "#dbef72", stroke: "#1b473a", "stroke-width": rayon * .24}));
+    marqueur.append(svg("circle", {r: rayon * 1.8, fill: "#fff8e8", stroke: "#175849", "stroke-width": rayon * .32}));
+    const type = axeCourant === 4 && choix.port && paquet.international.corridors[choix.origine]?.[choix.port]?.mode === "route" ? "truck" : "crate";
+    const dessin = axeCourant === 7 ? parId("courrier") : document.querySelector('#cargo [data-veh="' + type + '"]');
+    const icone = svg("g", {transform: "scale(" + rayon * .17 + ")"});
+    icone.append(...[...dessin.children].map(noeud => noeud.cloneNode(true)));
+    marqueur.append(icone);
     parId("voyage-position").replaceChildren(marqueur);
     deplacer();
   }
@@ -4636,6 +4760,7 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     const corps = parId("voyage-resultats");
     corps.replaceChildren();
     const nb = resultats.filter(r => Number.isFinite(r.prevision)).length;
+    parId("voyage-compteur").textContent = nb + " / 7";
     parId("voyage-resume-journal").textContent = choix.nomOrigine + " → " + choix.nom + " · " +
       nb + " / 7 sorties calculées. Les dates sont affichées au jour civil le plus proche.";
     for (const [i, nom] of nomsAxes.entries()) {
@@ -4660,27 +4785,45 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     const e = etapes[index];
     const r = resultats[axeCourant - 1];
     const debut = axeCourant === 0;
-    parId("voyage-rang").textContent = debut ? "Avant le départ" : "Axe A" + axeCourant + " / 7 · " + e.role;
+    const rang = debut ? "Avant le départ" : (axeCourant <= 3 ? "Modèle A" : "Axe A") + axeCourant + " sur 7";
+    parId("voyage-rang").textContent = rang;
+    parId("voyage-etat").textContent = etatsLecture[mode];
     parId("voyage-lieu").textContent = debut ? "Lot prêt à " + choix.nomOrigine : nomsAxes[axeCourant - 1];
-    parId("voyage-detail").textContent = debut ? "Choisis un axe ou lance la lecture. Le journal présente les sept sorties de ce lot." :
-      axeCourant === 7 ? "Règlement du lot · " + choix.nom : e.nom;
-    parId("voyage-mesure").hidden = debut;
+    parId("voyage-detail").textContent = debut || axeCourant <= 3 ? choix.nomOrigine + " · RDC" :
+      axeCourant === 4 ? (choix.port ? choix.nomOrigine + " → " + choix.port : "Acheminement · port libre") :
+      axeCourant === 5 ? (choix.port || choix.nomOrigine) + " → " + choix.nom : choix.nom;
+    const masse = lireFormulaire().masse_nette_t;
+    parId("voyage-libelle").textContent = debut ? "Masse du lot" : libelles[axeCourant - 1] + " · " + (axeCourant <= 3 ? "prévision" : "scénario");
+    parId("voyage-sortie").textContent = debut ? (Number.isFinite(masse) ? valeurLisible(masse, "t") : "–") : lireSortie(r);
+    parId("voyage-precision-sortie").textContent = r?.date_estimee ? valeurLisible(r.prevision, "j") + " depuis la date du lot" : "";
     parId("voyage-entree").hidden = debut;
-    if (!debut) {
-      parId("voyage-libelle").textContent = libelles[axeCourant - 1];
-      parId("voyage-sortie").textContent = lireSortie(r);
-      parId("voyage-precision-sortie").textContent = r?.date_estimee ? valeurLisible(r.prevision, "j") + " depuis le lot" : "";
-      parId("voyage-entree").textContent = (axeCourant === 1 ? "Masse nette du lot" : "Entrée de A" + (axeCourant - 1)) +
-        " · " + lireEntree(axeCourant);
-    }
-    parId("voyage-methode").textContent = debut ? "A1 à A3 utilisent les modèles du lot. Les dates suivantes dépendent du corridor et des délais du scénario." : baseCalcul(axeCourant);
+    parId("voyage-source-entree").textContent = axeCourant === 1 ? "Masse du lot" : "Entrée reçue de A" + (axeCourant - 1);
+    parId("voyage-valeur-entree").textContent = debut ? "" : lireEntree(axeCourant);
+    let explication;
+    if (debut) explication = "Lance le parcours pour suivre les sept axes en continu. « Étape suivante » permet de les déclencher un par un.";
+    else if (axeCourant <= 3) explication = paquet.modeles[axeCourant - 1].definition;
+    else if (!Number.isFinite(r?.prevision)) explication = "Renseigne les délais manquants dans « Hypothèses de délai du scénario » pour calculer ce jalon et les suivants.";
+    else explication = baseCalcul(axeCourant) + " · " + (axeCourant === 4 ? "Le délai terrestre s’ajoute à la date de sortie de RDC." :
+      axeCourant === 5 ? "Le délai de transit s’ajoute à la date de fin d’acheminement." :
+      axeCourant === 6 ? "Le délai de dédouanement s’ajoute à la date d’arrivée." : "Le règlement peut intervenir avant ou après la mainlevée.");
+    parId("voyage-methode").textContent = explication;
+    parId("voyage-transmission").textContent = debut ? "Premier modèle · A1 Production et lot" :
+      axeCourant === 7 ? "Fin de la chaîne · Paiement estimé" : "Prochaine entrée → A" + (axeCourant + 1) + " · " + nomsAxes[axeCourant];
+    const lien = parId("voyage-lien-axe");
+    lien.hidden = debut;
+    lien.href = "index.html#axe-" + (axeCourant || 1);
+    parId("voyage-annonce").textContent = [rang, parId("voyage-lieu").textContent, parId("voyage-sortie").textContent].join(" · ");
     for (const [i, item] of [...parId("voyage-reperes").children].entries()) {
       if (i === index) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     }
-    for (const [i, bouton] of [...parId("voyage-axes").children].entries()) {
+    for (const [i, li] of [...parId("voyage-axes").children].entries()) {
       const ligne = parId("voyage-resultats").rows[i];
-      bouton.classList.toggle("fait", i + 1 < axeCourant);
+      const bouton = li.querySelector("button");
+      const fait = i + 1 < axeCourant || mode === "termine";
+      li.classList.toggle("fait", fait);
+      li.classList.toggle("actif", i + 1 === axeCourant && !fait);
+      bouton.firstChild.textContent = "A" + (i + 1) + (fait ? " ✓" : "");
       if (i + 1 === axeCourant) {
         bouton.setAttribute("aria-current", "step");
         ligne.setAttribute("aria-current", "step");
@@ -4689,9 +4832,10 @@ function prevoirAxesMonde(modeles, scenario, delais) {
         ligne.removeAttribute("aria-current");
       }
     }
+    parId("voyage-axes").style.setProperty("--avance", fraction);
     dessinerReperes();
     document.dispatchEvent(new CustomEvent("voyage-monde-etat", {detail: {etat: mode, derniere: axeCourant === 7}}));
-    document.dispatchEvent(new CustomEvent("voyage-monde-axe", {detail: {axe: axeCourant, choix}}));
+    document.dispatchEvent(new CustomEvent("voyage-monde-axe", {detail: contexteCarte()}));
   }
 
   function arreter() {
@@ -4715,6 +4859,8 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     instant = maintenant;
     fraction = Math.min(1, fraction + delta * Number(parId("atlas-vitesse").value) / dureeTroncon);
     deplacer();
+    parId("voyage-axes").style.setProperty("--avance", fraction);
+    if (detailActif) document.dispatchEvent(new CustomEvent("voyage-monde-progression", {detail: contexteCarte()}));
     if (fraction >= 1) allerA(axeCourant + 1, "lecture");
     if (mode === "lecture") image = requestAnimationFrame(animer);
   }
@@ -4772,18 +4918,25 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     definirParcours();
     const liste = parId("voyage-reperes");
     liste.replaceChildren(...etapes.map((e, i) => {
-      const li = element("li"), bouton = element("button", e.nom);
+      const groupe = element("div"), bouton = element("button");
       bouton.type = "button";
-      bouton.append(element("small", e.role));
+      const poste = element("span", e.role);
+      poste.className = "atlas-label";
+      bouton.append(poste, element("strong", e.nom), element("small", e.pays));
       const axe = i === 0 ? 1 : i === etapes.length - 1 ? 5 : 4;
       bouton.addEventListener("click", () => allerA(axe, "pause"));
-      li.append(bouton);
-      return li;
+      groupe.append(bouton);
+      return groupe;
     }));
+    const selecteur = parId("voyage-cadrage");
+    while (selecteur.options.length > 2) selecteur.remove(2);
+    etapes.forEach((e, i) => selecteur.add(new Option(e.role + " · " + e.nom, "repere-" + i)));
+    selecteur.value = "parcours";
+    zoomer(1);
+    identifier("");
     index = 0;
     axeCourant = 0;
     fraction = 1;
-    mondeEntier = false;
     const cle = [choix.iso3, choix.origine, choix.port, choix.metal].join("/");
     if (cle !== cleHypotheses) {
       cleHypotheses = cle;
@@ -4793,14 +4946,18 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     cadrer();
     afficherDeclarations();
     allerA(0, "pret");
+    window.choisirVueVoyageMonde(detailActif);
   };
 
   for (const [i, nom] of nomsAxes.entries()) {
     const bouton = element("button");
     bouton.type = "button";
-    bouton.append(element("b", "A" + (i + 1)), element("span", nom));
+    const li = element("li");
+    bouton.setAttribute("aria-label", "A" + (i + 1) + " · " + nom);
+    bouton.append(element("span", "A" + (i + 1)), document.createTextNode(titresCourts[i]));
+    li.append(bouton);
     bouton.addEventListener("click", () => allerA(i + 1, "pause"));
-    parId("voyage-axes").append(bouton);
+    parId("voyage-axes").append(li);
   }
   function recalculer() {
     if (!choix) return;
@@ -4816,124 +4973,112 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     remplirHypotheses();
     recalculer();
   });
-  parId("voyage-cadrage").addEventListener("click", () => {
-    mondeEntier = !mondeEntier;
-    cadrer();
-  });
+  function contexteCarte() {
+    return {axe: axeCourant, choix, etat: mode, fraction, liaison};
+  }
+  window.choisirVueVoyageMonde = detail => {
+    detailActif = Boolean(detail);
+    const ensemble = parId("voyage-ensemble");
+    const carnet = parId("detail-monde");
+    if (ensemble.hidden === detailActif && carnet.hidden === !detailActif) return;
+    ensemble.hidden = detailActif;
+    carnet.hidden = !detailActif;
+    parId("voyage-vue-ensemble").setAttribute("aria-pressed", String(!detailActif));
+    parId("voyage-ouvrir-detail").setAttribute("aria-pressed", String(detailActif));
+    document.dispatchEvent(new CustomEvent("voyage-monde-vue", {detail: {...contexteCarte(), detail: detailActif}}));
+  };
+  parId("voyage-vue-ensemble").addEventListener("click", () => window.choisirVueVoyageMonde(false));
+  parId("voyage-ouvrir-detail").addEventListener("click", () => window.choisirVueVoyageMonde(true));
+
+  function identifier(code) {
+    parId("voyage-terres").querySelector("[data-selectionne]")?.removeAttribute("data-selectionne");
+    formes.get(code)?.setAttribute("data-selectionne", "");
+    parId("voyage-pays").value = code;
+    const pays = paysParCode.get(code);
+    const role = code === "COD" ? "Départ du lot" : code === choix?.iso3 ? "Destination du lot" : "";
+    parId("voyage-identification").textContent = pays ? [pays.name,role].filter(Boolean).join(" · ") : "Tu peux aussi toucher un pays sur la carte.";
+  }
+  parId("voyage-terres").addEventListener("click", e => {if (e.target.dataset.iso) identifier(e.target.dataset.iso);});
+  parId("voyage-pays").addEventListener("change", e => identifier(e.target.value));
+  function zoomer(facteur) {
+    const fenetre = parId("voyage-fenetre");
+    const x = (fenetre.scrollLeft + fenetre.clientWidth / 2) / largeurZoom;
+    const y = (fenetre.scrollTop + fenetre.clientHeight / 2) / largeurZoom;
+    largeurZoom = Math.min(3, Math.max(1,facteur));
+    fenetre.style.setProperty("--largeur-atlas", largeurZoom * 100 + "%");
+    parId("voyage-echelle").textContent = largeurZoom * 100 + " %";
+    parId("voyage-moins").disabled = largeurZoom === 1;
+    parId("voyage-plus").disabled = largeurZoom === 3;
+    fenetre.scrollTo(x * largeurZoom - fenetre.clientWidth / 2, y * largeurZoom - fenetre.clientHeight / 2);
+  }
+  parId("voyage-cadrage").addEventListener("change", () => {zoomer(1); cadrer();});
+  parId("voyage-moins").addEventListener("click", () => zoomer(largeurZoom - .5));
+  parId("voyage-plus").addEventListener("click", () => zoomer(largeurZoom + .5));
   mobile.addEventListener?.("change", cadrer);
 })();
 
+// La vue internationale utilise le même carnet, les mêmes fonds locaux et le même
+// plan des rues que le dossier vers Abidjan. La dernière liaison vient de la carte mondiale.
 (() => {
-  const detail = parId("detail-monde");
-  const menu = parId("dm-troncon");
-  const routes = donneesRoutesCarte;
-  let fond;
-  let choix;
-  let sections = [];
-  let pointActif;
+  const hote = parId("detail-monde");
+  const carnet = window.carnetInternational;
+  const fond = JSON.parse(parId("monde-exportations").textContent);
+  let contexte = null;
+  let cle = null;
 
-  function svg(tag, attrs, parent, texte) {
-    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const [key, value] of Object.entries(attrs)) n.setAttribute(key, value);
-    if (texte) n.textContent = texte;
-    parent.append(n);
-    return n;
-  }
-
-  function dessiner(section) {
-    const carte = parId("dm-carte");
-    carte.replaceChildren();
-    const coords = section.geometrie;
-    const lon = coords.map(p => p[0]), lat = coords.map(p => p[1]);
-    const x0 = (Math.min(...lon) + Math.max(...lon)) / 2, y0 = (Math.min(...lat) + Math.max(...lat)) / 2;
-    const cos = Math.cos(y0 * Math.PI / 180);
-    const scale = Math.min(490 / Math.max(.12, (Math.max(...lon) - Math.min(...lon)) * cos),
-                          170 / Math.max(.12, Math.max(...lat) - Math.min(...lat)));
-    const xy = ([x,y]) => [345 + (x - x0) * cos * scale, 130 - (y - y0) * scale];
-    const chemin = points => "M" + points.map(p => xy(p).map(v => v.toFixed(1)).join(",")).join("L");
-    const va = [x0 - 345 / (scale*cos), y0 - 130 / scale, x0 + 345 / (scale*cos), y0 + 130 / scale];
-    const lande = (f, couleur, bord) => {
-      if (!f.bbox || f.bbox[2] < va[0] || f.bbox[0] > va[2] || f.bbox[3] < va[1] || f.bbox[1] > va[3]) return;
-      const geo = f.geometry;
-      const rings = geo.type === "Polygon" ? geo.coordinates : geo.type === "MultiPolygon" ? geo.coordinates.flat() : [];
-      if (rings.length) svg("path", {d:rings.map(p => chemin(p)+"Z").join(" "), fill:couleur, stroke:bord, "stroke-width":1, "fill-rule":"evenodd"}, carte);
-    };
-    fond ??= JSON.parse(parId("fond-detail").textContent);
-    for (const p of fond.pays) lande(p, p.code === "COD" ? "#d4e4c4" : "#e6e8d6", "#91a59a");
-    for (const p of fond.provinces) lande(p, "none", "#b5c2b4");
-    if (coords.length > 1) svg("path", {d:chemin(coords), fill:"none", stroke:"#096652", "stroke-width":3, "stroke-linecap":"round"}, carte);
-    for (const id of section.points) {
-      const p = routes.points[id], [x,y] = xy([p.lon,p.lat]), actif = id === pointActif;
-      svg("circle", {cx:x,cy:y,r:actif?6:4,fill:actif?"#a34923":"#125e4b",stroke:"white","stroke-width":1.7},carte);
-    }
-    // À chaque échelle, les points intermédiaires restent identifiables depuis la liste.
-    for (const id of new Set([section.points[0], section.points.at(-1), pointActif])) {
-      const p = routes.points[id], [x,y] = xy([p.lon,p.lat]);
-      const active = id === pointActif;
-      if (!active) {
-        const selection = routes.points[pointActif], [ax,ay] = xy([selection.lon,selection.lat]);
-        if (Math.abs(ax-x)<85 && Math.abs(ay-y)<18) continue;
-      }
-      svg("text", {x:Math.max(65,Math.min(625,x)),y:y+(active?-11:18),"text-anchor":"middle",fill:"#193d31",
-        stroke:"#f8fbf3","stroke-width":3,"paint-order":"stroke","font-size":14,"font-weight":700},carte,p.nom);
-    }
-  }
-
-  function choisirPoint(id, section) {
-    pointActif = id;
-    const p = routes.points[id];
-    parId("dm-repere").textContent = p.nom + " · " + p.pays + ". " + (p.detail || "");
-    for (const b of parId("dm-points").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.value === id));
-    dessiner(section);
-  }
-
-  function afficher() {
-    if (!choix || !detail.open) return;
-    const section = sections[menu.selectedIndex];
-    const commerce = !section;
-    parId("dm-carte").toggleAttribute("hidden", commerce);
-    parId("dm-points").replaceChildren();
-    parId("dm-repere").textContent = "";
-    parId("dm-titre").textContent = section ? section.nom : "Liaison vers " + choix.nom;
-    if (commerce) {
-      parId("dm-infos").textContent = [choix.port || choix.nomOrigine, choix.nom].join(" → ");
-      parId("dm-maillage").textContent = "Le segment international est schématique. Le port commercial d’arrivée, les escales et le transporteur ne sont pas documentés pour ce lot.";
-    } else {
-      parId("dm-infos").textContent = [section.route, Number.isFinite(section.distance_km) ? nombre(section.distance_km,0) + " km" : "Distance non renseignée"].filter(Boolean).join(" · ");
-      parId("dm-maillage").textContent = section.precision || "Le tracé situe les points de passage du corridor dans leur ordre de parcours.";
-      for (const id of section.points) {
-        const li = element("li"), b = element("button", routes.points[id].nom);
-        b.type = "button"; b.value = id; b.addEventListener("click", () => choisirPoint(id, section));
-        li.append(b); parId("dm-points").append(li);
-      }
-      choisirPoint(section.points[0], section);
-    }
-    const liens = commerce ? (choix.observations.length ? [{nom:"WITS · exportations par pays et par produit",url:"https://wits.worldbank.org/trade/comtrade/en/country/ZAR/year/"+choix.observations[0].year+"/tradeflow/Exports/partner/ALL/product/"+choix.observations[0].code}] : []) :
-      routes.sources.filter(s => !s.port || s.port === choix.port);
-    parId("dm-sources").closest("details").hidden = !liens.length;
-    parId("dm-sources").replaceChildren(...liens.map(s => {
-      const li = element("li"), lien = element("a", s.nom); lien.href = s.url; lien.target = "_blank"; lien.rel = "noopener";
-      li.append(lien); return li;
-    }));
-  }
-
-  document.addEventListener("voyage-monde-axe", e => {
-    const suivant = e.detail.choix;
-    if (!suivant) return;
-    if (choix && choix.iso3 === suivant.iso3 && choix.port === suivant.port && choix.origine === suivant.origine && choix.metal === suivant.metal) return;
-    choix = suivant;
+  function preparer(choix, liaison) {
+    const routes = donneesRoutesCarte;
+    const terrestres = choix.port
+      ? tronconsDepuisDepart(routes, choix.port, choix.origine).filter(t => t.mode !== "mer")
+      : [];
+    const depart = terrestres.at(-1)?.points.at(-1) || choix.origine;
+    const fin = choix.pointArrivee ? "abidjan" : "partenaire-" + choix.iso3;
+    const [lon, lat] = liaison.at(-1);
+    const precision = choix.pointArrivee
+      ? "La liaison schématique relie le transit au port d’Abidjan choisi pour ce scénario. Les escales et la route du navire restent inconnues."
+      : "Cette liaison schématique relie le départ au pays partenaire déclaré. Le lieu de livraison, les escales et le parcours international précis restent inconnus.";
     const origine = routes.points[choix.origine];
-    sections = choix.port ? tronconsDepuisDepart(routes, choix.port, choix.origine).filter(t => t.mode !== "mer") :
-      [{nom:"Départ à " + origine.nom, route:"Départ en RDC", points:[choix.origine], geometrie:[[origine.lon,origine.lat]],
-        precision:"Choisis un port de transit pour examiner les tronçons terrestres d’un corridor."}];
-    menu.replaceChildren(...[...sections.map(t => t.nom), "Liaison vers " + choix.nom].map((nom,i) => new Option((i+1) + " · " + nom, String(i))));
-    parId("detail-monde-resume").textContent = (choix.port || choix.nomOrigine) + " → " + choix.nom;
-    afficher();
-  });
-  menu.addEventListener("change", afficher);
-  detail.addEventListener("toggle", afficher);
-  parId("voyage-ouvrir-detail").addEventListener("click", () => {
-    detail.open = true; afficher(); detail.scrollIntoView({block:"start"}); menu.focus({preventScroll:true});
+    const locaux = terrestres.length ? terrestres : [{
+      id:"depart-" + choix.origine, nom:"Départ à " + origine.nom, mode:"depart", axe:1,
+      points:[choix.origine], geometrie:[[origine.lon, origine.lat]], route:"Point de départ du lot",
+      precision:"Choisis un port de transit pour suivre les tronçons terrestres avant la liaison internationale."
+    }];
+    const sections = [...locaux, {
+      id:"destination-" + choix.iso3, nom:routes.points[depart].nom + " → " + choix.nom,
+      mode:"commerce", route:"Liaison schématique", axe:5, points:[depart, fin], geometrie:liaison, precision
+    }];
+    const points = choix.pointArrivee ? routes.points : {...routes.points, [fin]:{
+      nom:choix.nom, pays:"", lon, lat, type:"partenaire",
+      detail:"Le repère situe le pays ou territoire partenaire. Son emplacement est indicatif."
+    }};
+    return {choix, sections, points, fond};
+  }
+
+  function synchroniser(e) {
+    const {choix, liaison, axe = 0, fraction = 0} = e.detail;
+    if (!choix) {
+      contexte = null;
+      cle = null;
+      carnet.fermer();
+      return;
+    }
+    if (hote.hidden) {
+      carnet.suspendre();
+      return;
+    }
+    const signature = [choix.origine, choix.port, choix.iso3, choix.metal].join("/");
+    if (cle !== signature) {
+      if (!liaison?.length) return;
+      contexte = preparer(choix, liaison);
+      cle = signature;
+    }
+    carnet.ouvrir(hote, contexte);
+    carnet.avancer(axe, mouvementReduit.matches ? 1 : fraction);
+  }
+  document.addEventListener("voyage-monde-vue", synchroniser);
+  document.addEventListener("voyage-monde-axe", synchroniser);
+  document.addEventListener("voyage-monde-progression", e => {
+    if (contexte && !hote.hidden) carnet.avancer(e.detail.axe, mouvementReduit.matches ? 1 : e.detail.fraction);
   });
 })();
 
@@ -5004,6 +5149,9 @@ function prevoirAxesMonde(modeles, scenario, delais) {
       destination = "";
     }
     const monde = auMonde();
+    const mondePrecedent = panneau.classList.contains("en-monde");
+    const detailLocal = parId("atlas-mode-detail").getAttribute("aria-pressed") === "true";
+    const detailInternational = parId("voyage-ouvrir-detail").getAttribute("aria-pressed") === "true";
     const nom = portRegional ? "Abidjan" : donnees.partners[destination];
     const origine = departSelectionne();
     const nomOrigine = donneesRoutesCarte.points[origine].nom;
@@ -5027,6 +5175,7 @@ function prevoirAxesMonde(modeles, scenario, delais) {
       window.afficherVoyageMonde(nom ? {iso3: destination, nom, origine, nomOrigine, metal,
         observations: partenaires.get(destination) || [], produits: donnees.products, port: transit.value || null,
         pointArrivee: portRegional ? donneesRoutesCarte.points.abidjan : null} : null);
+      if (nom && !mondePrecedent) window.choisirVueVoyageMonde(detailLocal || location.hash === "#details-trajet");
       parId("lecture").disabled = !nom;
       if (!nom) {
         parId("texte-lecture").textContent = "Lancer le parcours";
@@ -5036,6 +5185,9 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     } else {
       window.afficherVoyageMonde(null);
       const doc = window.corridorDocumentaireActif();
+      if (mondePrecedent && !doc && detailLocal !== detailInternational) {
+        parId(detailInternational ? "atlas-mode-detail" : "atlas-mode-ensemble").click();
+      }
       const fin = destination === "PORT" ? (doc === "Beira" ? "Mozambique" : "Angola") : "Côte d’Ivoire";
       parId("cap-trajet").textContent = "RDC → " + fin;
       parId("serie-visible").textContent = doc ? "Corridor documentaire" : paquet.validation.n_total + " " + portee;
@@ -5048,14 +5200,24 @@ function prevoirAxesMonde(modeles, scenario, delais) {
   function choisirDestination(valeur) {
     if (etat === "lecture") mettreEnPause();
     window.suspendreLectureDocumentaire?.();
+    const etaitInternational = auMonde();
+    const doc = window.corridorDocumentaireActif();
+    const portChoisi = etaitInternational ? transit.value : (portDocumentaire(doc) || formulaire.elements.port_transit.value);
     destination = valeur;
     portRegional = "";
-    const doc = window.corridorDocumentaireActif();
-    if (destination === "PORT" && !["Lobito", "Beira"].includes(doc)) {
-      const port = portDocumentaire(doc) || (transit.value === "Beira" ? "Beira" : "Lobito");
-      window.ouvrirAtlasDocumentaire(port);
-    } else if (destination === "CIV" && ["Lobito", "Beira"].includes(doc)) {
-      window.ouvrirAtlasDocumentaire(doc + "-Abidjan");
+    if (destination === "PORT") {
+      const port = ["Lobito", "Beira"].includes(portChoisi) ? portChoisi : "Lobito";
+      if (doc !== port) window.ouvrirAtlasDocumentaire(port);
+    } else if (destination === "CIV") {
+      if (regionaux.includes(portChoisi)) portRegional = portChoisi;
+      else if (["Lobito", "Beira"].includes(portChoisi)) {
+        if (doc !== portChoisi + "-Abidjan") window.ouvrirAtlasDocumentaire(portChoisi + "-Abidjan");
+      } else {
+        if (doc) window.revenirAuTrajetPrevu();
+        if (portChoisi) formulaire.elements.port_transit.value = portChoisi;
+      }
+    } else if (!etaitInternational) {
+      transit.value = portChoisi;
     }
     reinitialiser();
   }
@@ -5167,15 +5329,20 @@ function prevoirAxesMonde(modeles, scenario, delais) {
     }
     editeur.hidden = !edition;
     formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
-    if (id === "parametres" || id === "journal") parId(id).open = true;
-    if (id === "details-trajet" && !window.destinationMondeActive() && !window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
+    const journal = window.destinationMondeActive() ? parId("voyage-journal") : parId("journal");
+    if (id === "parametres") parametres.open = true;
+    if (id === "journal") journal.open = true;
+    if (id === "details-trajet") {
+      if (window.destinationMondeActive()) window.choisirVueVoyageMonde(true);
+      else if (!window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
+    }
     for (const lien of liens) {
       if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
       else lien.removeAttribute("aria-current");
     }
     active = vue;
     if (defiler) {
-      const cible = Object.hasOwn(destination, id) ? parId(id) : nav;
+      const cible = id === "journal" ? journal : Object.hasOwn(destination, id) ? parId(id) : nav;
       cible.scrollIntoView({block: "start", behavior: "instant"});
     }
   }
