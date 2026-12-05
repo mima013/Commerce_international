@@ -7,12 +7,23 @@
   const panneau = document.querySelector(".panel.parcours");
   const attente = parId("destination-attente");
   const periode = [...donnees.years].sort().join("–");
+  const regionaux = donneesRoutesCarte.ports_regionaux;
+  const groupeRegional = document.createElement("optgroup");
+  groupeRegional.label = "Vers Abidjan · scénario de durée";
+  for (const port of regionaux) {
+    const arrivee = donneesRoutesCarte.corridors[port].at(-1).points.at(-1);
+    const nomPays = donneesRoutesCarte.points[arrivee].pays;
+    transit.querySelector("optgroup").append(new Option("Via " + port + " · " + nomPays, port));
+    groupeRegional.append(new Option("Via " + port + " → Abidjan", "regional:" + port));
+  }
+  trajetLocal.append(groupeRegional);
+  let portRegional = "";
   let destination = "CIV";
   let metal = "";
   let partenaires = new Map();
 
   function auMonde() {
-    return destination !== "CIV" && destination !== "PORT";
+    return Boolean(portRegional) || (destination !== "CIV" && destination !== "PORT");
   }
   window.destinationMondeActive = auMonde;
 
@@ -48,13 +59,13 @@
   }
 
   function presenter() {
-    if (destination && auMonde() && !partenaires.has(destination)) {
+    if (destination && destination !== "CIV" && auMonde() && !partenaires.has(destination)) {
       attente.textContent = "Aucune exportation de " + metal + " vers cette destination (" + donnees.partners[destination] +
         ") dans les déclarations de " + periode + ". Choisis un pays de destination pour ce métal.";
       destination = "";
     }
     const monde = auMonde();
-    const nom = donnees.partners[destination];
+    const nom = portRegional ? "Abidjan" : donnees.partners[destination];
     const origine = departSelectionne();
     const nomOrigine = donneesRoutesCarte.points[origine].nom;
     pays.value = destination;
@@ -62,8 +73,9 @@
     panneau.querySelector(".scene").hidden = monde;
     parId("titre-corridor").hidden = monde;
     parId("titre-trajet-monde").hidden = !monde;
-    trajetLocal.closest("label").hidden = monde;
-    transit.closest("label").hidden = !monde;
+    trajetLocal.closest("label").hidden = monde && !portRegional;
+    transit.closest("label").hidden = !monde || Boolean(portRegional);
+    if (portRegional) trajetLocal.value = "regional:" + portRegional;
     transit.disabled = monde && !nom;
     parId("journal").hidden = monde;
     parId("etapes").hidden = monde;
@@ -72,9 +84,10 @@
       const libelle = nom || "Destination à choisir";
       parId("titre-trajet-monde").textContent = [nomOrigine, nom && transit.value, libelle].filter(Boolean).join(" → ");
       parId("cap-trajet").textContent = "RDC → " + libelle;
-      parId("serie-visible").textContent = "Exportations déclarées · " + periode;
+      parId("serie-visible").textContent = portRegional ? "Scénario pédagogique" : "Exportations déclarées · " + periode;
       window.afficherVoyageMonde(nom ? {iso3: destination, nom, origine, nomOrigine, metal,
-        observations: partenaires.get(destination), produits: donnees.products, port: transit.value || null} : null);
+        observations: partenaires.get(destination) || [], produits: donnees.products, port: transit.value || null,
+        pointArrivee: portRegional ? donneesRoutesCarte.points.abidjan : null} : null);
       parId("lecture").disabled = !nom;
       if (!nom) {
         parId("texte-lecture").textContent = "Lancer le parcours";
@@ -97,6 +110,7 @@
     if (etat === "lecture") mettreEnPause();
     window.suspendreLectureDocumentaire?.();
     destination = valeur;
+    portRegional = "";
     const doc = window.corridorDocumentaireActif();
     if (destination === "PORT" && !["Lobito", "Beira"].includes(doc)) {
       const port = portDocumentaire(doc) || (transit.value === "Beira" ? "Beira" : "Lobito");
@@ -109,9 +123,18 @@
 
   window.retablirDestinationModelee = () => {
     destination = "CIV";
+    portRegional = "";
     window.afficherVoyageMonde(null);
   };
   pays.addEventListener("change", () => choisirDestination(pays.value));
+  trajetLocal.addEventListener("change", e => {
+    const port = regionaux.find(n => trajetLocal.value === "regional:" + n);
+    if (!port) {portRegional = ""; return;}
+    e.stopImmediatePropagation();
+    window.suspendreLectureDocumentaire?.();
+    destination = "CIV"; portRegional = port; transit.value = port;
+    reinitialiser();
+  }, true);
   transit.addEventListener("change", presenter);
   document.addEventListener("lot-modifie", e => {
     changerMetal(e.detail.scenario.produit);
@@ -136,7 +159,8 @@
   function restaurerAdresse(initialisation) {
     const params = new URLSearchParams(location.search);
     const iso = params.get("destination");
-    if (!Object.hasOwn(donnees.partners, iso)) {
+    const versAbidjan = iso === "CIV" && regionaux.includes(params.get("transit"));
+    if (!Object.hasOwn(donnees.partners, iso) && !versAbidjan) {
       if (initialisation) {
         changerMetal(lireFormulaire().produit);
         presenter();
@@ -152,6 +176,7 @@
     const port = [...transit.options].find(o => o.value === params.get("transit"))?.value || "";
     if (iso === destination && metal === metalDemande && depart === departSelectionne() && port === transit.value) return;
     destination = iso;
+    portRegional = versAbidjan ? port : "";
     if (formulaire.elements.produit.value !== paquet.exemples[metalDemande].produit) {
       if (initialisation) remplirParametres(paquet.exemples[metalDemande]);
       else formulaire.elements.produit.value = paquet.exemples[metalDemande].produit;

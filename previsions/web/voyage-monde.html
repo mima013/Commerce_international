@@ -3,6 +3,7 @@
     <figure class="voyage-figure">
       <div class="voyage-carte-outils">
         <strong>Carte du parcours</strong>
+        <button type="button" id="voyage-ouvrir-detail" aria-controls="detail-monde">Détail du trajet</button>
         <button type="button" id="voyage-cadrage" aria-pressed="false">Voir le monde entier</button>
       </div>
       <svg id="voyage-carte" role="img" aria-labelledby="voyage-carte-titre voyage-carte-description">
@@ -11,10 +12,10 @@
       </svg>
       <figcaption>
         <div class="voyage-legende">
-          <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i>Corridor choisi</span>
-          <span><i class="voyage-trait-flux"></i>Liaison commerciale schématique</span>
+          <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i><span id="voyage-type-corridor">Corridor choisi</span></span>
+          <span><i class="voyage-trait-flux"></i><span id="voyage-type-flux">Liaison commerciale schématique</span></span>
         </div>
-        <p>Le repère situe le pays ou territoire déclaré. Le lieu de livraison et le trajet international précis restent inconnus.</p>
+        <p id="voyage-carte-note">Le repère situe le pays ou territoire déclaré. Le lieu de livraison et le trajet international précis restent inconnus.</p>
         <p class="voyage-sources">Fond de carte · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="voyage-source-route" hidden> · Tracés terrestres · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a></span></p>
       </figcaption>
     </figure>
@@ -24,10 +25,33 @@
         <h3 id="voyage-lieu"></h3>
         <p id="voyage-detail"></p>
       </div>
+      <div id="voyage-mesure" class="mesure" hidden><span id="voyage-libelle"></span><strong id="voyage-sortie"></strong><span id="voyage-precision-sortie"></span></div>
+      <p id="voyage-entree" class="voyage-entree" hidden></p>
       <ol id="voyage-reperes" aria-label="Étapes du parcours"></ol>
-      <p class="voyage-precision">Les délais du lot sont modélisés sur les corridors vers Abidjan via Durban ou Dar es Salaam. Ce scénario international illustre les étapes géographiques.</p>
+      <p id="voyage-methode" class="voyage-precision"></p>
     </aside>
   </div>
+  <nav class="voyage-axes" id="voyage-axes" aria-label="Choisir un axe du scénario"></nav>
+  <!--DETAIL-MONDE-->
+  <details id="voyage-hypotheses" class="voyage-outil" open>
+    <summary>Hypothèses de délai du scénario</summary>
+    <p id="voyage-basis"></p>
+    <div class="voyage-delais">
+      <label>A4 · Acheminement jusqu’au transit (j)<input type="number" min="0" step="any" id="voyage-acheminement"></label>
+      <label>A5 · Transit international (j)<input type="number" min="0" step="any" id="voyage-transit"></label>
+      <label>A6 · Dédouanement (j)<input type="number" min="0" step="any" id="voyage-douane"></label>
+      <label>A7 · Écart paiement–mainlevée (j)<input type="number" step="any" id="voyage-paiement"></label>
+    </div>
+    <p id="voyage-hypotheses-aide">Les valeurs proposées pour A5 à A7 sont des médianes des expéditions simulées de référence vers Abidjan. Remplace-les par les délais de ton scénario. Les dates se recalculent à partir de la sortie de l’axe précédent. Un écart de paiement négatif simule un règlement avant la mainlevée.</p>
+    <button id="voyage-reference" type="button" hidden>Utiliser le délai terrestre de référence</button>
+    <button id="voyage-reinitialiser-delais" type="button">Rétablir les hypothèses initiales</button>
+  </details>
+  <details id="voyage-journal" class="voyage-outil" open>
+    <summary>Journal des prévisions par axe</summary>
+    <p id="voyage-resume-journal"></p>
+    <p class="alerte" id="voyage-erreur" role="alert"></p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Axe du scénario</th><th scope="col">Entrée reçue</th><th scope="col">Sortie estimée</th><th scope="col">Base du calcul</th></tr></thead><tbody id="voyage-resultats"></tbody></table></div>
+  </details>
   <details class="voyage-commerce">
     <summary id="voyage-intitule-commerce">Exportations déclarées vers cette destination</summary>
     <p>Le choix du pays repose sur le métal du lot. Les lignes ci-dessous précisent sous quelles formes la RDC l’a exporté vers ce partenaire. Les montants et les masses portent sur toutes les expéditions de l’année.</p>

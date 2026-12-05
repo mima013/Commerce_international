@@ -42,3 +42,22 @@
   .voyage-fiche {border-top:1px solid var(--bord);border-left:0}
   #voyage-carte {aspect-ratio:1.45}
 }
+.voyage-entree {margin-top:.5rem;padding:.5rem 0;color:var(--vert);font-weight:650}
+.voyage-axes {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;border-top:1px solid var(--bord);padding:.7rem}
+.voyage-axes button {min-height:46px;text-align:left;border:0;border-top:3px solid #c7d6cb;background:transparent;padding:.4rem .35rem;font-size:.82rem;color:var(--secondaire)}
+.voyage-axes button b,.voyage-axes button span {display:block}
+.voyage-axes button[aria-current] {background:#eaf2dd;border-color:#286849;color:#164c36}
+.voyage-axes button.fait {border-color:#498469}
+.voyage-outil {padding:.85rem clamp(1rem,2vw,1.8rem);border-top:1px solid var(--bord)}
+.voyage-outil summary {font-weight:750;color:var(--vert);cursor:pointer}
+.voyage-outil p {font-size:.88rem;color:var(--secondaire);margin:.5rem 0}
+.voyage-outil .alerte {color:#763a1d}
+.voyage-delais {margin:.65rem 0;display:grid;gap:.5rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.voyage-delais label {display:grid;gap:.2rem;font-size:.85rem;font-weight:650}
+.voyage-delais input {min-width:0;width:100%;border:1px solid #a8bcb0;border-radius:.5rem;background:white;padding:.4rem .6rem;font:inherit}
+.voyage-outil button {margin:.15rem .4rem .15rem 0;border:1px solid #b0c2b8;border-radius:.4rem;padding:.3rem .55rem;color:var(--vert);background:white;font:600 .85rem var(--sans)}
+.voyage-outil table {width:100%;font-size:.89rem}
+#voyage-resultats th {text-align:left;font-size:.87rem;color:var(--encre)}
+#voyage-resultats tr[aria-current] {background:#edf5e7}
+#voyage-resultats td small {display:block;color:var(--secondaire)}
+@media(max-width:680px){.voyage-axes {grid-template-columns:repeat(4,minmax(0,1fr))}.voyage-outil table {min-width:540px}}

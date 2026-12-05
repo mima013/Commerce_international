@@ -9,7 +9,17 @@
   let choix = null;
   let etapes = [];
   let troncons = [];
-  let index = 0;
+  let index = 0; // repère géographique courant
+  let axeCourant = 0;
+  let resultats = [];
+  let cleHypotheses = "";
+  let delaisInitiaux = {};
+  const nomsDelais = ["acheminement", "transit", "douane", "paiement"];
+  const nomsAxes = ["Production et lot", "Contrat et prix", "Formalités RDC", "Transport terrestre",
+    "Transit international", "Douane à destination", "Clôture financière"];
+  const libelles = ["Métal contenu", "Valeur facturée", "Sortie autorisée de RDC", "Fin de l’acheminement terrestre",
+    "Arrivée à destination", "Mainlevée estimée", "Paiement estimé"];
+  const unites = ["t", "USD", "j", "j", "j", "j", "j"];
   let fraction = 0;
   let mode = "pret";
   let image = null;
@@ -65,8 +75,10 @@
         detail: "Le corridor terrestre sélectionné rejoint " + choix.port + " (" + escale.pays + "). Le passage de ce lot par ce port relève du scénario."});
       troncons.push(terre.flatMap(t => t.geometrie.map(([lon,lat]) => projeter(lon,lat))));
     }
-    const fin = {x: destination.x, y: destination.y, nom: choix.nom, role: "Destination commerciale",
-      detail: "La RDC déclare des exportations vers ce partenaire. Les valeurs par produit et par année figurent sous la carte."};
+    const point = choix.pointArrivee ? projeter(choix.pointArrivee.lon, choix.pointArrivee.lat) : destination;
+    const fin = {x: point.x, y: point.y, nom: choix.nom, role: choix.pointArrivee ? "Arrivée du scénario" : "Destination commerciale",
+      detail: choix.pointArrivee ? "Le point d’arrivée du dossier se trouve au port d’Abidjan." :
+        "La RDC déclare des exportations vers ce partenaire. Les valeurs par produit et par année figurent sous la carte."};
     troncons.push(liaisonSchema(etapes.at(-1), fin));
     etapes.push(fin);
     const traces = parId("voyage-traces");
@@ -78,10 +90,19 @@
       traces.append(svg("path", {d: "M" + points.map(p => p.x.toFixed(2) + "," + p.y.toFixed(2)).join(" "), class: classe}));
       return {points, longueurs};
     });
-    parId("voyage-legende-terre").hidden = !choix.port;
+    const legendeTerre = parId("voyage-legende-terre");
+    legendeTerre.hidden = !choix.port;
+    if (choix.port) {
+      const incomplet = paquet.international.corridors[choix.origine]?.[choix.port]?.distance_indicative;
+      parId("voyage-type-corridor").textContent = incomplet ? "Corridor choisi · tracé en partie indicatif" : "Corridor choisi";
+    }
     parId("voyage-source-route").hidden = !choix.port;
     parId("voyage-carte-titre").textContent = etapes.map(e => e.nom).join(" → ");
-    parId("voyage-carte-description").textContent = choix.port
+    parId("voyage-type-flux").textContent = choix.pointArrivee ? "Liaison internationale schématique" : "Liaison commerciale schématique";
+    parId("voyage-carte-note").textContent = choix.pointArrivee
+      ? "Le repère final situe le port d’Abidjan, destination du dossier pédagogique. Les pointillés illustrent la liaison entre les deux ports."
+      : "Le repère situe le pays ou territoire déclaré. Le lieu de livraison et le trajet international précis restent inconnus.";
+    parId("voyage-carte-description").textContent = choix.pointArrivee ? "Corridor terrestre choisi et liaison indicative vers le port d’Abidjan." : choix.port
       ? "Le trait plein suit le corridor terrestre choisi jusqu’au port. Les pointillés situent le partenaire commercial déclaré."
       : "Les pointillés relient la ville de départ choisie au pays ou territoire déclaré par la RDC.";
   }
@@ -104,8 +125,9 @@
   }
 
   function positionCourante() {
-    if (fraction === 0 || index >= troncons.length || mouvementReduit.matches) return etapes[index];
-    const {points, longueurs} = troncons[index];
+    const enMouvement = (axeCourant === 4 && choix.port) || axeCourant === 5;
+    if (!enMouvement || mouvementReduit.matches || fraction >= 1) return etapes[index];
+    const {points, longueurs} = troncons[index - 1];
     const distance = longueurs.at(-1) * fraction;
     const droite = longueurs.findIndex(l => l >= distance);
     if (droite <= 0) return points[0];
@@ -150,17 +172,128 @@
     deplacer();
   }
 
+  function baseCalcul(axe) {
+    if (axe <= 3) return "Modèle A" + axe + " · lots simulés";
+    const cle = nomsDelais[axe - 4];
+    const duree = parId("voyage-" + cle).valueAsNumber;
+    if (!Number.isFinite(duree) || (duree < 0 && axe !== 7)) return "Hypothèse à renseigner";
+    if (axe === 4 && choix.port && Number.isFinite(delaisInitiaux.acheminement) && duree === Number(delaisInitiaux.acheminement.toFixed(3))) return "Estimation selon la distance du corridor";
+    return "Hypothèse du scénario";
+  }
+
+  function lireSortie(r) {
+    if (!r || !Number.isFinite(r.prevision)) return "À renseigner";
+    return r.date_estimee ? dateLisible(r.date_estimee) : valeurLisible(r.prevision, r.unite);
+  }
+
+  function lireEntree(axe) {
+    const r = resultats[axe - 1];
+    if (!r || !Number.isFinite(r.entree_amont)) return "En attente";
+    return axe <= 3 ? valeurLisible(r.entree_amont, axe === 1 ? "t" : unites[axe - 2]) : lireSortie(resultats[axe - 2]);
+  }
+
+  function remplirHypotheses() {
+    const ref = paquet.international.delais_reference;
+    const corridor = paquet.international.corridors[choix.origine]?.[choix.port];
+    delaisInitiaux = {...ref, acheminement: corridor?.jours ?? null};
+    for (const nom of nomsDelais) {
+      const v = delaisInitiaux[nom];
+      parId("voyage-" + nom).value = Number.isFinite(v) ? Number(v.toFixed(3)) : "";
+    }
+    const calibre = Number.isFinite(corridor?.jours);
+    parId("voyage-basis").textContent = calibre
+      ? "A4 utilise la distance terrestre documentée du parcours (" + nombre(corridor.distance_km, 0) +
+        " km) et un rythme calibré sur les lots simulés vers Durban et Dar es Salaam."
+      : (choix.port ? "La distance complète jusqu’à " + choix.port + " est inconnue." : "Aucun port de transit n’est imposé.") +
+        " Saisis le délai terrestre A4 ou utilise la médiane des lots simulés.";
+    parId("voyage-reference").hidden = calibre;
+  }
+
+  function calculer() {
+    const delais = {};
+    let erreurChamp = "";
+    for (const nom of nomsDelais) {
+      const input = parId("voyage-" + nom);
+      const v = input.valueAsNumber;
+      delais[nom] = Number.isFinite(v) && input.validity.valid ? v : null;
+      if (!input.validity.valid) erreurChamp = "Vérifie le délai dans le champ " + nom + ".";
+      input.setAttribute("aria-invalid", String(!input.validity.valid));
+    }
+    const initial = delaisInitiaux.acheminement;
+    if (Number.isFinite(initial) && delais.acheminement === Number(initial.toFixed(3))) delais.acheminement = initial;
+    try {
+      resultats = prevoirAxesMonde(paquet.modeles, lireFormulaire(), delais);
+      parId("voyage-erreur").textContent = erreurChamp;
+    } catch (e) {
+      resultats = [];
+      // Un paiement avant le début du lot ne rend pas invalides les six sorties amont.
+      if (delais.paiement < 0) {
+        try {
+          resultats = prevoirAxesMonde(paquet.modeles, lireFormulaire(), {...delais, paiement: null});
+          parId("voyage-paiement").setAttribute("aria-invalid", "true");
+        } catch { /* Le formulaire du lot ou un autre jalon est aussi invalide. */ }
+      }
+      parId("voyage-erreur").textContent = e.message;
+    }
+    const corps = parId("voyage-resultats");
+    corps.replaceChildren();
+    const nb = resultats.filter(r => Number.isFinite(r.prevision)).length;
+    parId("voyage-resume-journal").textContent = choix.nomOrigine + " → " + choix.nom + " · " +
+      nb + " / 7 sorties calculées. Les dates sont affichées au jour civil le plus proche.";
+    for (const [i, nom] of nomsAxes.entries()) {
+      const a = i + 1, r = resultats[i], tr = corps.insertRow();
+      const th = element("th", "A" + a + " · " + nom);
+      th.scope = "row";
+      tr.append(th);
+      tr.insertCell().append(element("strong", lireEntree(a)), element("small", a === 1 ? "Masse nette du lot" : "Sortie de A" + i));
+      const sortie = tr.insertCell();
+      sortie.append(element("strong", lireSortie(r)));
+      if (r?.date_estimee) sortie.append(element("small", valeurLisible(r.prevision, "j") + " depuis le lot"));
+      const source = tr.insertCell();
+      source.append(document.createTextNode(baseCalcul(a)));
+      const duree = delais[nomsDelais[a - 4]];
+      if (a >= 4 && Number.isFinite(duree)) {
+        source.append(element("small", (duree >= 0 ? "+" : "") + nombre(duree, 3) + " j depuis A" + i));
+      }
+    }
+  }
+
   function actualiser() {
     const e = etapes[index];
-    parId("voyage-rang").textContent = "Étape " + (index + 1) + " / " + etapes.length + " · " + e.role;
-    parId("voyage-lieu").textContent = e.nom;
-    parId("voyage-detail").textContent = e.detail;
-    Array.from(parId("voyage-reperes").children).forEach((li, i) => {
-      if (i === index) li.setAttribute("aria-current", "step");
-      else li.removeAttribute("aria-current");
-    });
+    const r = resultats[axeCourant - 1];
+    const debut = axeCourant === 0;
+    parId("voyage-rang").textContent = debut ? "Avant le départ" : "Axe A" + axeCourant + " / 7 · " + e.role;
+    parId("voyage-lieu").textContent = debut ? "Lot prêt à " + choix.nomOrigine : nomsAxes[axeCourant - 1];
+    parId("voyage-detail").textContent = debut ? "Choisis un axe ou lance la lecture. Le journal présente les sept sorties de ce lot." :
+      axeCourant === 7 ? "Règlement du lot · " + choix.nom : e.nom;
+    parId("voyage-mesure").hidden = debut;
+    parId("voyage-entree").hidden = debut;
+    if (!debut) {
+      parId("voyage-libelle").textContent = libelles[axeCourant - 1];
+      parId("voyage-sortie").textContent = lireSortie(r);
+      parId("voyage-precision-sortie").textContent = r?.date_estimee ? valeurLisible(r.prevision, "j") + " depuis le lot" : "";
+      parId("voyage-entree").textContent = (axeCourant === 1 ? "Masse nette du lot" : "Entrée de A" + (axeCourant - 1)) +
+        " · " + lireEntree(axeCourant);
+    }
+    parId("voyage-methode").textContent = debut ? "A1 à A3 utilisent les modèles du lot. Les dates suivantes dépendent du corridor et des délais du scénario." : baseCalcul(axeCourant);
+    for (const [i, item] of [...parId("voyage-reperes").children].entries()) {
+      if (i === index) item.setAttribute("aria-current", "step");
+      else item.removeAttribute("aria-current");
+    }
+    for (const [i, bouton] of [...parId("voyage-axes").children].entries()) {
+      const ligne = parId("voyage-resultats").rows[i];
+      bouton.classList.toggle("fait", i + 1 < axeCourant);
+      if (i + 1 === axeCourant) {
+        bouton.setAttribute("aria-current", "step");
+        ligne.setAttribute("aria-current", "step");
+      } else {
+        bouton.removeAttribute("aria-current");
+        ligne.removeAttribute("aria-current");
+      }
+    }
     dessinerReperes();
-    document.dispatchEvent(new CustomEvent("voyage-monde-etat", {detail: {etat: mode, derniere: index === etapes.length - 1}}));
+    document.dispatchEvent(new CustomEvent("voyage-monde-etat", {detail: {etat: mode, derniere: axeCourant === 7}}));
+    document.dispatchEvent(new CustomEvent("voyage-monde-axe", {detail: {axe: axeCourant, choix}}));
   }
 
   function arreter() {
@@ -169,11 +302,12 @@
     instant = null;
   }
 
-  function allerA(i, nouvelEtat) {
+  function allerA(axe, nouvelEtat) {
     arreter();
-    index = i;
-    fraction = 0;
-    mode = index === etapes.length - 1 ? "termine" : nouvelEtat;
+    axeCourant = axe;
+    index = axe >= 5 ? etapes.length - 1 : (axe === 4 && choix.port ? 1 : 0);
+    mode = axe === 7 ? "termine" : nouvelEtat;
+    fraction = mode === "lecture" ? 0 : 1;
     actualiser();
   }
 
@@ -183,14 +317,14 @@
     instant = maintenant;
     fraction = Math.min(1, fraction + delta * Number(parId("atlas-vitesse").value) / dureeTroncon);
     deplacer();
-    if (fraction >= 1) allerA(index + 1, "lecture");
+    if (fraction >= 1) allerA(axeCourant + 1, "lecture");
     if (mode === "lecture") image = requestAnimationFrame(animer);
   }
 
   window.lectureVoyageMonde = action => {
     if (!choix) return;
     if (action === "depart") return allerA(0, "pret");
-    if (action === "suivante") return allerA(Math.min(index + 1, etapes.length - 1), "pause");
+    if (action === "suivante") return allerA(Math.min(axeCourant + 1, 7), "pause");
     if (action === "pause" || (action === "lecture" && mode === "lecture")) {
       if (mode === "lecture") {
         arreter();
@@ -200,15 +334,16 @@
       return;
     }
     if (action === "lecture") {
-      if (mode === "termine") allerA(0, "pret");
-      mode = "lecture";
-      actualiser();
-      image = requestAnimationFrame(animer);
+      if (axeCourant === 0 || mode === "termine") allerA(1, "lecture");
+      else if (fraction >= 1) allerA(axeCourant + 1, "lecture");
+      else {mode = "lecture"; actualiser();}
+      if (mode === "lecture") image = requestAnimationFrame(animer);
     }
   };
 
   function afficherDeclarations() {
     const lignes = choix.observations.slice().sort((a, b) => b.year - a.year || b.kusd - a.kusd);
+    panneau.querySelector(".voyage-commerce").hidden = !lignes.length;
     const liste = parId("voyage-produits");
     liste.replaceChildren();
     parId("voyage-intitule-commerce").textContent = "Exportations déclarées vers cette destination · " + choix.nom;
@@ -230,7 +365,10 @@
     if (choix) formes.get(choix.iso3)?.classList.remove("voyage-destination");
     choix = suivant;
     panneau.hidden = !choix;
-    if (!choix) return;
+    if (!choix) {
+      document.dispatchEvent(new CustomEvent("voyage-monde-axe", {detail: {axe: 0, choix: null}}));
+      return;
+    }
     if (!formes.size) construireFond();
     formes.get(choix.iso3)?.classList.add("voyage-destination");
     definirParcours();
@@ -239,18 +377,47 @@
       const li = element("li"), bouton = element("button", e.nom);
       bouton.type = "button";
       bouton.append(element("small", e.role));
-      bouton.addEventListener("click", () => allerA(i, i ? "pause" : "pret"));
+      const axe = i === 0 ? 1 : i === etapes.length - 1 ? 5 : 4;
+      bouton.addEventListener("click", () => allerA(axe, "pause"));
       li.append(bouton);
       return li;
     }));
     index = 0;
-    fraction = 0;
+    axeCourant = 0;
+    fraction = 1;
     mondeEntier = false;
+    const cle = [choix.iso3, choix.origine, choix.port, choix.metal].join("/");
+    if (cle !== cleHypotheses) {
+      cleHypotheses = cle;
+      remplirHypotheses();
+    }
+    calculer();
     cadrer();
     afficherDeclarations();
     allerA(0, "pret");
   };
 
+  for (const [i, nom] of nomsAxes.entries()) {
+    const bouton = element("button");
+    bouton.type = "button";
+    bouton.append(element("b", "A" + (i + 1)), element("span", nom));
+    bouton.addEventListener("click", () => allerA(i + 1, "pause"));
+    parId("voyage-axes").append(bouton);
+  }
+  function recalculer() {
+    if (!choix) return;
+    calculer();
+    allerA(axeCourant, axeCourant ? "pause" : "pret");
+  }
+  for (const nom of nomsDelais) parId("voyage-" + nom).addEventListener("input", recalculer);
+  parId("voyage-reference").addEventListener("click", () => {
+    parId("voyage-acheminement").value = paquet.international.delais_reference.acheminement;
+    recalculer();
+  });
+  parId("voyage-reinitialiser-delais").addEventListener("click", () => {
+    remplirHypotheses();
+    recalculer();
+  });
   parId("voyage-cadrage").addEventListener("click", () => {
     mondeEntier = !mondeEntier;
     cadrer();

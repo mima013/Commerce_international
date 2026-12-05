@@ -1,0 +1,1526 @@
+{
+  "sources": [
+    {
+      "nom": "Walvis Bay Corridor Group · corridor Walvis Bay–Ndola–Lubumbashi",
+      "url": "https://www.wbcg.com.na/the-walvis-bay-ndola-lubumbashi-development-corridor/"
+    },
+    {
+      "nom": "JICA · enchaînement des routes namibiennes, tableau 8.1",
+      "url": "https://openjicareport.jica.go.jp/pdf/12230926_04.pdf#page=24"
+    },
+    {
+      "nom": "Banque africaine de développement · cartes des corridors de Walvis Bay et de Nacala",
+      "url": "https://www.afdb.org/sites/default/files/documents/publications/smart_study_englishversion.pdf#page=187"
+    },
+    {
+      "nom": "Banque africaine de développement · corridor routier de Nacala depuis Lusaka",
+      "url": "https://www.afdb.org/sites/default/files/documents/publications/cross-border_road_corridors_web.pdf#page=8"
+    },
+    {
+      "nom": "Banque mondiale · corridors régionaux et raccordement à Lusaka",
+      "url": "https://documents1.worldbank.org/curated/en/099080723135526150/pdf/P1808010833d08040a9af027f3920f45de.pdf"
+    },
+    {
+      "nom": "Union africaine / AUDA-NEPAD · coordonnées des postes-frontières S6, S7 et S8",
+      "url": "https://au-pida.org/events/wp-content/uploads/2024/11/One-Stop-Border-Post-OSBP-Status-Report.pdf#page=81"
+    },
+    {
+      "nom": "CFM · coordonnées du port de Nacala, guide portuaire",
+      "url": "https://www.cfm.co.mz/wp-content/uploads/2025/03/Porto-de-Nacala-Manual-e-Directorio-2025.pdf#page=46"
+    },
+    {
+      "nom": "Organisation maritime internationale · position du port de Walvis Bay",
+      "url": "https://imocares.imo.org/wp-content/uploads/2024/02/Guidance-and-technical-overview-2.pdf#page=8"
+    },
+    {
+      "nom": "GeoNames · coordonnées des villes, CC BY 4.0",
+      "url": "https://www.geonames.org/about.html"
+    },
+    {
+      "nom": "OpenStreetMap · position du village de Kongola, ODbL",
+      "url": "https://www.openstreetmap.org/node/262148819"
+    },
+    {
+      "nom": "Namibia EIS · B8 à Divundu, coordonnées du repère",
+      "url": "https://the-eis.com/elibrary/sites/default/files/downloads/literature/1523_EMP_Proposed%20upgrade%20and%20continued%20operation%20of%20the%20existing%20Hombe%20Engen%20Fuel%20Retail%20Facility.pdf#page=7"
+    },
+    {
+      "nom": "Pont sur la Luangwa · coordonnées de l’ouvrage",
+      "url": "https://en.wikipedia.org/wiki/List_of_bridges_in_Zambia"
+    },
+    {
+      "nom": "© les contributeurs OpenStreetMap · géométrie des sections communes, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "points": {
+    "mazabuka": {
+      "nom": "Mazabuka",
+      "lon": 27.748,
+      "lat": -15.85601,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "monze": {
+      "nom": "Monze",
+      "lon": 27.47724,
+      "lat": -16.27149,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "choma": {
+      "nom": "Choma",
+      "lon": 26.9875,
+      "lat": -16.80889,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "kalomo": {
+      "nom": "Kalomo",
+      "lon": 26.48369,
+      "lat": -17.02581,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "livingstone": {
+      "nom": "Livingstone",
+      "lon": 25.85425,
+      "lat": -17.84194,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "sesheke": {
+      "nom": "Sesheke",
+      "lon": 24.29684,
+      "lat": -17.47593,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "nyimba": {
+      "nom": "Nyimba",
+      "lon": 30.8149,
+      "lat": -14.55656,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "petauke": {
+      "nom": "Petauke",
+      "lon": 31.31975,
+      "lat": -14.24117,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "katete": {
+      "nom": "Katete",
+      "lon": 32.08333,
+      "lat": -14.05,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "chipata": {
+      "nom": "Chipata",
+      "lon": 32.65,
+      "lat": -13.63333,
+      "type": "ville",
+      "pays": "Zambie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "katima-mulilo": {
+      "nom": "Katima Mulilo",
+      "lon": 24.27574,
+      "lat": -17.50467,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "rundu": {
+      "nom": "Rundu",
+      "lon": 19.77314,
+      "lat": -17.91796,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "grootfontein": {
+      "nom": "Grootfontein",
+      "lon": 18.1003,
+      "lat": -19.57328,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "otavi": {
+      "nom": "Otavi",
+      "lon": 17.33986,
+      "lat": -19.63805,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "otjiwarongo": {
+      "nom": "Otjiwarongo",
+      "lon": 16.64772,
+      "lat": -20.46369,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "omaruru": {
+      "nom": "Omaruru",
+      "lon": 15.94611,
+      "lat": -21.42403,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "karibib": {
+      "nom": "Karibib",
+      "lon": 15.85654,
+      "lat": -21.93554,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "usakos": {
+      "nom": "Usakos",
+      "lon": 15.58601,
+      "lat": -22.00219,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "swakopmund": {
+      "nom": "Swakopmund",
+      "lon": 14.52663,
+      "lat": -22.67842,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "mchinji": {
+      "nom": "Mchinji",
+      "lon": 32.88019,
+      "lat": -13.79841,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "lilongwe": {
+      "nom": "Lilongwe",
+      "lon": 33.78725,
+      "lat": -13.96692,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "dedza": {
+      "nom": "Dedza",
+      "lon": 34.33322,
+      "lat": -14.3779,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "ntcheu": {
+      "nom": "Ntcheu",
+      "lon": 34.63586,
+      "lat": -14.82027,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "balaka": {
+      "nom": "Balaka",
+      "lon": 34.95575,
+      "lat": -14.97928,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "liwonde": {
+      "nom": "Liwonde",
+      "lon": 35.22543,
+      "lat": -15.06665,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "mangochi": {
+      "nom": "Mangochi",
+      "lon": 35.26448,
+      "lat": -14.47815,
+      "type": "ville",
+      "pays": "Malawi",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "mandimba": {
+      "nom": "Mandimba",
+      "lon": 35.65056,
+      "lat": -14.3525,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "cuamba": {
+      "nom": "Cuamba",
+      "lon": 36.53722,
+      "lat": -14.80306,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "malema": {
+      "nom": "Malema",
+      "lon": 37.41591,
+      "lat": -14.94747,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "ribaue": {
+      "nom": "Ribáuè",
+      "lon": 38.32362,
+      "lat": -14.94473,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "nampula": {
+      "nom": "Nampula",
+      "lon": 39.2666,
+      "lat": -15.11646,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "namialo": {
+      "nom": "Namialo",
+      "lon": 39.98361,
+      "lat": -14.92056,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "monapo": {
+      "nom": "Monapo",
+      "lon": 40.30222,
+      "lat": -14.91694,
+      "type": "ville",
+      "pays": "Mozambique",
+      "detail": "Repère de la ville sur le corridor routier. La position correspond à la localité."
+    },
+    "katima-frontiere": {
+      "nom": "Sesheke / Katima Mulilo",
+      "lon": 24.24588,
+      "lat": -17.47362,
+      "type": "frontiere",
+      "pays": "Zambie / Namibie",
+      "detail": "Poste-frontière du corridor transzambézien, à proximité du pont sur le Zambèze."
+    },
+    "mwami": {
+      "nom": "Mwami / Mchinji",
+      "lon": 32.79599,
+      "lat": -13.75062,
+      "type": "frontiere",
+      "pays": "Zambie / Malawi",
+      "detail": "Franchissement routier entre Chipata et Mchinji."
+    },
+    "chiponde": {
+      "nom": "Chiponde / Mandimba",
+      "lon": 35.6153,
+      "lat": -14.37141,
+      "type": "frontiere",
+      "pays": "Malawi / Mozambique",
+      "detail": "Franchissement routier à l’est de Mangochi, à proximité de Mandimba."
+    },
+    "kongola": {
+      "nom": "Kongola",
+      "lon": 23.39734,
+      "lat": -17.82189,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Repère sur la B8 entre Katima Mulilo et Divundu."
+    },
+    "divundu": {
+      "nom": "Divundu",
+      "lon": 21.54443,
+      "lat": -18.10108,
+      "type": "ville",
+      "pays": "Namibie",
+      "detail": "Passage de la B8 près du fleuve Kavango."
+    },
+    "pont-luangwa": {
+      "nom": "Pont sur la Luangwa",
+      "lon": 30.21211,
+      "lat": -14.97586,
+      "type": "jonction",
+      "pays": "Zambie",
+      "detail": "La Great East Road franchit la Luangwa sur la route de Chipata."
+    },
+    "walvis-bay": {
+      "nom": "Walvis Bay",
+      "lon": 14.50151,
+      "lat": -22.95103,
+      "type": "port",
+      "pays": "Namibie",
+      "detail": "Port de chargement sur l’Atlantique. Repère à l’échelle du port (OMI)."
+    },
+    "nacala": {
+      "nom": "Nacala",
+      "lon": 40.66667,
+      "lat": -14.53333,
+      "type": "port",
+      "pays": "Mozambique",
+      "detail": "Port de chargement sur l’océan Indien, rive de Nacala-Porto. Position générale indiquée par les CFM."
+    }
+  },
+  "corridors": {
+    "Walvis Bay": [
+      "lubumbashi-kasumbalesa",
+      "kasumbalesa-kapiri",
+      {
+        "id": "kapiri-kafue",
+        "nom": "De Kapiri Mposhi à Kafue",
+        "mode": "route",
+        "axe": 4,
+        "route": "T2 · Great North Road",
+        "points": [
+          "kapiri",
+          "kabwe",
+          "lusaka",
+          "kafue"
+        ],
+        "geometrie": [
+          [
+            28.66889,
+            -13.97367
+          ],
+          [
+            28.67709,
+            -13.97319
+          ],
+          [
+            28.6788,
+            -13.97506
+          ],
+          [
+            28.68004,
+            -13.97455
+          ],
+          [
+            28.68113,
+            -13.97674
+          ],
+          [
+            28.68632,
+            -13.99581
+          ],
+          [
+            28.68372,
+            -14.00489
+          ],
+          [
+            28.66429,
+            -14.03758
+          ],
+          [
+            28.64721,
+            -14.05616
+          ],
+          [
+            28.63088,
+            -14.0885
+          ],
+          [
+            28.61533,
+            -14.10704
+          ],
+          [
+            28.6108,
+            -14.14197
+          ],
+          [
+            28.60117,
+            -14.17069
+          ],
+          [
+            28.58287,
+            -14.2102
+          ],
+          [
+            28.5563,
+            -14.26003
+          ],
+          [
+            28.55031,
+            -14.2917
+          ],
+          [
+            28.54483,
+            -14.30749
+          ],
+          [
+            28.54601,
+            -14.31971
+          ],
+          [
+            28.51815,
+            -14.35156
+          ],
+          [
+            28.50652,
+            -14.37413
+          ],
+          [
+            28.5013,
+            -14.38109
+          ],
+          [
+            28.50384,
+            -14.38863
+          ],
+          [
+            28.49939,
+            -14.44493
+          ],
+          [
+            28.49741,
+            -14.46504
+          ],
+          [
+            28.48888,
+            -14.48025
+          ],
+          [
+            28.48562,
+            -14.48364
+          ],
+          [
+            28.46207,
+            -14.49856
+          ],
+          [
+            28.4061,
+            -14.5155
+          ],
+          [
+            28.394,
+            -14.51224
+          ],
+          [
+            28.38875,
+            -14.50561
+          ],
+          [
+            28.23205,
+            -14.58947
+          ],
+          [
+            28.22903,
+            -14.59268
+          ],
+          [
+            28.22703,
+            -14.60157
+          ],
+          [
+            28.22487,
+            -14.6045
+          ],
+          [
+            28.19622,
+            -14.62212
+          ],
+          [
+            28.18982,
+            -14.62845
+          ],
+          [
+            28.17707,
+            -14.63389
+          ],
+          [
+            28.16643,
+            -14.64051
+          ],
+          [
+            28.16215,
+            -14.64905
+          ],
+          [
+            28.15849,
+            -14.65355
+          ],
+          [
+            28.14771,
+            -14.65977
+          ],
+          [
+            28.11887,
+            -14.68201
+          ],
+          [
+            28.09576,
+            -14.70407
+          ],
+          [
+            28.08701,
+            -14.71068
+          ],
+          [
+            28.07508,
+            -14.73602
+          ],
+          [
+            28.05407,
+            -14.79483
+          ],
+          [
+            28.05491,
+            -14.86727
+          ],
+          [
+            28.07304,
+            -14.90589
+          ],
+          [
+            28.08159,
+            -14.91812
+          ],
+          [
+            28.09293,
+            -14.94717
+          ],
+          [
+            28.1062,
+            -14.96741
+          ],
+          [
+            28.12618,
+            -14.98364
+          ],
+          [
+            28.14293,
+            -14.99962
+          ],
+          [
+            28.15138,
+            -15.00494
+          ],
+          [
+            28.16418,
+            -15.00835
+          ],
+          [
+            28.19552,
+            -15.01312
+          ],
+          [
+            28.19909,
+            -15.01496
+          ],
+          [
+            28.20109,
+            -15.0179
+          ],
+          [
+            28.20609,
+            -15.0455
+          ],
+          [
+            28.21006,
+            -15.05362
+          ],
+          [
+            28.20669,
+            -15.06502
+          ],
+          [
+            28.20619,
+            -15.08322
+          ],
+          [
+            28.21691,
+            -15.09983
+          ],
+          [
+            28.22719,
+            -15.12603
+          ],
+          [
+            28.23716,
+            -15.14716
+          ],
+          [
+            28.23814,
+            -15.16146
+          ],
+          [
+            28.2486,
+            -15.19429
+          ],
+          [
+            28.2496,
+            -15.20801
+          ],
+          [
+            28.27416,
+            -15.30452
+          ],
+          [
+            28.27714,
+            -15.34888
+          ],
+          [
+            28.27623,
+            -15.37182
+          ],
+          [
+            28.27898,
+            -15.37848
+          ],
+          [
+            28.28018,
+            -15.38729
+          ],
+          [
+            28.27884,
+            -15.40146
+          ],
+          [
+            28.28049,
+            -15.40842
+          ],
+          [
+            28.27638,
+            -15.41184
+          ],
+          [
+            28.2798,
+            -15.42736
+          ],
+          [
+            28.28283,
+            -15.42969
+          ],
+          [
+            28.27826,
+            -15.43348
+          ],
+          [
+            28.26289,
+            -15.46246
+          ],
+          [
+            28.26068,
+            -15.47489
+          ],
+          [
+            28.25422,
+            -15.48702
+          ],
+          [
+            28.26268,
+            -15.51246
+          ],
+          [
+            28.26071,
+            -15.52826
+          ],
+          [
+            28.26395,
+            -15.54185
+          ],
+          [
+            28.274,
+            -15.55864
+          ],
+          [
+            28.27124,
+            -15.56725
+          ],
+          [
+            28.27451,
+            -15.57984
+          ],
+          [
+            28.27432,
+            -15.58355
+          ],
+          [
+            28.24845,
+            -15.63009
+          ],
+          [
+            28.23415,
+            -15.67818
+          ],
+          [
+            28.22764,
+            -15.68667
+          ],
+          [
+            28.21238,
+            -15.72177
+          ],
+          [
+            28.20398,
+            -15.73099
+          ],
+          [
+            28.19896,
+            -15.73213
+          ],
+          [
+            28.18541,
+            -15.74267
+          ],
+          [
+            28.18487,
+            -15.74515
+          ],
+          [
+            28.18693,
+            -15.74991
+          ],
+          [
+            28.18453,
+            -15.75428
+          ],
+          [
+            28.17877,
+            -15.75979
+          ],
+          [
+            28.17914,
+            -15.766
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé OSRM sur OpenStreetMap repris du corridor de Durban jusqu’à Kafue. La distance propre à ce sous-tronçon reste inconnue."
+      },
+      {
+        "id": "kafue-livingstone",
+        "nom": "De Kafue à Livingstone",
+        "mode": "route",
+        "axe": 4,
+        "route": "Route vers Livingstone, via le sud de la Zambie",
+        "points": [
+          "kafue",
+          "mazabuka",
+          "monze",
+          "choma",
+          "kalomo",
+          "livingstone"
+        ],
+        "geometrie": [
+          [
+            28.17914,
+            -15.766
+          ],
+          [
+            27.748,
+            -15.85601
+          ],
+          [
+            27.47724,
+            -16.27149
+          ],
+          [
+            26.9875,
+            -16.80889
+          ],
+          [
+            26.48369,
+            -17.02581
+          ],
+          [
+            25.85425,
+            -17.84194
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "livingstone-katima-mulilo",
+        "nom": "Le passage du Zambèze",
+        "mode": "route",
+        "axe": 4,
+        "route": "Route Livingstone–Sesheke, puis frontière namibienne",
+        "points": [
+          "livingstone",
+          "sesheke",
+          "katima-frontiere",
+          "katima-mulilo"
+        ],
+        "geometrie": [
+          [
+            25.85425,
+            -17.84194
+          ],
+          [
+            24.29684,
+            -17.47593
+          ],
+          [
+            24.24588,
+            -17.47362
+          ],
+          [
+            24.27574,
+            -17.50467
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "katima-mulilo-rundu",
+        "nom": "De la région du Zambèze à Rundu",
+        "mode": "route",
+        "axe": 4,
+        "route": "B8 · axe transzambézien",
+        "points": [
+          "katima-mulilo",
+          "kongola",
+          "divundu",
+          "rundu"
+        ],
+        "geometrie": [
+          [
+            24.27574,
+            -17.50467
+          ],
+          [
+            23.39734,
+            -17.82189
+          ],
+          [
+            21.54443,
+            -18.10108
+          ],
+          [
+            19.77314,
+            -17.91796
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "rundu-otjiwarongo",
+        "nom": "Vers le centre de la Namibie",
+        "mode": "route",
+        "axe": 4,
+        "route": "Via Grootfontein et Otavi",
+        "points": [
+          "rundu",
+          "grootfontein",
+          "otavi",
+          "otjiwarongo"
+        ],
+        "geometrie": [
+          [
+            19.77314,
+            -17.91796
+          ],
+          [
+            18.1003,
+            -19.57328
+          ],
+          [
+            17.33986,
+            -19.63805
+          ],
+          [
+            16.64772,
+            -20.46369
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "otjiwarongo-walvis-bay",
+        "nom": "De l’intérieur au port de Walvis Bay",
+        "mode": "route",
+        "axe": 4,
+        "route": "Via Omaruru, Karibib et Swakopmund",
+        "points": [
+          "otjiwarongo",
+          "omaruru",
+          "karibib",
+          "usakos",
+          "swakopmund",
+          "walvis-bay"
+        ],
+        "geometrie": [
+          [
+            16.64772,
+            -20.46369
+          ],
+          [
+            15.94611,
+            -21.42403
+          ],
+          [
+            15.85654,
+            -21.93554
+          ],
+          [
+            15.58601,
+            -22.00219
+          ],
+          [
+            14.52663,
+            -22.67842
+          ],
+          [
+            14.50151,
+            -22.95103
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      }
+    ],
+    "Nacala": [
+      "lubumbashi-kasumbalesa",
+      "kasumbalesa-kapiri",
+      {
+        "id": "kapiri-lusaka",
+        "nom": "De Kapiri Mposhi à Lusaka",
+        "mode": "route",
+        "axe": 4,
+        "route": "T2 · Great North Road",
+        "points": [
+          "kapiri",
+          "kabwe",
+          "lusaka"
+        ],
+        "geometrie": [
+          [
+            28.66889,
+            -13.97367
+          ],
+          [
+            28.67709,
+            -13.97319
+          ],
+          [
+            28.6788,
+            -13.97506
+          ],
+          [
+            28.68004,
+            -13.97455
+          ],
+          [
+            28.68113,
+            -13.97674
+          ],
+          [
+            28.68632,
+            -13.99581
+          ],
+          [
+            28.68372,
+            -14.00489
+          ],
+          [
+            28.66429,
+            -14.03758
+          ],
+          [
+            28.64721,
+            -14.05616
+          ],
+          [
+            28.63088,
+            -14.0885
+          ],
+          [
+            28.61533,
+            -14.10704
+          ],
+          [
+            28.6108,
+            -14.14197
+          ],
+          [
+            28.60117,
+            -14.17069
+          ],
+          [
+            28.58287,
+            -14.2102
+          ],
+          [
+            28.5563,
+            -14.26003
+          ],
+          [
+            28.55031,
+            -14.2917
+          ],
+          [
+            28.54483,
+            -14.30749
+          ],
+          [
+            28.54601,
+            -14.31971
+          ],
+          [
+            28.51815,
+            -14.35156
+          ],
+          [
+            28.50652,
+            -14.37413
+          ],
+          [
+            28.5013,
+            -14.38109
+          ],
+          [
+            28.50384,
+            -14.38863
+          ],
+          [
+            28.49939,
+            -14.44493
+          ],
+          [
+            28.49741,
+            -14.46504
+          ],
+          [
+            28.48888,
+            -14.48025
+          ],
+          [
+            28.48562,
+            -14.48364
+          ],
+          [
+            28.46207,
+            -14.49856
+          ],
+          [
+            28.4061,
+            -14.5155
+          ],
+          [
+            28.394,
+            -14.51224
+          ],
+          [
+            28.38875,
+            -14.50561
+          ],
+          [
+            28.23205,
+            -14.58947
+          ],
+          [
+            28.22903,
+            -14.59268
+          ],
+          [
+            28.22703,
+            -14.60157
+          ],
+          [
+            28.22487,
+            -14.6045
+          ],
+          [
+            28.19622,
+            -14.62212
+          ],
+          [
+            28.18982,
+            -14.62845
+          ],
+          [
+            28.17707,
+            -14.63389
+          ],
+          [
+            28.16643,
+            -14.64051
+          ],
+          [
+            28.16215,
+            -14.64905
+          ],
+          [
+            28.15849,
+            -14.65355
+          ],
+          [
+            28.14771,
+            -14.65977
+          ],
+          [
+            28.11887,
+            -14.68201
+          ],
+          [
+            28.09576,
+            -14.70407
+          ],
+          [
+            28.08701,
+            -14.71068
+          ],
+          [
+            28.07508,
+            -14.73602
+          ],
+          [
+            28.05407,
+            -14.79483
+          ],
+          [
+            28.05491,
+            -14.86727
+          ],
+          [
+            28.07304,
+            -14.90589
+          ],
+          [
+            28.08159,
+            -14.91812
+          ],
+          [
+            28.09293,
+            -14.94717
+          ],
+          [
+            28.1062,
+            -14.96741
+          ],
+          [
+            28.12618,
+            -14.98364
+          ],
+          [
+            28.14293,
+            -14.99962
+          ],
+          [
+            28.15138,
+            -15.00494
+          ],
+          [
+            28.16418,
+            -15.00835
+          ],
+          [
+            28.19552,
+            -15.01312
+          ],
+          [
+            28.19909,
+            -15.01496
+          ],
+          [
+            28.20109,
+            -15.0179
+          ],
+          [
+            28.20609,
+            -15.0455
+          ],
+          [
+            28.21006,
+            -15.05362
+          ],
+          [
+            28.20669,
+            -15.06502
+          ],
+          [
+            28.20619,
+            -15.08322
+          ],
+          [
+            28.21691,
+            -15.09983
+          ],
+          [
+            28.22719,
+            -15.12603
+          ],
+          [
+            28.23716,
+            -15.14716
+          ],
+          [
+            28.23814,
+            -15.16146
+          ],
+          [
+            28.2486,
+            -15.19429
+          ],
+          [
+            28.2496,
+            -15.20801
+          ],
+          [
+            28.27416,
+            -15.30452
+          ],
+          [
+            28.27714,
+            -15.34888
+          ],
+          [
+            28.27623,
+            -15.37182
+          ],
+          [
+            28.27898,
+            -15.37848
+          ],
+          [
+            28.28018,
+            -15.38729
+          ],
+          [
+            28.27884,
+            -15.40146
+          ],
+          [
+            28.28049,
+            -15.40842
+          ],
+          [
+            28.27638,
+            -15.41184
+          ],
+          [
+            28.2798,
+            -15.42736
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé OSRM sur OpenStreetMap repris du corridor de Durban jusqu’à Lusaka. La distance propre à ce sous-tronçon reste inconnue."
+      },
+      {
+        "id": "lusaka-mwami",
+        "nom": "De Lusaka au poste de Mwami",
+        "mode": "route",
+        "axe": 4,
+        "route": "Great East Road par le pont sur la Luangwa et Chipata",
+        "points": [
+          "lusaka",
+          "pont-luangwa",
+          "nyimba",
+          "petauke",
+          "katete",
+          "chipata",
+          "mwami"
+        ],
+        "geometrie": [
+          [
+            28.2798,
+            -15.42736
+          ],
+          [
+            30.21211,
+            -14.97586
+          ],
+          [
+            30.8149,
+            -14.55656
+          ],
+          [
+            31.31975,
+            -14.24117
+          ],
+          [
+            32.08333,
+            -14.05
+          ],
+          [
+            32.65,
+            -13.63333
+          ],
+          [
+            32.79599,
+            -13.75062
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "mwami-lilongwe",
+        "nom": "De Mchinji à Lilongwe",
+        "mode": "route",
+        "axe": 4,
+        "route": "Route de Mchinji à Lilongwe",
+        "points": [
+          "mwami",
+          "mchinji",
+          "lilongwe"
+        ],
+        "geometrie": [
+          [
+            32.79599,
+            -13.75062
+          ],
+          [
+            32.88019,
+            -13.79841
+          ],
+          [
+            33.78725,
+            -13.96692
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "lilongwe-mangochi",
+        "nom": "De Lilongwe au sud du lac Malawi",
+        "mode": "route",
+        "axe": 4,
+        "route": "Via Dedza, Ntcheu, Balaka et Liwonde",
+        "points": [
+          "lilongwe",
+          "dedza",
+          "ntcheu",
+          "balaka",
+          "liwonde",
+          "mangochi"
+        ],
+        "geometrie": [
+          [
+            33.78725,
+            -13.96692
+          ],
+          [
+            34.33322,
+            -14.3779
+          ],
+          [
+            34.63586,
+            -14.82027
+          ],
+          [
+            34.95575,
+            -14.97928
+          ],
+          [
+            35.22543,
+            -15.06665
+          ],
+          [
+            35.26448,
+            -14.47815
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "mangochi-cuamba",
+        "nom": "Le passage du Malawi au Mozambique",
+        "mode": "route",
+        "axe": 4,
+        "route": "Route de Mangochi à Cuamba par Chiponde et Mandimba",
+        "points": [
+          "mangochi",
+          "chiponde",
+          "mandimba",
+          "cuamba"
+        ],
+        "geometrie": [
+          [
+            35.26448,
+            -14.47815
+          ],
+          [
+            35.6153,
+            -14.37141
+          ],
+          [
+            35.65056,
+            -14.3525
+          ],
+          [
+            36.53722,
+            -14.80306
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      },
+      {
+        "id": "cuamba-nacala",
+        "nom": "De Cuamba au port de Nacala",
+        "mode": "route",
+        "axe": 4,
+        "route": "Via Malema, Ribáuè, Nampula et Monapo",
+        "points": [
+          "cuamba",
+          "malema",
+          "ribaue",
+          "nampula",
+          "namialo",
+          "monapo",
+          "nacala"
+        ],
+        "geometrie": [
+          [
+            36.53722,
+            -14.80306
+          ],
+          [
+            37.41591,
+            -14.94747
+          ],
+          [
+            38.32362,
+            -14.94473
+          ],
+          [
+            39.2666,
+            -15.11646
+          ],
+          [
+            39.98361,
+            -14.92056
+          ],
+          [
+            40.30222,
+            -14.91694
+          ],
+          [
+            40.66667,
+            -14.53333
+          ]
+        ],
+        "distance_km": null,
+        "precision": "Tracé indicatif entre les localités et postes-frontières documentés. Les traits relient les repères géographiques. Le kilométrage routier de ce tronçon reste inconnu."
+      }
+    ]
+  }
+}
