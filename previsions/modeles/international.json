@@ -1,0 +1,152 @@
+{
+  "reference": "SIMULE",
+  "n_calibrage": 48,
+  "ports_reference": {
+    "Durban": 32,
+    "Dar es Salaam": 16
+  },
+  "jours_par_km": 0.0076975924904826905,
+  "delais_reference": {
+    "acheminement": 20.0,
+    "transit": 25.0,
+    "douane": 3.0,
+    "paiement": 9.0
+  },
+  "corridors": {
+    "lubumbashi": {
+      "Durban": {
+        "distance_km": 2755.0,
+        "distance_documentee_km": 2755.0,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 21.20686731127981
+      },
+      "Dar es Salaam": {
+        "distance_km": 2158.0,
+        "distance_documentee_km": 2158.0,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 16.611404594461646
+      },
+      "Beira": {
+        "distance_km": 1652.0,
+        "distance_documentee_km": 1652.0,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 12.716422794277404
+      },
+      "Lobito": {
+        "distance_km": null,
+        "distance_documentee_km": 300.0,
+        "mode": "route_rail",
+        "distance_indicative": true,
+        "jours": null
+      },
+      "Walvis Bay": {
+        "distance_km": null,
+        "distance_documentee_km": 373.0,
+        "mode": "route",
+        "distance_indicative": true,
+        "jours": null
+      },
+      "Nacala": {
+        "distance_km": null,
+        "distance_documentee_km": 373.0,
+        "mode": "route",
+        "distance_indicative": true,
+        "jours": null
+      }
+    },
+    "likasi": {
+      "Durban": {
+        "distance_km": 2876.9,
+        "distance_documentee_km": 2876.9,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 22.145203835869655
+      },
+      "Dar es Salaam": {
+        "distance_km": 2279.9,
+        "distance_documentee_km": 2279.9,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 17.549741119051486
+      },
+      "Beira": {
+        "distance_km": 1773.9,
+        "distance_documentee_km": 1773.9,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 13.654759318867246
+      },
+      "Lobito": {
+        "distance_km": null,
+        "distance_documentee_km": 178.1,
+        "mode": "route_rail",
+        "distance_indicative": true,
+        "jours": null
+      },
+      "Walvis Bay": {
+        "distance_km": null,
+        "distance_documentee_km": 494.9,
+        "mode": "route",
+        "distance_indicative": true,
+        "jours": null
+      },
+      "Nacala": {
+        "distance_km": null,
+        "distance_documentee_km": 494.9,
+        "mode": "route",
+        "distance_indicative": true,
+        "jours": null
+      }
+    },
+    "kolwezi": {
+      "Durban": {
+        "distance_km": 3055.0,
+        "distance_documentee_km": 3055.0,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 23.51614505842462
+      },
+      "Dar es Salaam": {
+        "distance_km": 2458.0,
+        "distance_documentee_km": 2458.0,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 18.920682341606454
+      },
+      "Beira": {
+        "distance_km": 1952.0,
+        "distance_documentee_km": 1952.0,
+        "mode": "route",
+        "distance_indicative": false,
+        "jours": 15.025700541422212
+      },
+      "Lobito": {
+        "distance_km": null,
+        "distance_documentee_km": 0.0,
+        "mode": "route_rail",
+        "distance_indicative": true,
+        "jours": null
+      },
+      "Walvis Bay": {
+        "distance_km": null,
+        "distance_documentee_km": 673.0,
+        "mode": "route",
+        "distance_indicative": true,
+        "jours": null
+      },
+      "Nacala": {
+        "distance_km": null,
+        "distance_documentee_km": 673.0,
+        "mode": "route",
+        "distance_indicative": true,
+        "jours": null
+      }
+    }
+  },
+  "methode_a4": "Régression linéaire sans constante sur les jours A4 moins A3 et la distance terrestre de référence.",
+  "portee": "Référence géographique Lubumbashi. Les extrapolations hors corridors de calibrage sont indicatives. Une distance incomplète demande un délai saisi.",
+  "methode_a5_a7": "Cumul des délais saisis. Les médianes initiales proviennent des envois vers Abidjan."
+}
