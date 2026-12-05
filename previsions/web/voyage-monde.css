@@ -39,3 +39,5 @@
 #voyage-produits span,#voyage-produits a {font-size:.86rem}
 @media(max-width:760px){.voyage-colonne {padding:8px}}
 @media(max-width:680px){.voyage-outil table {min-width:540px}}
+
+.legende-terre-plein {display:inline-block;width:.8em;height:.65em;background:#c6ad87;border:1px solid #715d48;vertical-align:baseline}

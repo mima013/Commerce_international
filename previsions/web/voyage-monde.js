@@ -34,6 +34,7 @@
   const titresCourts = ["Production", "Contrat", "Douane RDC", "Transport", "Transit", "Douane", "Paiement"];
   const etatsLecture = {pret: "Prêt", lecture: "En cours", pause: "En pause", termine: "Terminé"};
   let cadre = monde.viewBox;
+  let coucheYangshan = null;
   let marqueur = null;
 
   function svg(tag, attributs) {
@@ -81,7 +82,8 @@
         const coords = section.geometrie || [];
         if (section.mode === "repere" || coords.length < 2) continue;
         const trace = coords.map(([lon,lat]) => projeter(lon,lat));
-        traces.append(svg("path", {d: "M" + trace.map(p => p.x.toFixed(2) + "," + p.y.toFixed(2)).join(" "), class: classe}));
+        const chemin = trace.map(p => choix.iso3 === "CHN" ? p.x + "," + p.y : p.x.toFixed(2) + "," + p.y.toFixed(2)).join(" ");
+        traces.append(svg("path", {d: "M" + chemin, class: classe}));
         for (let i = 0; i < trace.length; i++) {
           if (i) longueur += Math.hypot(trace[i].x - trace[i-1].x, trace[i].y - trace[i-1].y);
           longueurs.push(longueur);
@@ -146,6 +148,12 @@
     } else if (cible.startsWith("repere-")) {
       centre = etapes[Number(cible.slice(7))];
       largeur = 125;
+      if (choix.iso3 === "CHN" && centre === etapes.at(-1)) {
+        const [o,s,e,n] = fondYangshan.bbox;
+        const a=projeter(o,n), b=projeter(e,s);
+        centre={x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+        largeur=Math.max(b.x-a.x,(b.y-a.y)*ratio)*1.15;
+      }
     }
     const hauteur = largeur / ratio;
     cadre = [centre.x - largeur / 2, centre.y - hauteur / 2, largeur, hauteur];
@@ -195,6 +203,7 @@
       titre.textContent = e.role + " · " + e.nom;
       point.append(titre);
       groupe.append(point);
+      if (choix.iso3 === "CHN" && (e.x < cadre[0] || e.x > cadre[0]+cadre[2] || e.y < cadre[1] || e.y > cadre[1]+cadre[3])) return;
       if (i !== index && Math.hypot(actifs.x - e.x, actifs.y - e.y) < taille * 11) return;
       if (i !== index && i !== etapes.length - 1 && i !== 0) return;
       const demi = Math.min(e.nom.length * taille * .31 + rayon, cadre[2] * .46);
@@ -478,6 +487,15 @@
     for (const nom of nomsDelais.slice(1)) parId("voyage-" + nom).closest("label").hidden = Boolean(choix.portSeulement);
 
     if (!formes.size) construireFond();
+    const avecYangshan = choix.iso3 === "CHN";
+    if (avecYangshan && !coucheYangshan) {
+      coucheYangshan = fondYangshan.dessiner(parId("voyage-terres"), coord => {
+        const p=projeter(...coord);
+        return [p.x,p.y];
+      }, "#deeff0", "#f1bd88");
+    }
+    if (coucheYangshan) coucheYangshan.style.display = avecYangshan ? "" : "none";
+    fondYangshan.credit(parId("voyage-credit-yangshan"),avecYangshan);
     paysArrivee = choix.portSeulement ? monde.countries.find(p => p.name === choix.pointArrivee?.pays)?.iso3 : choix.iso3;
     formes.get(paysArrivee)?.classList.add("voyage-destination");
     definirParcours();
@@ -558,6 +576,7 @@
   function identifier(code) {
     parId("voyage-terres").querySelector("[data-selectionne]")?.removeAttribute("data-selectionne");
     formes.get(code)?.setAttribute("data-selectionne", "");
+    if (coucheYangshan) coucheYangshan.setAttribute("fill",code==="CHN" ? "#ffe59e" : "#f1bd88");
     parId("voyage-pays").value = code;
     const pays = paysParCode.get(code);
     const role = code === "COD" ? "Départ du lot" : code === paysArrivee ? "Destination du lot" : "";

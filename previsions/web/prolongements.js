@@ -106,7 +106,17 @@
       const suite=pointsApproche.length ? [...pointsApproche.slice(1),terminal] : [];
       for(let i=0;i<suite.length;i+=2) {
         const ids=[precedent,...suite.slice(i,i+2)];
-        troncon(ids,ids.map(id=>coord(point(id))),"mer",5,"Approche et entrée au port",approche,sources(d.source,...ids.map(id=>point(id).source)));
+        const geometrie=[coord(point(precedent))];
+        let precision=approche;
+        for (let j=1;j<ids.length;j++) {
+          const arrivee=point(ids[j]);
+          if (arrivee.approche?.depuis===ids[j-1]) {
+            geometrie.push(...arrivee.approche.via);
+            precision=arrivee.approche.precision;
+          }
+          geometrie.push(coord(arrivee));
+        }
+        troncon(ids,geometrie,"mer",5,"Approche et entrée au port",precision,sources(d.source,...ids.map(id=>point(id).source)));
         precedent=ids.at(-1);
       }
     }

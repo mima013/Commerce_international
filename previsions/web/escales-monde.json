@@ -17,8 +17,8 @@
       "url": "https://english.shanghai.gov.cn/en-Policies/20260106/5072080573714fc486f9b50c394d268d.html"
     },
     "terminal-yangshan": {
-      "nom": "Yangshan, phases I à III · position représentative du terminal",
-      "url": "https://www.aiscatcher.org/place/6550/yangshan-container-terminal-phases-i-iii"
+      "nom": "OpenStreetMap · façade d’accostage du terminal de Yangshan",
+      "url": "https://www.openstreetmap.org/node/2390609752"
     },
     "chenal-yangshan": {
       "nom": "Administration de la sécurité maritime de Shanghai · secteurs de pilotage de Yangshan",
@@ -440,8 +440,20 @@
       "port": {
         "id": "yangshan",
         "nom": "Shanghai – terminal de Yangshan",
-        "lon": 122.07436,
-        "lat": 30.6215,
+        "lon": 122.0706641,
+        "lat": 30.6158194,
+        "detail": "Le repère marque le bord du quai de Yangshan, sur la façade maritime du terre-plein. Il illustre une arrivée possible pour ce lot.",
+        "approche": {
+          "depuis": "chn-3",
+          "via": [
+            [122.15, 30.577],
+            [122.1025, 30.594],
+            [122.087, 30.601],
+            [122.0735, 30.6108],
+            [122.0703, 30.6153]
+          ],
+          "precision": "Depuis le secteur Y3, le tracé indicatif passe au sud des îles et rejoint le bord du quai sur le terre-plein de Yangshan. Les points de tracé illustrent l’approche du scénario."
+        },
         "pays": "Chine",
         "source": "terminal-yangshan"
       },

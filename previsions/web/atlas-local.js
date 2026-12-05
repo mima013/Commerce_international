@@ -82,7 +82,8 @@
     let centreX=(minLon+maxLon)/2, centreY=(minLat+maxLat)/2;
     const meritime=section.mode==="mer" || section.mode==="commerce";
     let cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
-    const minimum = section.mode === "repere" ? 10 : section.fondMondial ? .35 : .075;
+    const aYangshan = international?.choix.iso3 === "CHN" && coords.every(p => fondYangshan.contient(...p));
+    const minimum = section.mode === "repere" ? 10 : section.fondMondial && !aYangshan ? .35 : .075;
     const echelleNormale=Math.min((largeur-86)/Math.max(minimum,(maxLon-minLon)*cos),(hauteur-73)/Math.max(minimum,maxLat-minLat));
     let echelle=echelleNormale;
     if (zoomPoint && pointActif) {
@@ -90,6 +91,9 @@
       centreX=point.lon; centreY=point.lat;
       cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
       echelle=Math.max(echelleNormale*2, Math.min(meritime?70:360, echelleNormale*8));
+      if (aYangshan && point.type === "port") {
+        echelle=Math.max(echelle, Math.min((largeur-86)/(.12*cos),(hauteur-73)/.075));
+      }
     }
     const proj=([x,y])=>[(x-centreX)*cos*echelle+largeur/2,(centreY-y)*echelle+hauteur/2];
     const inverse=(x,y)=>[(x-largeur/2)/echelle/cos+centreX,centreY-(y-hauteur/2)/echelle];
@@ -172,6 +176,9 @@
       couche(eau,{fill:ocean?mer:surface?"#b8d6db":"none",stroke:ocean?"none":surface?"#9bbdc4":"#90b9bf","stroke-width":surface?.7:1});
     }
     for(const r of geo.routes||[]) couche(r,{fill:"none",stroke:"#c0ac8d","stroke-width":1.2});
+    const avecYangshan = section.fondMondial && international.choix.iso3 === "CHN" && croise(fondYangshan.bbox,fen);
+    if (avecYangshan) fondYangshan.dessiner(fond, projection.proj, mer, "#f2d6a3");
+    if (international) fondYangshan.credit(id("dm-credit-yangshan"),Boolean(avecYangshan));
     const c = couleurTroncon();
     const trace=chemin(section.coords);
     if (section.coords.length>1) {
@@ -237,7 +244,9 @@
       const label=p.label||p.centre;
       const candidats=Array.isArray(label)?[projection.proj(label)]:[];
       for(const v of [.24,.73,.48,.12,.89]) for(const u of [.23,.72,.48,.13,.9]) candidats.push([u*w,v*h]);
-      const positionNom=candidats.find(([x,y])=>libre(x-largeur/2,y-12,largeur,15)&&dansPolygone(projection.inv(x,y),p.geometry));
+      const positionNom=candidats.find(([x,y])=>libre(x-largeur/2,y-12,largeur,15)
+        && !(avecYangshan && fondYangshan.contient(...projection.inv(x,y)))
+        && dansPolygone(projection.inv(x,y),p.geometry));
       if(positionNom) {
         const [x,y]=positionNom;
         placerTexte(fond,nom,x,y,{taille:12,gras:700,couleur:"#62725b",ancre:"middle"});
