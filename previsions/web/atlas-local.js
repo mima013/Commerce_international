@@ -14,7 +14,7 @@
   let depart = departSelectionne();
   let port = formulaire.elements.port_transit.value, actif = false, axeCourant = 1, fractionCourante = 0;
   let position = null, dernierLieuAnnonce, documentaire = null;
-  let international = null, memoireLocale = null;
+  let international = null, memoireLocale = null, auQuaiPrecedent=false;
   let etatDoc = "pret", tempsDoc = 0, profilDoc = null, imageDoc = null, dernierInstantDoc = null;
   const lireJSON = nom => JSON.parse(id(nom).textContent);
   const svg = (parent, nom, attrs, libelle) => {
@@ -81,12 +81,14 @@
     let minLon=Math.min(...lon), maxLon=Math.max(...lon), minLat=Math.min(...lat), maxLat=Math.max(...lat);
     let centreX=(minLon+maxLon)/2, centreY=(minLat+maxLat)/2;
     const meritime=section.mode==="mer" || section.mode==="commerce";
-    const cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
-    const echelleNormale=Math.min((largeur-86)/Math.max(.075,(maxLon-minLon)*cos),(hauteur-73)/Math.max(.075,maxLat-minLat));
+    let cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
+    const minimum = section.mode === "repere" ? 10 : section.fondMondial ? .35 : .075;
+    const echelleNormale=Math.min((largeur-86)/Math.max(minimum,(maxLon-minLon)*cos),(hauteur-73)/Math.max(minimum,maxLat-minLat));
     let echelle=echelleNormale;
     if (zoomPoint && pointActif) {
       const point=donnees.points[pointActif];
       centreX=point.lon; centreY=point.lat;
+      cos=Math.max(.25,Math.cos(centreY*Math.PI/180));
       echelle=Math.max(echelleNormale*2, Math.min(meritime?70:360, echelleNormale*8));
     }
     const proj=([x,y])=>[(x-centreX)*cos*echelle+largeur/2,(centreY-y)*echelle+hauteur/2];
@@ -148,18 +150,17 @@
     svg(fond,"rect",{width:w,height:h,fill:mer});
     const paysVisibles=[];
     const commerce=section.mode==="commerce";
-    if (commerce) {
-      const [x,y]=projection.proj([-180,85]), [u,v]=projection.proj([-179.6,84.6]);
-      const groupe=svg(fond,"g",{transform:"matrix("+[u-x,0,0,v-y,x,y].join(" ")+")"});
-      for (const p of international.fond.countries) {
-        if (!p.d) continue;
-        svg(groupe,"path",{d:p.d,fill:p.iso3===international.choix.iso3?"#f2d6a3":p.iso3==="COD"?"#d6e5ba":"#e5e7d7",
-          stroke:"#909a8a","stroke-width":.85,"vector-effect":"non-scaling-stroke","stroke-linejoin":"round"});
-      }
+    let geo = fondGeo;
+    if (section.fondMondial) {
+      // Utiliser un jeu local seulement s’il couvre tout l’écran. Le bord d’un
+      // extrait géographique ne doit jamais être confondu avec une côte.
+      const local = international.locauxArrivee.find(({bbox}) => bbox && bbox[0]<=fen[0] && bbox[1]<=fen[1] && bbox[2]>=fen[2] && bbox[3]>=fen[3]);
+      geo = local || international.fond;
+      id("dm-fond-nom").textContent = local ? "Fond local de la zone d’arrivée à 1 : 10 000 000" : "Fond mondial généralisé";
     }
-    const geo = commerce ? {} : fondGeo;
     for (const p of geo.pays || []) {
-      if(couche(p,{fill:couleurs[p.code] || "#e5e7d7",stroke:"#7b8579","stroke-width":1.3})) paysVisibles.push(p);
+      const teinte = section.fondMondial && p.code === international.choix.iso3 ? "#f2d6a3" : couleurs[p.code];
+      if(couche(p,{fill:teinte || "#e5e7d7",stroke:"#7b8579","stroke-width":1.3})) paysVisibles.push(p);
     }
     for(const p of geo.provinces||[]) couche(p,{fill:"none",stroke:"#aaa990","stroke-width":.85,"stroke-dasharray":"3 3"});
     const vuePortuaire=fen[2]-fen[0]<2;
@@ -173,8 +174,10 @@
     for(const r of geo.routes||[]) couche(r,{fill:"none",stroke:"#c0ac8d","stroke-width":1.2});
     const c = couleurTroncon();
     const trace=chemin(section.coords);
-    svg(ligne,"path",{d:trace,fill:"none",stroke:"#fffaf0","stroke-width":6.7,"stroke-linejoin":"round","stroke-linecap":"round"});
-    svg(ligne,"path",{d:trace,fill:"none",stroke:c,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":commerce?"3 5":section.mode==="mer"?"6 4":section.mode==="rail"?"8 2":"none"});
+    if (section.coords.length>1) {
+      svg(ligne,"path",{d:trace,fill:"none",stroke:"#fffaf0","stroke-width":6.7,"stroke-linejoin":"round","stroke-linecap":"round"});
+      svg(ligne,"path",{d:trace,fill:"none",stroke:c,"stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":commerce?"3 5":section.mode==="mer"?"6 4":section.mode==="rail"?"8 2":"none"});
+    }
     function afficherPoint(cle,prioritaire) {
       const p=donnees.points[cle], [x,y]=projection.proj(xy(p));
       if(x<-5||x>w+5||y<-5||y>h+5) return;
@@ -227,6 +230,7 @@
       }
     }
     // Les noms des pays restent sur leur territoire, même près d'une frontière décentrée.
+    if (section.fondMondial) paysVisibles.sort((a,b) => Number(b.code===international.choix.iso3)-Number(a.code===international.choix.iso3));
     for(const p of paysVisibles) {
       const nom=p.nom==="République démocratique du Congo"?"RDC":p.nom;
       const largeur=nom.length*7.1;
@@ -308,14 +312,14 @@
     id("atlas-local-precedent").disabled=i===0;
     id("atlas-local-suivant").disabled=i===parcours.length-1;
     const numero=i+1;
-    const modeLegende={mer:"Par mer",route:"Par route",rail:"Par rail",terre:"Par voie terrestre",commerce:"Destination du scénario",depart:"En RDC"};
+    const modeLegende={mer:"Par mer",route:"Par route",rail:"Par rail",terre:"Par voie terrestre",commerce:"Liaison commerciale",depart:"En RDC",repere:"Repère de destination"};
     const modeTexte=section.mode==="mer"?"Tracé maritime indicatif":modeLegende[section.mode]||section.mode;
     const kilometrage=Number.isFinite(section.distance_km)?"≈ "+section.distance_km.toLocaleString("fr-FR")+" km":"";
     const voie=(section.route||"").replace(/^Passage maritime indicatif · /i,"");
     id("atlas-local-route").textContent=[modeTexte,voie,kilometrage].filter(Boolean).join(" · ");
     id("atlas-local-nombre").textContent="Tronçon "+numero+" / "+parcours.length;
     id("atlas-local-precision").textContent=voiciSource(section);
-    if (international) actualiserLegendeInternationale(section.mode === "commerce");
+    if (international) actualiserLegendeInternationale();
     const liste=id("atlas-local-points");
     liste.replaceChildren();
     section.points.forEach((cle,j)=>{
@@ -335,7 +339,7 @@
     mettreFiche(); dessiner();
   }
   function dessinerCargo() {
-    if (!actif || !position || !projection || position.index!==index) {
+    if (!actif || !position || !projection || position.index!==index || section?.mode==="repere") {
       repereCargo.style.display="none";
       return;
     }
@@ -348,12 +352,24 @@
   svg(repereCargo,"path",{d:"M-2.3 -2.5v5 M.3 -2.5v5 M2.8 -2.5v5",stroke:"#774b24","stroke-width":.8});
   function localiser(axe,fraction) {
     if(axe<=2) return {index:0,repere:parcours[0].points[0],coords:xy(donnees.points[parcours[0].points[0]])};
-    if(axe>=6) {
+    if (axe>=5 && international?.indisponible) {
+      return pointDuTroncon(parcours[international.premierApresPort],0);
+    }
+    if(axe>=7 || (axe===6 && (!international || !parcours.some(s=>s.axe===6))) || (international?.choix.portSeulement && axe>=5)) {
       const i=parcours.length-1, points=parcours[i].points;
       return {index:i,repere:points[points.length-1], coords:xy(donnees.points[points[points.length-1]])};
     }
-    const segments = international && axe === 4 ? parcours.filter(s => s.mode !== "commerce") : parcours.filter(s=>s.axe===axe);
-    if(!segments.length) return null;
+    const segments = international && axe === 4 ? parcours.slice(0,international.premierApresPort) : parcours.filter(s=>s.axe===axe);
+    if(!segments.length) {
+      if (international && axe===5) {
+        const dernier = parcours[international.premierApresPort-1];
+        return pointDuTroncon(dernier,dernier.longueur);
+      }
+      return null;
+    }
+    // Le dernier segment peut être un quai ou deux repères au même endroit.
+    // À la fin d’un axe on sélectionne toujours sa destination explicite.
+    if (fraction>=1) return pointDuTroncon(segments.at(-1),segments.at(-1).longueur);
     let reste=segments.reduce((s,troncon)=>s+troncon.longueur,0)*Math.min(1,Math.max(0,fraction));
     let actuel=segments[segments.length-1];
     for (const s of segments) {
@@ -489,6 +505,7 @@
       panneau.querySelector(".atlas-local-legende").append(id("dm-legende-partenaire"),id("dm-legende-liaison"));
     }
     international=contexte;
+    auQuaiPrecedent=false;
     documentaire=null;
     donnees={...donneesRoutesCarte,points:contexte.points};
     depart=contexte.choix.origine; port=contexte.choix.port;
@@ -498,28 +515,42 @@
     id("atlas-local-statut").hidden=true;
     preparer();
   }
-  function avancerInternational(axe,fraction) {
+  function avancerInternational(axe,fraction,auQuai=false) {
     if (!international || !actif) return;
     // Dans la vue mondiale les formalités A3 se déroulent au départ et A4
     // parcourt le corridor entier. Sans port imposé, A4 reste au départ.
+    if (auQuai && !auQuaiPrecedent) {suivi.checked=true; zoomPoint=false;}
+    auQuaiPrecedent=auQuai;
+    if (auQuai && international.premierApresPort < parcours.length) {
+      const poste=parcours[international.premierApresPort];
+      suivrePosition(poste.axe,0);
+      return;
+    }
     const geographique=axe<=3 || (axe===4 && !port) ? 1 : axe;
     suivrePosition(geographique,fraction);
   }
-  function actualiserLegendeInternationale(commerce) {
+  function actualiserLegendeInternationale() {
     const hote=panneau.parentElement;
-    hote.classList.toggle("en-liaison",commerce);
-    id("dm-commerce").hidden=!commerce;
+    const suite=section.prolongement===true, commerce=section.mode==="commerce" && section.coords.length>1;
+    hote.classList.toggle("fond-mondial",Boolean(section.fondMondial));
+    hote.classList.toggle("repere-isole",section.mode==="repere");
+    id("dm-commerce").hidden=!suite;
+    id("dm-credit-mondial").hidden=!section.fondMondial;
     id("dm-legende-liaison").hidden=!commerce;
-    id("dm-legende-partenaire").hidden=!commerce || Boolean(international.choix.pointArrivee);
-    if (!commerce) return;
-    id("dm-precision").textContent=section.precision;
+    id("dm-legende-partenaire").hidden=!section.points.some(k=>donnees.points[k].type==="partenaire");
+    if (!suite) return;
+    id("dm-precision").textContent=voiciSource(section);
     const sources=id("dm-wits"), ligne=international.choix.observations?.[0];
     sources.replaceChildren();
+    const liens=[...(section.sources || [])];
     if (ligne) {
+      liens.push({nom:"WITS · déclaration commerciale",url:"https://wits.worldbank.org/trade/comtrade/en/country/ZAR/year/"+ligne.year+"/tradeflow/Exports/partner/ALL/product/"+ligne.code});
+    }
+    for (const s of liens) {
       const a=document.createElement("a");
-      a.href="https://wits.worldbank.org/trade/comtrade/en/country/ZAR/year/"+ligne.year+"/tradeflow/Exports/partner/ALL/product/"+ligne.code;
-      a.target="_blank"; a.rel="noopener"; a.textContent="WITS · déclaration commerciale";
-      sources.append(" · ",a);
+      a.href=s.url; a.target="_blank"; a.rel="noopener"; a.textContent=s.nom;
+      if (sources.childNodes.length) sources.append(" · ");
+      sources.append(a);
     }
   }
   function fermerInternational() {

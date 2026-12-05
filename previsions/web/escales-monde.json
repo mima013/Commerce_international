@@ -1,0 +1,1472 @@
+{
+  "sources": {
+    "repertoire": {
+      "nom": "SeaRoute · répertoire géoréférencé des ports",
+      "url": "https://github.com/genthalili/searoute-py/blob/ce2d02813fd0c67dbc50428ffd5511c7485c13f7/searoute/data/ports.geojson"
+    },
+    "unlocode": {
+      "nom": "CEE-ONU · répertoire UN/LOCODE des lieux de transport et des ports",
+      "url": "https://unece.org/trade/cefact/unlocode-code-list-country-and-territory"
+    },
+    "geonames": {
+      "nom": "GeoNames · repères urbains, CC BY 4.0",
+      "url": "https://www.geonames.org/about.html"
+    },
+    "shanghai": {
+      "nom": "Municipalité de Shanghai · zone portuaire de Yangshan",
+      "url": "https://english.shanghai.gov.cn/en-Policies/20260106/5072080573714fc486f9b50c394d268d.html"
+    },
+    "terminal-yangshan": {
+      "nom": "Yangshan, phases I à III · position représentative du terminal",
+      "url": "https://www.aiscatcher.org/place/6550/yangshan-container-terminal-phases-i-iii"
+    },
+    "chenal-yangshan": {
+      "nom": "Administration de la sécurité maritime de Shanghai · secteurs de pilotage de Yangshan",
+      "url": "https://www.sh.msa.gov.cn/u/cms/www1573350247793.pdf#page=9"
+    },
+    "approche-yangshan": {
+      "nom": "National Geospatial-Intelligence Agency · Sailing Directions, Huangzeyang",
+      "url": "https://msi.nga.mil/api/publications/download?key=16694491%2FSFH00000%2FPub157bk.pdf#page=252"
+    },
+    "new-york": {
+      "nom": "US Army Corps of Engineers · chenaux du port de New York et du New Jersey",
+      "url": "https://www.nan.usace.army.mil/Portals/37/Appendix%20B1%20-%20Channel%20Design.pdf#page=9"
+    },
+    "ambrose": {
+      "nom": "NOAA · station d’approche de New York (Ambrose Light)",
+      "url": "https://www.ndbc.noaa.gov/station_page.php?station=44065"
+    },
+    "narrows": {
+      "nom": "US Coast Guard · repère du pont Verrazzano-Narrows",
+      "url": "https://navcen.uscg.gov/sites/default/files/pdf/lightLists/LightList_V1_2023.pdf#page=361"
+    },
+    "elizabeth": {
+      "nom": "NOAA · station côtière de Port Elizabeth, Newark Bay",
+      "url": "https://www.tidesandcurrents.noaa.gov/benchmarks/8530882.html"
+    },
+    "bergen": {
+      "nom": "NOAA · repères de Bergen Point et de la baie de Newark",
+      "url": "https://tidesandcurrents.noaa.gov/tide_pred_stn_history.html?gid=1406"
+    },
+    "maas": {
+      "nom": "Autorité portuaire de Rotterdam · carte des approches de la Meuse",
+      "url": "https://www.portofrotterdam.com/sites/default/files/2023-07/procedure-VHF-communication-VTS-HCC-2023-English.pdf#page=7"
+    },
+    "maas-terminal": {
+      "nom": "Dynamar · implantation du terminal à conteneurs Maasvlakte II",
+      "url": "https://dynamar.com/wp-content/uploads/2023/07/Sample-Ports-Terminals.pdf#page=26"
+    },
+    "rhin": {
+      "nom": "Commission européenne · corridor de fret Rhin–Alpes",
+      "url": "https://transport.ec.europa.eu/other-pages/transport-basic-page/rhine-alpine-core-network-corridor_en"
+    },
+    "bar": {
+      "nom": "Banque européenne d’investissement · axe ferroviaire du port de Bar à Belgrade",
+      "url": "https://www.eib.org/en/press/all/2025-556-european-union-to-invest-eur175-million-to-upgrade-bar-golubovci-railway-line"
+    },
+    "maputo": {
+      "nom": "International Trade Administration · corridor de Maputo vers l’Eswatini",
+      "url": "https://www.trade.gov/market-intelligence/mozambique-infrastructure-ports-and-corridors"
+    },
+    "mombasa": {
+      "nom": "Kenya Ports Authority · situation des quais dans le port de Mombasa",
+      "url": "https://www.kpa.co.ke/Berth%201114%20Development%20Financing/ESIA%20REPORT/ESIA%20Consultant%20Update%20on%20AFD%20comments1.pdf#page=25"
+    },
+    "nord": {
+      "nom": "Autorité du corridor nord · réseau routier depuis Mombasa",
+      "url": "https://www.ttcanc.org/corridor-infrastructure/road-network/"
+    },
+    "wbcg": {
+      "nom": "Walvis Bay Corridor Group · Copperbelt et Ndola",
+      "url": "https://www.wbcg.com.na/the-walvis-bay-ndola-lubumbashi-development-corridor/"
+    },
+    "cocos": {
+      "nom": "Ministère australien de l’Agriculture · Cocos (Keeling) Islands Port, point d’entrée commercial",
+      "url": "https://www.agriculture.gov.au/biosecurity-trade/aircraft-vessels-military/vessels/first-point-entry-and-non-first-point-entry/seaport-locations"
+    },
+    "heard": {
+      "nom": "Programme antarctique australien · îles et réserve de Heard-et-MacDonald",
+      "url": "https://www.antarctica.gov.au/antarctic-operations/stations-and-field-locations/heard-island/"
+    },
+    "heard-acces": {
+      "nom": "Australian Antarctic Division · accès maritime à Heard, aménagements et mouillages",
+      "url": "https://www.antarctica.gov.au/site/assets/files/61235/himi_management_plan_2014_2024.pdf#page=62"
+    },
+    "wilhelmshaven": {
+      "nom": "Niedersachsen Ports · Port Information Guide Wilhelmshaven",
+      "url": "https://www.nports.de/media/haefen/wilhelmshaven/downloads/nports-port-wilhelmshaven-port-information-guide.pdf#page=17"
+    },
+    "hongkong": {
+      "nom": "Conseil de développement maritime et portuaire de Hong Kong · terminaux de Kwai Tsing",
+      "url": "https://www.hkmpdb.gov.hk/en/port.html"
+    },
+    "nouakchott": {
+      "nom": "IMAN · caractérisation du port de Nouakchott",
+      "url": "https://www.iman.mr/en/ports-en-mauritanie/"
+    },
+    "karachi": {
+      "nom": "ICTSI · localisation du terminal de conteneurs du quai est de Karachi",
+      "url": "https://cdnweb.ictsi.com/s3fs-public/2021-09/ictsi-factbook-v3.5_09.01.21-web.pdf#page=33"
+    },
+    "abidjan": {
+      "nom": "Port autonome d’Abidjan · autorité portuaire",
+      "url": "https://www.portabidjan.ci/"
+    },
+    "routes-projet": {
+      "nom": "Commerce international · repères géographiques des ports et accès du projet",
+      "url": "https://github.com/mima013/Commerce_international/tree/44427f31b8a11c6d64198f566899128bf8772df4/previsions/web"
+    },
+    "reseau-mer": {
+      "nom": "SeaRoute · sommets de réseau maritime généralisés (Eurostat / SeaRoute)",
+      "url": "https://github.com/genthalili/searoute-py/blob/ce2d02813fd0c67dbc50428ffd5511c7485c13f7/searoute/data/marnet_searoute.geojson"
+    },
+    "cocos-carte": {
+      "nom": "Australian Maritime Safety Authority · carte des eaux des îles Cocos",
+      "url": "https://www.amsa.gov.au/sites/default/files/2024-08/ex38-schedule-3-cocos-keeling-islands.pdf"
+    },
+    "victoria": {
+      "nom": "Seychelles Ports Authority · limites et eaux du port de Victoria",
+      "url": "https://faolex.fao.org/docs/pdf/SEY233893.pdf#page=18"
+    },
+    "hongkong-chenaux": {
+      "nom": "Département de la Marine de Hong Kong · chenaux principaux et East Lamma Channel",
+      "url": "https://www.mardep.gov.hk/en/public-services/port-services/fairway/index.html"
+    },
+    "vung-tau": {
+      "nom": "Guide portuaire de Vũng Tàu · entrée dans la baie de Gành Rái et la rivière Thị Vải",
+      "url": "https://mmmarine.com.vn/wp-content/uploads/2026/04/PVGAS-VUNG-TAU-TERMINAL-Rev-04.-2023.pdf#page=11"
+    },
+    "emmerich": {
+      "nom": "Conseil de l’UE · liaisons ferroviaires transfrontalières Rhin–Alpes",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-7207-2019-REV-1/en/pdf#page=73"
+    },
+    "vrbnica": {
+      "nom": "CEE-ONU · points-frontières ferroviaires Vrbnica / Bijelo Polje",
+      "url": "https://unece.org/sites/default/files/2021-02/ECE-TRANS-WP.24-147e.pdf#page=18"
+    },
+    "lomahasha": {
+      "nom": "Conseil municipal de Manzini · liaison par le poste de Lomahasha",
+      "url": "https://manzinicity.co.sz/how-to-get-to-manzini/"
+    },
+    "malaba": {
+      "nom": "AUDA-NEPAD · poste-frontière de Malaba entre le Kenya et l’Ouganda",
+      "url": "https://au-pida.org/events/wp-content/uploads/2024/11/One-Stop-Border-Post-OSBP-Status-Report.pdf"
+    },
+    "atlas-cove": {
+      "nom": "Australian Antarctic Data Centre · coordonnées d’Atlas Cove",
+      "url": "https://data.aad.gov.au/aadc/gaz/display_name.cfm?gaz_id=366"
+    },
+    "ile-heard": {
+      "nom": "Australian Antarctic Data Centre · île Heard, repères géographiques",
+      "url": "https://data.aad.gov.au/aadc/gaz/place_names_near_place.cfm?country_id=36&lat=-53.10&lon=73.53&offset=2.0&place_name=Heard+Island"
+    },
+    "jnpa": {
+      "nom": "Jawaharlal Nehru Port Authority · port de Nhava Sheva et bassin de Mumbai",
+      "url": "https://www.jnport.gov.in/"
+    }
+  },
+  "destinations": {
+    "AGO": {
+      "region": "guinee",
+      "port": {
+        "id": "aolad",
+        "nom": "Luanda",
+        "lon": 13.25501,
+        "lat": -8.80818,
+        "pays": "Angola",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "ago-1",
+          "nom": "Approche de la baie de Luanda",
+          "lon": 13.07373,
+          "lat": -8.55929,
+          "pays": "Angola",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "ARE": {
+      "region": "golfe_persique",
+      "port": {
+        "id": "aejea",
+        "nom": "Jebel Ali",
+        "lon": 55.0518,
+        "lat": 25.01949,
+        "pays": "Émirats arabes unis",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "are-1",
+          "nom": "Golfe Persique · approche de Jebel Ali",
+          "lon": 54.99069,
+          "lat": 25.32168,
+          "pays": "Émirats arabes unis",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "AUS": {
+      "region": "indien",
+      "port": {
+        "id": "aufre",
+        "nom": "Fremantle",
+        "lon": 115.75195,
+        "lat": -32.03743,
+        "pays": "Australie",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "aus-1",
+          "nom": "Océan Indien · large de Fremantle",
+          "lon": 115.62698,
+          "lat": -31.96381,
+          "pays": "Australie",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "BEL": {
+      "region": "mer_nord",
+      "port": {
+        "id": "bezee",
+        "nom": "Zeebruges",
+        "lon": 3.21728,
+        "lat": 51.33707,
+        "pays": "Belgique",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "bel-1",
+          "nom": "Mer du Nord · approche de Zeebruges",
+          "lon": 3.4,
+          "lat": 51.5,
+          "pays": "Belgique",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "BRA": {
+      "region": "bresil",
+      "port": {
+        "id": "brssz",
+        "nom": "Santos",
+        "lon": -46.32079,
+        "lat": -23.97377,
+        "pays": "Brésil",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "bra-1",
+          "nom": "Baie de Santos",
+          "lon": -46.3,
+          "lat": -24.3,
+          "pays": "Brésil",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "CAN": {
+      "region": "atlantique_nord",
+      "port": {
+        "id": "cahal",
+        "nom": "Halifax",
+        "lon": -63.57388,
+        "lat": 44.62582,
+        "pays": "Canada",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "can-1",
+          "nom": "Entrée de la rade de Halifax",
+          "lon": -63.48793,
+          "lat": 44.53518,
+          "pays": "Canada",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "CCK": {
+      "region": "indien",
+      "port": {
+        "id": "cck-port",
+        "nom": "Port des îles Cocos (Keeling)",
+        "lon": 96.81086,
+        "lat": -12.05529,
+        "pays": "Îles des Cocos (Keeling)",
+        "source": "cocos"
+      },
+      "source": "cocos",
+      "note": "Point d’entrée commercial désigné par les autorités australiennes. Le registre commercial ne précise ni navire ni terminal.",
+      "intermediaires": [
+        {
+          "id": "cck-1",
+          "nom": "Au nord de l’atoll des Cocos",
+          "lon": 96.84,
+          "lat": -11.98,
+          "pays": "Îles des Cocos (Keeling)",
+          "source": "cocos-carte"
+        },
+        {
+          "id": "cck-2",
+          "nom": "Approche nord du port des Cocos",
+          "lon": 96.825,
+          "lat": -12.03,
+          "pays": "Îles des Cocos (Keeling)",
+          "source": "cocos-carte"
+        }
+      ]
+    },
+    "CHE": {
+      "region": "mer_nord",
+      "port": {
+        "id": "nlrtm",
+        "nom": "Rotterdam – Maasvlakte II",
+        "lon": 3.9918,
+        "lat": 51.9432,
+        "pays": "Pays-Bas",
+        "source": "maas-terminal"
+      },
+      "source": "rhin",
+      "intermediaires": [
+        {
+          "id": "nld-1",
+          "nom": "Approche de la Meuse",
+          "lon": 3.85,
+          "lat": 52.005,
+          "pays": "Pays-Bas",
+          "source": "maas"
+        },
+        {
+          "id": "nld-2",
+          "nom": "Entrée du port de Rotterdam",
+          "lon": 4.052,
+          "lat": 51.985,
+          "pays": "Pays-Bas",
+          "source": "maas"
+        },
+        {
+          "id": "nld-3",
+          "nom": "Yangtzekanaal",
+          "lon": 4.026,
+          "lat": 51.964,
+          "pays": "Pays-Bas",
+          "source": "maas"
+        }
+      ],
+      "modeInterieur": "rail",
+      "pointsTerrestres": [
+        {
+          "id": "nl-zevenaar",
+          "nom": "Zevenaar",
+          "lon": 6.07083,
+          "lat": 51.93,
+          "pays": "Pays-Bas",
+          "source": "geonames"
+        },
+        {
+          "id": "de-emmerich",
+          "nom": "Emmerich · passage frontalier ferroviaire",
+          "lon": 6.24792,
+          "lat": 51.83933,
+          "pays": "Allemagne",
+          "source": "emmerich",
+          "type": "frontiere"
+        },
+        {
+          "id": "de-duisburg",
+          "nom": "Duisbourg",
+          "lon": 6.76516,
+          "lat": 51.43247,
+          "pays": "Allemagne",
+          "source": "geonames"
+        },
+        {
+          "id": "de-koln",
+          "nom": "Cologne",
+          "lon": 6.95,
+          "lat": 50.93333,
+          "pays": "Allemagne",
+          "source": "geonames"
+        },
+        {
+          "id": "de-mannheim",
+          "nom": "Mannheim",
+          "lon": 8.46694,
+          "lat": 49.4891,
+          "pays": "Allemagne",
+          "source": "geonames"
+        },
+        {
+          "id": "de-karlsruhe",
+          "nom": "Karlsruhe",
+          "lon": 8.40444,
+          "lat": 49.00937,
+          "pays": "Allemagne",
+          "source": "geonames"
+        },
+        {
+          "id": "de-weil-am-rhein",
+          "nom": "Weil am Rhein",
+          "lon": 7.62082,
+          "lat": 47.59331,
+          "pays": "Allemagne",
+          "source": "geonames"
+        }
+      ],
+      "ville": {
+        "id": "ch-basel",
+        "nom": "Bâle",
+        "lon": 7.57327,
+        "lat": 47.55839,
+        "pays": "Suisse",
+        "source": "geonames"
+      }
+    },
+    "CHN": {
+      "region": "chine_est",
+      "port": {
+        "id": "yangshan",
+        "nom": "Shanghai – terminal de Yangshan",
+        "lon": 122.07436,
+        "lat": 30.6215,
+        "pays": "Chine",
+        "source": "terminal-yangshan"
+      },
+      "source": "shanghai",
+      "intermediaires": [
+        {
+          "id": "chn-1",
+          "nom": "Mer de Chine orientale · Huangzeyang",
+          "lon": 122.54722,
+          "lat": 30.50472,
+          "pays": "Chine",
+          "source": "approche-yangshan"
+        },
+        {
+          "id": "chn-2",
+          "nom": "Approche orientale de Yangshan",
+          "lon": 122.49217,
+          "lat": 30.51783,
+          "pays": "Chine",
+          "source": "chenal-yangshan"
+        },
+        {
+          "id": "chn-3",
+          "nom": "Chenal principal de Yangshan · secteur Y3",
+          "lon": 122.29217,
+          "lat": 30.551,
+          "pays": "Chine",
+          "source": "chenal-yangshan"
+        }
+      ]
+    },
+    "CIV": {
+      "region": "guinee",
+      "port": {
+        "id": "ciabj",
+        "nom": "Abidjan",
+        "lon": -4.016,
+        "lat": 5.276,
+        "pays": "Côte d’Ivoire",
+        "source": "routes-projet"
+      },
+      "source": "abidjan",
+      "intermediaires": [
+        {
+          "id": "civ-1",
+          "nom": "Passe du canal de Vridi",
+          "lon": -4.012,
+          "lat": 5.238,
+          "pays": "Côte d’Ivoire",
+          "source": "routes-projet"
+        },
+        {
+          "id": "civ-2",
+          "nom": "Canal de Vridi",
+          "lon": -4.013,
+          "lat": 5.2462,
+          "pays": "Côte d’Ivoire",
+          "source": "routes-projet"
+        }
+      ]
+    },
+    "CUW": {
+      "region": "caraibes",
+      "port": {
+        "id": "cwwil",
+        "nom": "Willemstad",
+        "lon": -68.90764,
+        "lat": 12.09666,
+        "pays": "Curaçao",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "cuw-1",
+          "nom": "Mer des Caraïbes · approche de Willemstad",
+          "lon": -68.85681,
+          "lat": 12.00574,
+          "pays": "Curaçao",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "DEU": {
+      "region": "mer_nord",
+      "port": {
+        "id": "dewvn",
+        "nom": "Wilhelmshaven – JadeWeserPort",
+        "lon": 8.14645,
+        "lat": 53.59365,
+        "pays": "Allemagne",
+        "source": "wilhelmshaven"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "deu-1",
+          "nom": "Approche de l’estuaire de la Jade",
+          "lon": 8.25,
+          "lat": 53.9,
+          "pays": "Allemagne",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "FIN": {
+      "region": "mer_nord",
+      "port": {
+        "id": "fihko",
+        "nom": "Hanko",
+        "lon": 22.95731,
+        "lat": 59.81945,
+        "pays": "Finlande",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "fin-1",
+          "nom": "Baltique · approche de Hanko",
+          "lon": 23.127,
+          "lat": 59.7545,
+          "pays": "Finlande",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "GBR": {
+      "region": "mer_nord",
+      "port": {
+        "id": "gbfxt",
+        "nom": "Felixstowe",
+        "lon": 1.34445,
+        "lat": 51.95793,
+        "pays": "Royaume-Uni",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "gbr-1",
+          "nom": "Approche de Harwich et Felixstowe",
+          "lon": 1.5065,
+          "lat": 51.87883,
+          "pays": "Royaume-Uni",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "HKG": {
+      "region": "chine_sud",
+      "port": {
+        "id": "hkhkg",
+        "nom": "Hong Kong – terminaux de Kwai Tsing",
+        "lon": 114.125,
+        "lat": 22.343,
+        "pays": "Hong Kong (Chine)",
+        "source": "hongkong"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "hkg-1",
+          "nom": "Approche sud-est de Hong Kong",
+          "lon": 114.3,
+          "lat": 22.18,
+          "pays": "Hong Kong (Chine)",
+          "source": "hongkong-chenaux"
+        },
+        {
+          "id": "hkg-2",
+          "nom": "East Lamma Channel",
+          "lon": 114.123,
+          "lat": 22.247,
+          "pays": "Hong Kong (Chine)",
+          "source": "hongkong-chenaux"
+        },
+        {
+          "id": "hkg-3",
+          "nom": "Approche ouest de Victoria Harbour",
+          "lon": 114.111,
+          "lat": 22.29,
+          "pays": "Hong Kong (Chine)",
+          "source": "hongkong-chenaux"
+        },
+        {
+          "id": "hkg-4",
+          "nom": "Entrée du bassin de Kwai Chung",
+          "lon": 114.119,
+          "lat": 22.325,
+          "pays": "Hong Kong (Chine)",
+          "source": "hongkong-chenaux"
+        }
+      ]
+    },
+    "HMD": {
+      "region": "indien",
+      "indisponible": true,
+      "motif": "Territoire austral inhabité et protégé, sans infrastructure portuaire commerciale. Atlas Cove est une anse de visite occasionnelle soumise à autorisation. Aucun acheminement commercial détaillé n’est documenté.",
+      "source": "heard-acces",
+      "lieu": {
+        "id": "ile-heard",
+        "nom": "Île Heard · océan Indien austral",
+        "lon": 73.53,
+        "lat": -53.1,
+        "pays": "Îles Heard-et-MacDonald",
+        "source": "ile-heard"
+      },
+      "reperes": [
+        {
+          "id": "atlas-cove",
+          "nom": "Atlas Cove · anse de l’île Heard",
+          "lon": 73.38611,
+          "lat": -53.02311,
+          "pays": "Îles Heard-et-MacDonald",
+          "source": "atlas-cove"
+        }
+      ]
+    },
+    "IND": {
+      "region": "mer_arabie",
+      "port": {
+        "id": "innsa",
+        "nom": "Nhava Sheva – Jawaharlal Nehru",
+        "lon": 72.955,
+        "lat": 18.953,
+        "pays": "Inde",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "ind-1",
+          "nom": "Mer d’Arabie · au large de Bombay",
+          "lon": 72.4,
+          "lat": 19,
+          "pays": "Inde",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "ind-2",
+          "nom": "Approche du port de Mumbai",
+          "lon": 72.78,
+          "lat": 18.77,
+          "pays": "Inde",
+          "source": "jnpa"
+        },
+        {
+          "id": "ind-3",
+          "nom": "Rade de Mumbai",
+          "lon": 72.865,
+          "lat": 18.89,
+          "pays": "Inde",
+          "source": "jnpa"
+        }
+      ]
+    },
+    "KEN": {
+      "region": "indien",
+      "port": {
+        "id": "kemba",
+        "nom": "Mombasa – Kilindini",
+        "lon": 39.647,
+        "lat": -4.052,
+        "pays": "Kenya",
+        "source": "mombasa"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "ken-1",
+          "nom": "Approche maritime de Mombasa",
+          "lon": 39.83093,
+          "lat": -4.06154,
+          "pays": "Kenya",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "ken-2",
+          "nom": "Entrée de Kilindini",
+          "lon": 39.681,
+          "lat": -4.088,
+          "pays": "Kenya",
+          "source": "mombasa"
+        },
+        {
+          "id": "ken-3",
+          "nom": "Passe de Likoni",
+          "lon": 39.659,
+          "lat": -4.079,
+          "pays": "Kenya",
+          "source": "mombasa"
+        }
+      ]
+    },
+    "KOR": {
+      "region": "japon",
+      "port": {
+        "id": "krpus",
+        "nom": "Busan",
+        "lon": 129.0358,
+        "lat": 35.0982,
+        "pays": "Corée du Sud",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "kor-1",
+          "nom": "Détroit de Corée · approche de Busan",
+          "lon": 129.2,
+          "lat": 35,
+          "pays": "Corée du Sud",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "MOZ": {
+      "region": "mozambique",
+      "port": {
+        "id": "mzmpm",
+        "nom": "Maputo",
+        "lon": 32.56667,
+        "lat": -25.96667,
+        "pays": "Mozambique",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "moz-1",
+          "nom": "Baie de Maputo",
+          "lon": 32.82715,
+          "lat": -25.99508,
+          "pays": "Mozambique",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "moz-2",
+          "nom": "Baie intérieure de Maputo",
+          "lon": 32.606,
+          "lat": -25.995,
+          "pays": "Mozambique",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "MRT": {
+      "region": "atlantique_nord",
+      "port": {
+        "id": "mrnkc",
+        "nom": "Nouakchott – port de l’Amitié",
+        "lon": -16.02639,
+        "lat": 17.99444,
+        "pays": "Mauritanie",
+        "source": "nouakchott"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "mrt-1",
+          "nom": "Large de Nouakchott",
+          "lon": -16.1554,
+          "lat": 18.05187,
+          "pays": "Mauritanie",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "MUS": {
+      "region": "indien",
+      "port": {
+        "id": "muplu",
+        "nom": "Port-Louis",
+        "lon": 57.51629,
+        "lat": -20.14365,
+        "pays": "Maurice",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "mus-1",
+          "nom": "Large du nord-ouest de Maurice",
+          "lon": 57.45426,
+          "lat": -20.01898,
+          "pays": "Maurice",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "NAM": {
+      "region": "cap",
+      "port": {
+        "id": "nawvb",
+        "nom": "Walvis Bay",
+        "lon": 14.50151,
+        "lat": -22.95103,
+        "pays": "Namibie",
+        "source": "routes-projet"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "nam-1",
+          "nom": "Entrée de la baie de Walvis",
+          "lon": 14.47586,
+          "lat": -22.83441,
+          "pays": "Namibie",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "NLD": {
+      "region": "mer_nord",
+      "port": {
+        "id": "nlrtm",
+        "nom": "Rotterdam – Maasvlakte II",
+        "lon": 3.9918,
+        "lat": 51.9432,
+        "pays": "Pays-Bas",
+        "source": "maas-terminal"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "nld-1",
+          "nom": "Approche de la Meuse",
+          "lon": 3.85,
+          "lat": 52.005,
+          "pays": "Pays-Bas",
+          "source": "maas"
+        },
+        {
+          "id": "nld-2",
+          "nom": "Entrée du port de Rotterdam",
+          "lon": 4.052,
+          "lat": 51.985,
+          "pays": "Pays-Bas",
+          "source": "maas"
+        },
+        {
+          "id": "nld-3",
+          "nom": "Yangtzekanaal",
+          "lon": 4.026,
+          "lat": 51.964,
+          "pays": "Pays-Bas",
+          "source": "maas"
+        }
+      ]
+    },
+    "PAK": {
+      "region": "mer_arabie",
+      "port": {
+        "id": "pkkhi",
+        "nom": "Karachi – quai est",
+        "lon": 66.97457,
+        "lat": 24.82535,
+        "pays": "Pakistan",
+        "source": "karachi"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "pak-1",
+          "nom": "Mer d’Arabie · approche de Karachi",
+          "lon": 66.6,
+          "lat": 24.3,
+          "pays": "Pakistan",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "SAU": {
+      "region": "golfe_persique",
+      "port": {
+        "id": "sadmm",
+        "nom": "Dammam – port du roi Abdelaziz",
+        "lon": 50.2,
+        "lat": 26.5,
+        "pays": "Arabie saoudite",
+        "source": "unlocode"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "sau-1",
+          "nom": "Approche de Dammam",
+          "lon": 50.24341,
+          "lat": 26.80515,
+          "pays": "Arabie saoudite",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "SGP": {
+      "region": "malacca",
+      "port": {
+        "id": "sgsin",
+        "nom": "Singapour",
+        "lon": 103.83246,
+        "lat": 1.23921,
+        "pays": "Singapour",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "sgp-1",
+          "nom": "Détroit de Singapour",
+          "lon": 103.8611,
+          "lat": 1.17142,
+          "pays": "Singapour",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "SRB": {
+      "region": "mediterranee",
+      "port": {
+        "id": "mebar",
+        "nom": "Bar",
+        "lon": 19.0746,
+        "lat": 42.0997,
+        "pays": "Monténégro",
+        "source": "repertoire"
+      },
+      "source": "bar",
+      "modeInterieur": "rail",
+      "pointsTerrestres": [
+        {
+          "id": "me-podgorica",
+          "nom": "Podgorica",
+          "lon": 19.26309,
+          "lat": 42.44124,
+          "pays": "Monténégro",
+          "source": "geonames"
+        },
+        {
+          "id": "me-bijelo-polje",
+          "nom": "Bijelo Polje",
+          "lon": 19.74758,
+          "lat": 43.03834,
+          "pays": "Monténégro",
+          "source": "geonames"
+        },
+        {
+          "id": "vrbnica-gare",
+          "nom": "Vrbnica · gare frontière",
+          "lon": 19.78148,
+          "lat": 43.15532,
+          "pays": "Monténégro / Serbie",
+          "source": "vrbnica",
+          "type": "frontiere"
+        },
+        {
+          "id": "rs-uzice",
+          "nom": "Užice",
+          "lon": 19.84878,
+          "lat": 43.85861,
+          "pays": "Serbie",
+          "source": "geonames"
+        }
+      ],
+      "ville": {
+        "id": "rs-belgrade",
+        "nom": "Belgrade",
+        "lon": 20.46513,
+        "lat": 44.80401,
+        "pays": "Serbie",
+        "source": "geonames"
+      },
+      "intermediaires": [
+        {
+          "id": "srb-1",
+          "nom": "Mer Adriatique · approche de Bar",
+          "lon": 19.05789,
+          "lat": 42.10215,
+          "pays": "Monténégro",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "SWZ": {
+      "region": "mozambique",
+      "port": {
+        "id": "mzmpm",
+        "nom": "Maputo",
+        "lon": 32.56667,
+        "lat": -25.96667,
+        "pays": "Mozambique",
+        "source": "repertoire"
+      },
+      "source": "maputo",
+      "modeInterieur": "route",
+      "pointsTerrestres": [
+        {
+          "id": "mz-boane",
+          "nom": "Boane",
+          "lon": 32.33027,
+          "lat": -26.04236,
+          "pays": "Mozambique",
+          "source": "geonames"
+        },
+        {
+          "id": "mz-namaacha",
+          "nom": "Namaacha",
+          "lon": 32.01897,
+          "lat": -25.97502,
+          "pays": "Mozambique",
+          "source": "geonames"
+        },
+        {
+          "id": "lomahasha",
+          "nom": "Lomahasha / Namaacha · poste-frontière",
+          "lon": 31.99976,
+          "lat": -25.9895,
+          "pays": "Mozambique / Eswatini",
+          "source": "lomahasha",
+          "type": "frontiere"
+        }
+      ],
+      "ville": {
+        "id": "sz-manzini",
+        "nom": "Manzini",
+        "lon": 31.38004,
+        "lat": -26.49884,
+        "pays": "Eswatini",
+        "source": "geonames"
+      },
+      "intermediaires": [
+        {
+          "id": "moz-1",
+          "nom": "Baie de Maputo",
+          "lon": 32.82715,
+          "lat": -25.99508,
+          "pays": "Mozambique",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "moz-2",
+          "nom": "Baie intérieure de Maputo",
+          "lon": 32.606,
+          "lat": -25.995,
+          "pays": "Mozambique",
+          "source": "reseau-mer"
+        }
+      ]
+    },
+    "SYC": {
+      "region": "indien",
+      "port": {
+        "id": "scpov",
+        "nom": "Port Victoria",
+        "lon": 55.46667,
+        "lat": -4.61667,
+        "pays": "Seychelles",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "syc-1",
+          "nom": "Océan Indien · à l’est de Mahé",
+          "lon": 55.57,
+          "lat": -4.64,
+          "pays": "Seychelles",
+          "source": "victoria"
+        },
+        {
+          "id": "syc-2",
+          "nom": "Rade de Port Victoria",
+          "lon": 55.48,
+          "lat": -4.637,
+          "pays": "Seychelles",
+          "source": "victoria"
+        }
+      ]
+    },
+    "TZA": {
+      "region": "indien",
+      "port": {
+        "id": "tzdar",
+        "nom": "Dar es Salaam",
+        "lon": 39.28093,
+        "lat": -6.84209,
+        "pays": "Tanzanie",
+        "source": "routes-projet"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "tza-1",
+          "nom": "Approche de Dar es Salaam",
+          "lon": 39.32556,
+          "lat": -6.65369,
+          "pays": "Tanzanie",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "tza-2",
+          "nom": "Entrée du port de Dar es Salaam",
+          "lon": 39.306,
+          "lat": -6.816,
+          "pays": "Tanzanie",
+          "source": "routes-projet"
+        }
+      ]
+    },
+    "UGA": {
+      "region": "indien",
+      "port": {
+        "id": "kemba",
+        "nom": "Mombasa – Kilindini",
+        "lon": 39.647,
+        "lat": -4.052,
+        "pays": "Kenya",
+        "source": "mombasa"
+      },
+      "source": "nord",
+      "modeInterieur": "route",
+      "pointsTerrestres": [
+        {
+          "id": "ke-voi",
+          "nom": "Voi",
+          "lon": 38.55609,
+          "lat": -3.39605,
+          "pays": "Kenya",
+          "source": "geonames"
+        },
+        {
+          "id": "ke-nairobi",
+          "nom": "Nairobi",
+          "lon": 36.81667,
+          "lat": -1.28333,
+          "pays": "Kenya",
+          "source": "geonames"
+        },
+        {
+          "id": "ke-nakuru",
+          "nom": "Nakuru",
+          "lon": 36.07225,
+          "lat": -0.30719,
+          "pays": "Kenya",
+          "source": "geonames"
+        },
+        {
+          "id": "ke-eldoret",
+          "nom": "Eldoret",
+          "lon": 35.26993,
+          "lat": 0.52036,
+          "pays": "Kenya",
+          "source": "geonames"
+        },
+        {
+          "id": "malaba-poste",
+          "nom": "Malaba · poste-frontière",
+          "lon": 34.267,
+          "lat": 0.635,
+          "pays": "Kenya / Ouganda",
+          "source": "malaba",
+          "type": "frontiere"
+        },
+        {
+          "id": "ug-tororo",
+          "nom": "Tororo",
+          "lon": 34.18085,
+          "lat": 0.69299,
+          "pays": "Ouganda",
+          "source": "geonames"
+        },
+        {
+          "id": "ug-jinja",
+          "nom": "Jinja",
+          "lon": 33.20317,
+          "lat": 0.43902,
+          "pays": "Ouganda",
+          "source": "geonames"
+        }
+      ],
+      "ville": {
+        "id": "ug-kampala",
+        "nom": "Kampala",
+        "lon": 32.58219,
+        "lat": 0.31628,
+        "pays": "Ouganda",
+        "source": "geonames"
+      },
+      "intermediaires": [
+        {
+          "id": "ken-1",
+          "nom": "Approche maritime de Mombasa",
+          "lon": 39.83093,
+          "lat": -4.06154,
+          "pays": "Kenya",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "ken-2",
+          "nom": "Entrée de Kilindini",
+          "lon": 39.681,
+          "lat": -4.088,
+          "pays": "Kenya",
+          "source": "mombasa"
+        },
+        {
+          "id": "ken-3",
+          "nom": "Passe de Likoni",
+          "lon": 39.659,
+          "lat": -4.079,
+          "pays": "Kenya",
+          "source": "mombasa"
+        }
+      ]
+    },
+    "USA": {
+      "region": "atlantique_nord",
+      "port": {
+        "id": "port-elizabeth",
+        "nom": "New York–New Jersey · Port Elizabeth",
+        "lon": -74.14,
+        "lat": 40.6733,
+        "pays": "États-Unis",
+        "source": "elizabeth"
+      },
+      "source": "new-york",
+      "intermediaires": [
+        {
+          "id": "usa-1",
+          "nom": "Atlantique · approche d’Ambrose",
+          "lon": -73.701,
+          "lat": 40.368,
+          "pays": "États-Unis",
+          "source": "ambrose"
+        },
+        {
+          "id": "usa-2",
+          "nom": "Chenal Ambrose · entrée de Lower Bay",
+          "lon": -73.8367,
+          "lat": 40.4578,
+          "pays": "États-Unis",
+          "source": "new-york"
+        },
+        {
+          "id": "usa-3",
+          "nom": "Lower Bay",
+          "lon": -73.951,
+          "lat": 40.506,
+          "pays": "États-Unis",
+          "source": "new-york"
+        },
+        {
+          "id": "usa-4",
+          "nom": "Détroit des Narrows",
+          "lon": -74.0385,
+          "lat": 40.60863,
+          "pays": "États-Unis",
+          "source": "narrows"
+        },
+        {
+          "id": "usa-5",
+          "nom": "Upper New York Bay",
+          "lon": -74.055,
+          "lat": 40.647,
+          "pays": "États-Unis",
+          "source": "new-york"
+        },
+        {
+          "id": "usa-6",
+          "nom": "Entrée du Kill Van Kull",
+          "lon": -74.073,
+          "lat": 40.648,
+          "pays": "États-Unis",
+          "source": "new-york"
+        },
+        {
+          "id": "usa-7",
+          "nom": "Kill Van Kull",
+          "lon": -74.104,
+          "lat": 40.645,
+          "pays": "États-Unis",
+          "source": "new-york"
+        },
+        {
+          "id": "usa-8",
+          "nom": "Bergen Point",
+          "lon": -74.1463,
+          "lat": 40.6391,
+          "pays": "États-Unis",
+          "source": "bergen"
+        },
+        {
+          "id": "usa-9",
+          "nom": "Virage vers Newark Bay",
+          "lon": -74.157,
+          "lat": 40.644,
+          "pays": "États-Unis",
+          "source": "new-york"
+        },
+        {
+          "id": "usa-10",
+          "nom": "Baie de Newark",
+          "lon": -74.144,
+          "lat": 40.666,
+          "pays": "États-Unis",
+          "source": "new-york"
+        }
+      ]
+    },
+    "VNM": {
+      "region": "chine_sud",
+      "port": {
+        "id": "vncmt",
+        "nom": "Cái Mép",
+        "lon": 107.00131,
+        "lat": 10.53578,
+        "pays": "Viêt Nam",
+        "source": "repertoire"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "vnm-1",
+          "nom": "Approche de Vũng Tàu",
+          "lon": 107.046,
+          "lat": 10.267,
+          "pays": "Viêt Nam",
+          "source": "vung-tau"
+        },
+        {
+          "id": "vnm-2",
+          "nom": "Baie de Gành Rái",
+          "lon": 107.02,
+          "lat": 10.37,
+          "pays": "Viêt Nam",
+          "source": "vung-tau"
+        },
+        {
+          "id": "vnm-3",
+          "nom": "Rivière Thị Vải · approche des terminaux",
+          "lon": 107.014,
+          "lat": 10.46,
+          "pays": "Viêt Nam",
+          "source": "vung-tau"
+        }
+      ]
+    },
+    "ZAF": {
+      "region": "mozambique",
+      "port": {
+        "id": "zadur",
+        "nom": "Durban",
+        "lon": 31.03538,
+        "lat": -29.88327,
+        "pays": "Afrique du Sud",
+        "source": "routes-projet"
+      },
+      "source": "unlocode",
+      "intermediaires": [
+        {
+          "id": "zaf-1",
+          "nom": "Océan Indien · approche de Durban",
+          "lon": 31.17371,
+          "lat": -29.81682,
+          "pays": "Afrique du Sud",
+          "source": "reseau-mer"
+        },
+        {
+          "id": "zaf-2",
+          "nom": "Passe du port de Durban",
+          "lon": 31.053,
+          "lat": -29.873,
+          "pays": "Afrique du Sud",
+          "source": "routes-projet"
+        }
+      ]
+    },
+    "ZMB": {
+      "region": "terrestre",
+      "parTerre": true,
+      "modeInterieur": "route",
+      "ville": {
+        "id": "ndola",
+        "nom": "Ndola",
+        "lon": 28.6241,
+        "lat": -13.01,
+        "pays": "Zambie",
+        "source": "routes-projet"
+      },
+      "source": "wbcg",
+      "pointsTerrestres": [
+        {
+          "id": "kasumbalesa",
+          "nom": "Kasumbalesa",
+          "lon": 27.79765,
+          "lat": -12.27991,
+          "pays": "RDC / Zambie",
+          "source": "routes-projet",
+          "type": "frontiere"
+        },
+        {
+          "id": "chililabombwe",
+          "nom": "Chililabombwe",
+          "lon": 27.84845,
+          "lat": -12.37554,
+          "pays": "Zambie",
+          "source": "routes-projet"
+        },
+        {
+          "id": "chingola",
+          "nom": "Chingola",
+          "lon": 27.87442,
+          "lat": -12.55734,
+          "pays": "Zambie",
+          "source": "routes-projet"
+        },
+        {
+          "id": "kitwe",
+          "nom": "Kitwe",
+          "lon": 28.20795,
+          "lat": -12.83001,
+          "pays": "Zambie",
+          "source": "routes-projet"
+        }
+      ]
+    }
+  }
+}

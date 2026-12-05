@@ -1,42 +1,67 @@
-// La vue internationale utilise le même carnet, les mêmes fonds locaux et le même
-// plan des rues que le dossier vers Abidjan. La dernière liaison vient de la carte mondiale.
+// Le carnet réutilise les tronçons et les repères du parcours effectivement affiché.
 (() => {
   const hote = parId("detail-monde");
   const carnet = window.carnetInternational;
-  const fond = JSON.parse(parId("monde-exportations").textContent);
-  let contexte = null;
-  let cle = null;
+  let fondMondial, fondsArrivees, contexte, cle;
 
-  function preparer(choix, liaison) {
+  function fondDesPays() {
+    if (fondMondial) return fondMondial;
+    const monde = JSON.parse(parId("monde-exportations").textContent);
+    const partenaires = JSON.parse(parId("donnees-exportations").textContent).partners;
+    const noms = new Intl.DisplayNames(["fr"], {type:"region"});
+    const coordonnees = (x,y) => [x / 2.5 - 180, 85 - y / 2.5];
+    const pays = [];
+    // Les chemins embarqués sont une suite d'anneaux M…Z, déjà projetés dans
+    // la vue mondiale. Retourner aux longitudes et latitudes donne au carnet
+    // le même placement des noms, des frontières et de l’échelle qu’en Afrique.
+    for (const p of monde.countries) {
+      if (!p.d) continue;
+      const anneaux = [], bbox = [Infinity,Infinity,-Infinity,-Infinity];
+      for (const match of p.d.matchAll(/M([^Z]+)Z/g)) {
+        const contour = match[1].trim().split(/\s+/).map(paire => {
+          const [x,y] = paire.split(",").map(Number);
+          const [lon,lat] = coordonnees(x,y);
+          bbox[0]=Math.min(bbox[0],lon); bbox[1]=Math.min(bbox[1],lat);
+          bbox[2]=Math.max(bbox[2],lon); bbox[3]=Math.max(bbox[3],lat);
+          return [lon,lat];
+        });
+        anneaux.push(contour);
+      }
+      if (!anneaux.length) continue;
+      const nom = partenaires[p.iso3] || (/^[A-Z]{2}$/.test(p.iso2) ? noms.of(p.iso2) : p.name);
+      pays.push({nom, code:p.iso3, bbox, label:coordonnees(p.x,p.y), geometry:{type:"Polygon",coordinates:anneaux}});
+    }
+    fondMondial={pays};
+    return fondMondial;
+  }
+
+  function preparer(choix, prolongement) {
     const routes = donneesRoutesCarte;
     const terrestres = choix.port
       ? tronconsDepuisDepart(routes, choix.port, choix.origine).filter(t => t.mode !== "mer")
       : [];
-    const depart = terrestres.at(-1)?.points.at(-1) || choix.origine;
-    const fin = choix.pointArrivee ? "abidjan" : "partenaire-" + choix.iso3;
-    const [lon, lat] = liaison.at(-1);
-    const precision = choix.pointArrivee
-      ? "La liaison schématique relie le transit au port d’Abidjan choisi pour ce scénario. Les escales et la route du navire restent inconnues."
-      : "Cette liaison schématique relie le départ au pays partenaire déclaré. Le lieu de livraison, les escales et le parcours international précis restent inconnus.";
     const origine = routes.points[choix.origine];
     const locaux = terrestres.length ? terrestres : [{
       id:"depart-" + choix.origine, nom:"Départ à " + origine.nom, mode:"depart", axe:1,
       points:[choix.origine], geometrie:[[origine.lon, origine.lat]], route:"Point de départ du lot",
       precision:"Choisis un port de transit pour suivre les tronçons terrestres avant la liaison internationale."
     }];
-    const sections = [...locaux, {
-      id:"destination-" + choix.iso3, nom:routes.points[depart].nom + " → " + choix.nom,
-      mode:"commerce", route:"Liaison schématique", axe:5, points:[depart, fin], geometrie:liaison, precision
-    }];
-    const points = choix.pointArrivee ? routes.points : {...routes.points, [fin]:{
-      nom:choix.nom, pays:"", lon, lat, type:"partenaire",
-      detail:"Le repère situe le pays ou territoire partenaire. Son emplacement est indicatif."
-    }};
-    return {choix, sections, points, fond};
+    // Le court transbordement de Beira ouvre la traversée après l’arrivée au
+    // port du lot. Les autres tronçons conservent leur axe maritime ou terminal.
+    const sectionsRegionales = [...(routes.prolongements?.[choix.port] || []),
+      ...(routes.corridors[choix.port] || []).filter(s => s.mode === "mer")];
+    const idsRegionaux = new Set(sectionsRegionales.map(s => s.id));
+    const suite = prolongement.sections.map(s => ({...s, prolongement:true, axe:Math.max(5,s.axe),
+      fondMondial:!idsRegionaux.has(s.id)}));
+    fondsArrivees ??= JSON.parse(parId("fond-arrivees")?.textContent || "{}");
+    const locauxArrivee = Object.entries(fondsArrivees)
+      .sort(([a],[b]) => Number(b===choix.iso3) - Number(a===choix.iso3)).map(([,fond]) => fond);
+    return {choix, sections:[...locaux,...suite], premierApresPort:locaux.length, indisponible:prolongement.indisponible,
+      points:{...routes.points,...prolongement.points}, fond:fondDesPays(), locauxArrivee};
   }
 
   function synchroniser(e) {
-    const {choix, liaison, axe = 0, fraction = 0} = e.detail;
+    const {choix, prolongement, axe = 0, fraction = 0, auQuai = false} = e.detail;
     if (!choix) {
       contexte = null;
       cle = null;
@@ -47,18 +72,19 @@
       carnet.suspendre();
       return;
     }
-    const signature = [choix.origine, choix.port, choix.iso3, choix.metal].join("/");
+    const signature = [choix.origine, choix.port, choix.iso3, choix.metal, Boolean(choix.portSeulement)].join("/");
     if (cle !== signature) {
-      if (!liaison?.length) return;
-      contexte = preparer(choix, liaison);
+      contexte = preparer(choix, prolongement || window.prolongementLot(choix));
       cle = signature;
     }
     carnet.ouvrir(hote, contexte);
-    carnet.avancer(axe, mouvementReduit.matches ? 1 : fraction);
+    carnet.avancer(axe, mouvementReduit.matches ? 1 : fraction, auQuai);
   }
   document.addEventListener("voyage-monde-vue", synchroniser);
   document.addEventListener("voyage-monde-axe", synchroniser);
   document.addEventListener("voyage-monde-progression", e => {
-    if (contexte && !hote.hidden) carnet.avancer(e.detail.axe, mouvementReduit.matches ? 1 : e.detail.fraction);
+    if (contexte && !hote.hidden) {
+      carnet.avancer(e.detail.axe, mouvementReduit.matches ? 1 : e.detail.fraction, e.detail.auQuai);
+    }
   });
 })();

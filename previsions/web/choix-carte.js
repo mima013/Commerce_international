@@ -86,20 +86,6 @@
   window.revenirAuTrajetPrevu = () => {
     if (reference) window.ouvrirAtlasDetail();
   };
-  selectTrajet.addEventListener("change", () => {
-    const prochain = selectTrajet.value;
-    if (Object.hasOwn(corridors, prochain)) {
-      window.revenirAuTrajetPrevu();
-      if (portLot.value !== prochain) {
-        portLot.value = prochain;
-        portLot.dispatchEvent(new Event("change", {bubbles: true}));
-      } else reinitialiser();
-    } else {
-      if (etat === "lecture") mettreEnPause();
-      window.ouvrirAtlasDocumentaire(prochain);
-    }
-  });
-
   const documentation = parId("atlas-documentation");
   function afficherDocumentation() {
     parId("corridors-documentaires").style.display = documentation.checked ? "inline" : "none";

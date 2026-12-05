@@ -325,6 +325,19 @@ function jouer(enContinu) {
   }
 }
 
+// Le prolongement d’un arrêt au port retrouve la cascade historique au quai.
+function reprendreTrajetModeleAuPort() {
+  if (!jouer(false)) return;
+  mettreEnPause();
+  while (resultats.length < 4) lancerModeleSuivant();
+  const etape = trajet[3];
+  temps = etape.duree;
+  avancerSurCarte(etape, 1);
+  rail[3].style.setProperty("--avance", "1");
+  window.positionAtlasDetail?.(5, 0);
+  commandes();
+}
+
 function afficherEvaluation() {
   const bilan = paquet.validation;
   parId("serie-visible").textContent = bilan.n_total + " " + portee;
