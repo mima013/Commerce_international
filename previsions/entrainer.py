@@ -144,12 +144,13 @@ def exporter(sortie, modeles, rapport, details, registre):
     # Les ressources de cette feuille deviennent relatives à carte.html une fois intégrées.
     page = page.replace("/*IDENTITE*/", identite.replace('url("./', 'url("visuels/'))
     page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
-    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues", "exportations"]
+    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues", "exportations", "voyage-monde"]
     for outil in outils:
         fragment = (web / f"{outil}.html").read_text(encoding="utf-8")
         page = page.replace(f"<!--{outil.upper()}-->", fragment)
     styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
-    scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local", "exportations", "navigation"]
+    scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local",
+               "exportations", "voyage-monde", "destination-lot", "navigation"]
     scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in scripts)
     page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
     carte = (web / "corridor.svg").read_text(encoding="utf-8")
