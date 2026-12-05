@@ -19,6 +19,7 @@
     if (active === "trajet" && vue !== active) {
       if (etat === "lecture") mettreEnPause();
       window.suspendreLectureDocumentaire?.();
+      window.lectureVoyageMonde("pause");
     }
     for (const cle of vues) {
       const volet = parId(cle);
@@ -36,7 +37,7 @@
     editeur.hidden = !edition;
     formulaire.querySelector('[type="submit"]').textContent = edition ? "Appliquer ces paramètres" : "Lancer avec ces paramètres";
     if (id === "parametres" || id === "journal") parId(id).open = true;
-    if (id === "details-trajet" && !window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
+    if (id === "details-trajet" && !window.destinationMondeActive() && !window.corridorDocumentaireActif()) window.ouvrirAtlasDetail();
     for (const lien of liens) {
       if (lien.hash === "#" + vue) lien.setAttribute("aria-current", "location");
       else lien.removeAttribute("aria-current");
@@ -61,7 +62,7 @@
   window.addEventListener("hashchange", () => afficher(location.hash.slice(1), true));
   afficher(location.hash.slice(1), Boolean(location.hash && location.hash !== "#previsions"));
   const embarquement = new URLSearchParams(location.search).get("embarquement");
-  if (active === "trajet" && ["Lobito", "Beira"].includes(embarquement)) {
+  if (active === "trajet" && !window.destinationMondeActive() && ["Lobito", "Beira"].includes(embarquement)) {
     const ouvrirAuPort = () => window.ouvrirEmbarquementDocumentaire(embarquement);
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ouvrirAuPort, {once: true});
     else ouvrirAuPort();

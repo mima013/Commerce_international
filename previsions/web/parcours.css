@@ -289,6 +289,8 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   border:1px solid #9cb2a4;border-radius:8px;background:#fff;color:#163e32;
   font:650 .94rem/1.4 var(--sans)
 }
+#atlas-destination {max-width:18rem}
+@media(max-width:480px) {#atlas-destination {max-width:none}}
 .note-depart {
   margin:0;padding:.55rem clamp(14px,1.8vw,26px);border-bottom:1px solid var(--bord);
   background:#f3f7ef;color:#375548;font-size:.875rem;line-height:1.45
@@ -301,8 +303,10 @@ footer {padding: 21px 0; background: var(--encre); color: #d4e1da; font-size: .8
   .configuration-trajet {display:grid;grid-template-columns:minmax(0,1fr)}
 }
 
-.parcours.en-documentaire :is(#lecture,#suivante,#depart,#modifier,#restaurer-initial,#contexte-expedition,#etapes,#atlas-note-depart,#erreur,.atlas-modes),
-.parcours.en-documentaire ~ :is(#journal,#parametres),
+.parcours.en-documentaire:not(.en-monde) :is(#lecture,#suivante,#depart,#modifier,#restaurer-initial,#contexte-expedition,#etapes,#atlas-note-depart,#erreur,.atlas-modes),
+.parcours.en-documentaire:not(.en-monde) ~ :is(#journal,#parametres),
+.parcours.en-monde :is(#atlas-note-depart,#contexte-expedition,#restaurer-initial),
+.parcours.en-monde ~ #parametres label:has([name="port_transit"]),
 .atlas.mode-detail .atlas-entete {display:none}
 .fiche-doc {gap:.55rem}
 .fiche-doc h3 {margin:1rem 0 0;font-size:1rem}

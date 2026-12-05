@@ -1,0 +1,36 @@
+<section id="voyage-monde" aria-label="Parcours vers le pays de destination" hidden>
+  <div class="voyage-scene">
+    <figure class="voyage-figure">
+      <div class="voyage-carte-outils">
+        <strong>Carte du parcours</strong>
+        <button type="button" id="voyage-cadrage" aria-pressed="false">Voir le monde entier</button>
+      </div>
+      <svg id="voyage-carte" role="img" aria-labelledby="voyage-carte-titre voyage-carte-description">
+        <title id="voyage-carte-titre"></title><desc id="voyage-carte-description"></desc>
+        <g id="voyage-terres"></g><g id="voyage-traces"></g><g id="voyage-points"></g><g id="voyage-position"></g>
+      </svg>
+      <figcaption>
+        <div class="voyage-legende">
+          <span id="voyage-legende-terre" hidden><i class="voyage-trait-terre"></i>Corridor choisi</span>
+          <span><i class="voyage-trait-flux"></i>Liaison commerciale schématique</span>
+        </div>
+        <p>Le repère situe le pays ou territoire déclaré. Le lieu de livraison et le trajet international précis restent inconnus.</p>
+        <p class="voyage-sources">Fond de carte · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a><span id="voyage-source-route" hidden> · Tracés terrestres · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© les contributeurs d’OpenStreetMap</a></span></p>
+      </figcaption>
+    </figure>
+    <aside class="voyage-fiche" aria-labelledby="voyage-lieu">
+      <div id="voyage-annonce" aria-live="polite" aria-atomic="true">
+        <p class="voyage-rubrique" id="voyage-rang"></p>
+        <h3 id="voyage-lieu"></h3>
+        <p id="voyage-detail"></p>
+      </div>
+      <ol id="voyage-reperes" aria-label="Étapes du parcours"></ol>
+      <p class="voyage-precision">Les délais du lot sont modélisés sur les corridors vers Abidjan via Durban ou Dar es Salaam. Ce scénario international illustre les étapes géographiques.</p>
+    </aside>
+  </div>
+  <details class="voyage-commerce">
+    <summary id="voyage-intitule-commerce">Exportations déclarées vers cette destination</summary>
+    <p>Le choix du pays repose sur le métal du lot. Les lignes ci-dessous précisent sous quelles formes la RDC l’a exporté vers ce partenaire. Les montants et les masses portent sur toutes les expéditions de l’année.</p>
+    <ul id="voyage-produits"></ul>
+  </details>
+</section>

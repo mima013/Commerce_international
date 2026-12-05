@@ -162,13 +162,14 @@ function remplirParametres(s) {
 }
 
 function chargerExemple(nom) {
-  window.revenirAuTrajetPrevu?.();
+  if (!window.destinationMondeActive?.()) window.revenirAuTrajetPrevu?.();
   contexteLot = {};
   remplirParametres(paquet.exemples[nom]);
   reinitialiser();
 }
 
 function chargerLotCarte(s, choix = {}) {
+  window.retablirDestinationModelee?.();
   window.revenirAuTrajetPrevu?.();
   const nouveau = {...s, port_transit: choix.port ?? s.port_transit};
   preparerScenario(nouveau);
@@ -348,10 +349,18 @@ for (const bouton of document.querySelectorAll("[data-exemple]")) {
   bouton.addEventListener("click", () => chargerExemple(bouton.dataset.exemple));
 }
 selecteurDepart.addEventListener("change", reinitialiser);
-parId("lecture").addEventListener("click", () => etat === "lecture" ? mettreEnPause() : jouer(true));
-parId("suivante").addEventListener("click", () => jouer(false));
+parId("lecture").addEventListener("click", () => {
+  if (window.destinationMondeActive()) window.lectureVoyageMonde("lecture");
+  else if (etat === "lecture") mettreEnPause();
+  else jouer(true);
+});
+parId("suivante").addEventListener("click", () => {
+  if (window.destinationMondeActive()) window.lectureVoyageMonde("suivante");
+  else jouer(false);
+});
 parId("depart").addEventListener("click", () => {
-  reinitialiser();
+  if (window.destinationMondeActive()) window.lectureVoyageMonde("depart");
+  else reinitialiser();
   parId("lecture").focus();
 });
 parId("restaurer-initial").addEventListener("click", () => {
@@ -361,11 +370,13 @@ parId("restaurer-initial").addEventListener("click", () => {
 });
 parId("modifier").addEventListener("click", () => {
   if (etat === "lecture") mettreEnPause();
+  window.lectureVoyageMonde("pause");
   parId("parametres").open = true;
   formulaire.elements.produit.focus();
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && etat === "lecture") mettreEnPause();
+  if (document.hidden) window.lectureVoyageMonde?.("pause");
 });
 mouvementReduit.addEventListener("change", () => {
   if (!resultats.length) return;
@@ -375,7 +386,7 @@ mouvementReduit.addEventListener("change", () => {
   rail[i].style.setProperty("--avance", String(fraction));
 });
 function lotEdite() {
-  window.revenirAuTrajetPrevu?.();
+  if (!window.destinationMondeActive?.()) window.revenirAuTrajetPrevu?.();
   contexteLot = {};
   reinitialiser();
 }
@@ -396,7 +407,15 @@ formulaire.addEventListener("submit", e => {
     return;
   }
   reinitialiser();
-  if (jouer(true)) {
+  if (window.destinationMondeActive()) {
+    if (!parId("atlas-destination").value) {
+      parId("atlas-destination").focus();
+      return;
+    }
+    window.lectureVoyageMonde("lecture");
+    parId("parametres").open = false;
+    parId("lecture").focus();
+  } else if (jouer(true)) {
     parId("parametres").open = false;
     parId("lecture").focus();
   }

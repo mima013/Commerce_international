@@ -36,9 +36,9 @@
   <section class="entete-parcours" aria-labelledby="titre-parcours">
     <div class="wrap intro">
       <div class="intro-texte" id="entete-lot">
-        <p class="surtitre">RDC → Côte d’Ivoire <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
+        <p class="surtitre"><span id="cap-trajet">RDC → Côte d’Ivoire</span> <span aria-hidden="true">·</span> <span id="serie-visible"></span></p>
         <h1 id="titre-parcours">Le trajet du <em>conteneur</em></h1>
-        <p>Suis un lot sur la carte, compare les ports et mesure l’effet d’un retard jusqu’au paiement.</p>
+        <p>Choisis le point de départ, le pays de destination et le trajet de ton lot.</p>
       </div>
       <div class="intro-texte" id="entete-exportations" hidden>
         <p class="surtitre">République démocratique du Congo · Commerce extérieur</p>
@@ -65,15 +65,23 @@
   <div id="trajet">
   <section class="panel parcours" aria-label="Parcours du conteneur">
     <div class="barre" id="details-trajet">
-      <div><h2><b id="depart-titre">Lubumbashi</b> <span>→</span> <b id="port-titre"></b> <b id="fin-titre"><span>→</span> Abidjan</b></h2>
+      <div><h2 id="titre-corridor"><b id="depart-titre">Lubumbashi</b> <span>→</span> <b id="port-titre"></b> <b id="fin-titre"><span>→</span> Abidjan</b></h2>
+        <h2 id="titre-trajet-monde" hidden></h2>
         <p><span id="lot-resume"></span> <button type="button" class="lien" id="modifier">Modifier le lot</button></p>
-        <p><a href="#exportations">Explorer les autres destinations d’exportation</a></p>
         <p class="contexte-expedition" id="contexte-expedition" hidden></p>
         <button type="button" class="lien" id="restaurer-initial" hidden>Revenir à la prévision initiale</button>
       </div>
       <div class="configuration-trajet">
         <label for="atlas-depart">Point de départ<select id="atlas-depart">
           <option value="lubumbashi">Lubumbashi</option><option value="likasi">Likasi</option><option value="kolwezi">Kolwezi</option>
+        </select></label>
+        <label for="atlas-destination">Pays de destination<select id="atlas-destination">
+          <option value="" disabled>Choisir un pays…</option>
+          <optgroup label="Parcours du dossier">
+            <option value="CIV" selected>Côte d’Ivoire · Abidjan</option>
+            <option value="PORT">Arrêt au port d’embarquement</option>
+          </optgroup>
+          <optgroup id="destinations-metal" label="Destinations déclarées"></optgroup>
         </select></label>
         <label for="atlas-trajet">Trajet<select id="atlas-trajet">
           <optgroup label="Vers Abidjan · 7 modèles">
@@ -87,6 +95,15 @@
           <optgroup label="Jusqu’au port d’embarquement">
             <option value="Lobito">Vers Lobito · Angola</option>
             <option value="Beira">Vers Beira · Mozambique</option>
+          </optgroup>
+        </select></label>
+        <label for="atlas-transit-monde" hidden>Trajet<select id="atlas-transit-monde">
+          <option value="">Sans port imposé</option>
+          <optgroup label="Scénario via un port">
+            <option value="Durban">Via Durban · Afrique du Sud</option>
+            <option value="Dar es Salaam">Via Dar es Salaam · Tanzanie</option>
+            <option value="Lobito">Via Lobito · Angola</option>
+            <option value="Beira">Via Beira · Mozambique</option>
           </optgroup>
         </select></label>
       </div>
@@ -104,6 +121,7 @@
         <button id="depart" type="button" aria-label="Revenir au départ" title="Revenir au départ"><span aria-hidden="true">↺</span></button>
       </div>
     </div>
+    <p id="destination-attente" class="note-depart" role="status" hidden></p>
     <p id="atlas-note-depart" class="note-depart" hidden>Le départ modifie le tracé en RDC. Les sept modèles utilisent le port et les paramètres du lot. Le temps d’approche propre à cette ville n’entre pas dans leurs prévisions.</p>
     <p class="alerte" id="erreur" role="alert"></p>
     <div class="scene">
@@ -161,6 +179,7 @@
         <h3>Tronçons du trajet</h3><ol id="doc-troncons"></ol>
       </aside>
     </div>
+    <!--VOYAGE-MONDE-->
     <ol id="etapes" class="etapes" aria-label="Progression des sept modèles"></ol>
     <p id="annonce" class="sr" role="status" aria-atomic="true"></p>
   </section>
