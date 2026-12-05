@@ -17,6 +17,7 @@ from sklearn.preprocessing import StandardScaler
 from chaine import AXES, COBALT, RACINE, caracteristiques, cascade
 from donnees import charger_tables, lire_tables, matrices
 from geometrie import chemin_svg, inserer_routes
+from international import construire_parametres
 from tableau_de_bord import construire_registre
 
 
@@ -131,6 +132,29 @@ def ecrire(chemin, texte):
     Path(tmp.name).replace(chemin)
 
 
+def charger_routes(web):
+    """Charge les tronçons embarqués et résout leurs références aux sections communes."""
+    routes = json.loads((web / "routes-detail.json").read_text(encoding="utf-8"))
+    documentaires = json.loads((web / "routes-documentaires.json").read_text(encoding="utf-8"))
+    regionaux = json.loads((web / "corridors-regionaux.json").read_text(encoding="utf-8"))
+    sections = {t["id"]: t for trajet in routes["corridors"].values() for t in trajet}
+    sources = {s["url"]: s for s in routes["sources"]}
+    for complement in (documentaires, regionaux):
+        for groupe in ("corridors", "prolongements"):
+            for port, troncons in complement.get(groupe, {}).items():
+                resolves = [sections[t] if isinstance(t, str) else t for t in troncons]
+                routes.setdefault(groupe, {})[port] = resolves
+                sections.update({t["id"]: t for t in resolves})
+        for identifiant, point in complement["points"].items():
+            if identifiant in routes["points"] and point != routes["points"][identifiant]:
+                raise ValueError(f"Repère géographique en conflit : {identifiant}")
+            routes["points"][identifiant] = point
+        sources.update({s["url"]: s for s in complement["sources"]})
+    routes["sources"] = list(sources.values())
+    routes["ports_regionaux"] = list(regionaux["corridors"])
+    return routes, documentaires
+
+
 def exporter(sortie, modeles, rapport, details, registre):
     exemples = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((RACINE / "exemples").glob("*.json"))}
     version = hashlib.sha256(texte_json([modeles, rapport]).encode()).hexdigest()[:16]
@@ -144,31 +168,19 @@ def exporter(sortie, modeles, rapport, details, registre):
     # Les ressources de cette feuille deviennent relatives à carte.html une fois intégrées.
     page = page.replace("/*IDENTITE*/", identite.replace('url("./', 'url("visuels/'))
     page = page.replace("/*STYLES*/", (web / "parcours.css").read_text(encoding="utf-8"))
-    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues", "exportations", "voyage-monde"]
+    outils = ["scenarios", "registre", "analyses", "atlas-local", "rues", "exportations", "voyage-monde", "detail-monde"]
     for outil in outils:
         fragment = (web / f"{outil}.html").read_text(encoding="utf-8")
         page = page.replace(f"<!--{outil.upper()}-->", fragment)
     styles_outils = "\n".join((web / f"{outil}.css").read_text(encoding="utf-8") for outil in outils)
     scripts = ["scenarios", "registre", "analyses", "choix-carte", "pays-carte", "rues", "atlas-local",
-               "exportations", "voyage-monde", "destination-lot", "navigation"]
+               "exportations", "previsions-monde", "voyage-monde", "detail-monde", "destination-lot", "navigation"]
     scripts_outils = "\n".join((web / f"{outil}.js").read_text(encoding="utf-8") for outil in scripts)
     page = page.replace("/*STYLES_OUTILS*/", styles_outils).replace("/*OUTILS*/", scripts_outils)
     carte = (web / "corridor.svg").read_text(encoding="utf-8")
-    routes = json.loads((web / "routes-detail.json").read_text(encoding="utf-8"))
+    routes, documentaires = charger_routes(web)
     carte = inserer_routes(carte, routes)
-    documentaires = json.loads((web / "routes-documentaires.json").read_text(encoding="utf-8"))
-    sections_communes = {troncon["id"]: troncon for trajet in routes["corridors"].values() for troncon in trajet}
-    for groupe in ("corridors", "prolongements"):
-        routes.setdefault(groupe, {}).update({
-            nom: [sections_communes[t] if isinstance(t, str) else t for t in troncons]
-            for nom, troncons in documentaires[groupe].items()
-        })
-    for identifiant, point in documentaires["points"].items():
-        if identifiant in routes["points"] and point != routes["points"][identifiant]:
-            raise ValueError(f"Repère géographique en conflit : {identifiant}")
-        routes["points"][identifiant] = point
-    sources = {s["url"]: s for s in routes["sources"] + documentaires["sources"]}
-    routes["sources"] = list(sources.values())
+    integration["international"] = construire_parametres(registre, routes, rapport["statut"])
     for fichier in ["geographie", "corridors-documentaires"]:
         marqueur = "<!--" + fichier.upper().replace("-", "_") + "-->"
         if marqueur not in carte:
@@ -204,6 +216,7 @@ def exporter(sortie, modeles, rapport, details, registre):
     for nom, modele in zip(noms, modeles, strict=True):
         ecrire(dossier_modeles / "modeles" / nom, texte_json(modele))
     ecrire(dossier_modeles / "modeles" / "manifeste.json", texte_json(dict(serie=version, fichiers=noms)))
+    ecrire(dossier_modeles / "modeles" / "international.json", texte_json(integration["international"]))
     ecrire(dossier_modeles / "validation.json", texte_json(rapport))
     ecrire(dossier_modeles / "predictions_test.csv", details.to_csv(index=False, lineterminator="\n"))
     ecrire(sortie / "carte.html", page)

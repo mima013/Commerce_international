@@ -34,6 +34,11 @@ class TestAtlasLocal(unittest.TestCase):
 
     def test_liaisons_et_embarquements_sans_sauts(self):
         points = self.atlas["points"]
+        ports_terrestres = {
+            "Beira": ("beira", (34.84, -19.83)), "Lobito": ("lobito", (13.55, -12.35)),
+            "Walvis Bay": ("walvis-bay", (14.50, -22.95)), "Nacala": ("nacala", (40.67, -14.53)),
+        }
+        self.assertTrue(ports_terrestres.keys() <= self.atlas["corridors"].keys())
         for port, troncons in self.atlas["corridors"].items():
             precedent = None
             ids = set()
@@ -53,9 +58,10 @@ class TestAtlasLocal(unittest.TestCase):
                     precedent = s
             with self.subTest(port=port):
                 modes = [s["mode"] for s in troncons]
-                if port in {"Beira", "Lobito"}:
-                    self.assertNotIn("mer", modes)
-                    coord_port = {"Beira": (34.84, -19.83), "Lobito": (13.55, -12.35)}[port]
+                if port not in {"Durban", "Dar es Salaam"}:
+                    self.assertTrue(all(mode in {"route", "rail"} for mode in modes))
+                    repere, coord_port = ports_terrestres[port]
+                    self.assertEqual(troncons[-1]["points"][-1], repere)
                     self.assertLess(distance_km(troncons[-1]["geometrie"][-1], coord_port), 12)
                     continue
                 embarquement = modes.index("mer")
